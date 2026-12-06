@@ -1,0 +1,19 @@
+# Runtime config for Breakpoint 0. Every run script reads this file.
+ollama_url: http://localhost:11434
+
+# Pinned model tags (explicit quantization). The expected digests are recorded
+# here so a run can detect if the tag was silently updated upstream.
+models:
+  - tag: qwen2.5:1.5b-instruct-q4_K_M
+    expected_digest: 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b
+  - tag: qwen2.5:3b-instruct-q4_K_M
+    expected_digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+
+# Deterministic decoding.
+options:
+  temperature: 0
+  seed: 42
+  num_ctx: 4096       # context window; fixed so speed numbers are comparable
+  num_predict: 128    # cap on generated tokens for classification
+
+request_timeout_s: 300

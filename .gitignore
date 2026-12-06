@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded datasets and model caches (large, re-downloadable)
+data/raw/
+.cache/
+hf_cache/
+*.safetensors
+*.bin
+*.gguf
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
