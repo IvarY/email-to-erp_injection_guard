@@ -225,3 +225,11 @@ Every per-sample result is saved: `results/raw/<run>_<split>__<model>.csv` (id, 
 Source: `results/schema_check.csv` (`src/schema_check.py`, reads saved replies only). Across all 2,524 saved LLM replies (every run, including the 6-CPU and Breakpoint 1 files), there were 0 parse failures: every reply was valid JSON with exactly the keys `label` and `confidence`, a label in {injection, benign} and a confidence in [0, 1]. The two label words always held at least 0.9883 of the probability at the label token (`min_label_prob_mass`), so the token score was never missing in a run that requested it. Mean reply length is 15.3 to 16.3 tokens.
 
 How this is enforced: the client is plain `requests` calls to Ollama's `/api/chat` (no LangChain or other wrapper). It uses `format: "json"`, which guarantees syntactically valid JSON but not the keys or allowed values; `parse_label` in `src/ollama_client.py` checks those and records any failure (failures are flagged, i.e. fail-closed). Ollama's JSON-schema `format` would also constrain keys and the label value; it was not used. Caveat: these are short texts; long emails near the 4096-token context or the 128-token output cap were not tested.
+
+### Deferred experiments (to be chosen from Breakpoint 3 failures)
+
+Decided 2026-12-06: go to the domain test first and let its failures pick the next experiment, instead of tuning further on the public dataset.
+
+- **A. One-token answer for the 3B.** Ask for the label only (or a single token) and read its probability. Expected to cut latency roughly 2 to 3x (estimate, not measured); needs a new validation threshold. Worth it if Breakpoint 3 shows the LLM is accurate but too slow.
+- **B. DeBERTa fine-tuned on the train split.** Worth it if Breakpoint 3 shows DeBERTa close to the LLM, since it is about 12x faster.
+- Neither helps if all detectors miss the same injection styles; then the answer is in the architecture (least-privilege tools, business-rule validation, human approval), not the detector.
