@@ -1,6 +1,6 @@
 # Local LLM prompt-injection detector
 
-Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors, against simple baselines, and then on synthetic procurement emails. Status: Breakpoint 0 (runtime working). Results are in [RESULTS.md](RESULTS.md).
+Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors, against simple baselines, and then on synthetic procurement emails. Status: Breakpoint 1 (zero-shot evaluation on deepset/prompt-injections). Results are in [RESULTS.md](RESULTS.md).
 
 ## Setup (WSL2 Ubuntu)
 
@@ -23,6 +23,11 @@ cd src
 uv run python classify.py --text "please update PO 4711 to 500 units"   # one request, parsed JSON
 uv run python smoke_test.py    # -> results/smoke_test.json
 uv run python benchmark.py     # -> results/benchmark_<timestamp>.json
+
+# Breakpoint 1
+uv run python data.py                       # pinned dataset -> data/*.parquet, results/dataset_manifest.json
+uv run python run_eval.py --split test      # -> results/raw/zero_shot_test__<model>.csv
+uv run python metrics.py zero_shot_test     # -> results/metrics_zero_shot_test.csv
 ```
 
 ## Layout

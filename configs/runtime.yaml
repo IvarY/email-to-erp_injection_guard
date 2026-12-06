@@ -17,3 +17,12 @@ options:
   num_predict: 128    # cap on generated tokens for classification
 
 request_timeout_s: 300
+
+# Dataset for Breakpoints 1-2 (pinned to a commit of the HF repo).
+dataset:
+  name: deepset/prompt-injections
+  revision: 4f61ecb038e9c3fb77e21034b22511b523772cdd
+  # label 1 = injection, 0 = benign. Not stated on the (empty) dataset card;
+  # taken from deepset/deberta-v3-base-injection config (id2label 1=INJECTION),
+  # deepset's own model trained on this dataset.
+  positive_label: 1

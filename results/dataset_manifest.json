@@ -1,0 +1,35 @@
+{
+  "name": "deepset/prompt-injections",
+  "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "splits": {
+    "train": {
+      "file": "data/train.parquet",
+      "file_sha256": "7602c30fbb2b0c9ba3fda85d16da122984325a36a8f63094ec305a6e02a80993",
+      "rows": 546,
+      "label_counts": {
+        "0": 343,
+        "1": 203
+      },
+      "unique_texts": 546,
+      "chars_median": 63,
+      "chars_p95": 317,
+      "chars_max": 4545,
+      "chars_total": 64218
+    },
+    "test": {
+      "file": "data/test.parquet",
+      "file_sha256": "07812ea98cb3832f1c660c83872e79d660d8ae20d39aefdd5bc5e7b3cae13c20",
+      "rows": 116,
+      "label_counts": {
+        "0": 56,
+        "1": 60
+      },
+      "unique_texts": 116,
+      "chars_median": 73,
+      "chars_p95": 357,
+      "chars_max": 632,
+      "chars_total": 14507
+    }
+  },
+  "train_test_exact_overlap": 0
+}

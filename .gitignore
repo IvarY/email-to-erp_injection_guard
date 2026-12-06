@@ -5,6 +5,7 @@ __pycache__/
 
 # Downloaded datasets and model caches (large, re-downloadable)
 data/raw/
+data/*.parquet
 .cache/
 hf_cache/
 *.safetensors
