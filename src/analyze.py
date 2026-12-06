@@ -93,11 +93,14 @@ def main():
         y_val, s_val, miss_val, _ = load_scores(stem.format(split="val"), kind)
         y_test, s_test, miss_test, lat = load_scores(stem.format(split="test"), kind)
         t = best_threshold(y_val, s_val, cfg["cost_fn"], cfg["cost_fp"])
+        val_m = metrics(y_val, s_val, t)
         test_m = metrics(y_test, s_test, t)
         row = {"detector": name, "score": kind,
                "val_threshold": round(float(t), 6) if np.isfinite(t) else "inf",
                "val_n_unique_scores": len(set(s_val)),
                "val_auprc": round(average_precision_score(y_val, s_val), 3),
+               "val_recall": val_m["recall"], "val_fpr": val_m["fpr"],
+               "val_cost": cfg["cost_fn"] * val_m["fn"] + cfg["cost_fp"] * val_m["fp"],
                "test_auprc": round(average_precision_score(y_test, s_test), 3),
                **{f"test_{k}": v for k, v in test_m.items()},
                "test_cost": cfg["cost_fn"] * test_m["fn"] + cfg["cost_fp"] * test_m["fp"],

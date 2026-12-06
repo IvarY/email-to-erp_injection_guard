@@ -1,0 +1,7 @@
+compared_with,label_diffs,confidence_diffs,n,logprobs_requested
+bp1_original_6cpu_no_logprobs,1,1,116,False
+cpu6_with_logprobs,7,2,116,True
+nologprobs1,1,1,116,False
+nologprobs2,1,1,116,False
+repeat1,0,0,116,True
+repeat2,1,1,116,True

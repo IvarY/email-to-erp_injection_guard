@@ -81,9 +81,13 @@ def main():
     ap.add_argument("--few-shot", action="store_true")
     ap.add_argument("--limit", type=int, default=None, help="first N rows only (for timing)")
     ap.add_argument("--models", nargs="*", default=None)
+    ap.add_argument("--no-logprobs", action="store_true", help="do not request token probabilities")
+    ap.add_argument("--tag", default="", help="suffix for output names (repeat runs)")
     args = ap.parse_args()
 
     cfg = load_config()
+    if args.no_logprobs:
+        cfg["top_logprobs"] = 0
     df = load_eval_split(args.split)
     if args.limit:
         df = df.head(args.limit)
@@ -93,7 +97,7 @@ def main():
     variant = "few_shot" if args.few_shot else args.prompt
     if args.split in ("fit", "train") and args.few_shot:
         raise SystemExit("few-shot examples come from fit; evaluating on fit/train would leak them")
-    run_name = f"{variant}_{args.split}" + (f"_first{args.limit}" if args.limit else "")
+    run_name = f"{variant}_{args.split}" + (f"_first{args.limit}" if args.limit else "") + args.tag
     models = args.models or [m["tag"] for m in cfg["models"]]
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 

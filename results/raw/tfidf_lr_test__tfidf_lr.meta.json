@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-06T16:33:47+00:00",
+  "logical_cpus_visible": 12,
+  "trained_on": "fit",
+  "train_rows": 436,
+  "config": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 1000,
+    "seed": 42
+  },
+  "dataset": {
+    "name": "deepset/prompt-injections",
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "positive_label": 1
+  }
+}

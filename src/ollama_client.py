@@ -5,6 +5,7 @@ Kept deliberately small: plain `requests` calls, no SDK.
 
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -44,6 +45,7 @@ def run_metadata(cfg):
         "ollama_version": ollama_version(url),
         "models": digests,
         "options": cfg["options"],
+        "logical_cpus_visible": os.cpu_count(),
     }
 
 

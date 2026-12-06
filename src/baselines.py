@@ -9,6 +9,7 @@ with `score` = P(injection) and pred_label from the default 0.5 cut-off.
 """
 
 import json
+import os
 import time
 from datetime import datetime, timezone
 
@@ -48,7 +49,7 @@ def tfidf_lr(cfg):
         LogisticRegression(C=c["C"], max_iter=c["max_iter"], random_state=c["seed"]))
     model.fit(fit["text"], fit["label"])
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "trained_on": "fit", "train_rows": len(fit), "config": c, "dataset": cfg["dataset"]}
+            "logical_cpus_visible": os.cpu_count(), "trained_on": "fit", "train_rows": len(fit), "config": c, "dataset": cfg["dataset"]}
     for split in SPLITS:
         df = load_eval_split(split)
         scores, lat = [], []
@@ -68,7 +69,7 @@ def deberta(cfg):
     inj_idx = {v: int(k) for k, v in model.config.id2label.items()}[c["injection_label"]]
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "config": c, "torch": torch.__version__, "transformers": transformers.__version__,
-            "torch_threads": torch.get_num_threads(), "dataset": cfg["dataset"],
+            "logical_cpus_visible": os.cpu_count(), "torch_threads": torch.get_num_threads(), "dataset": cfg["dataset"],
             "process_rss_mb_after_load": round(psutil.Process().memory_info().rss / 2**20)}
     for split in SPLITS:
         df = load_eval_split(split)
