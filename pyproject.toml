@@ -10,4 +10,15 @@ dependencies = [
     "pyyaml>=6.0.4",
     "requests>=2.34.2",
     "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "transformers>=5.26.0",
 ]
+
+# CPU-only PyTorch wheels (no CUDA download).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

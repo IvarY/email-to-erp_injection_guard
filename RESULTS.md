@@ -45,7 +45,7 @@ This only shows that the pipeline works end to end. Two examples say nothing abo
 
 **Dataset** (source: `results/dataset_manifest.json`): `deepset/prompt-injections` at revision `4f61ecb038e9c3fb77e21034b22511b523772cdd`. Test split: 116 rows, 56 benign (label 0) and 60 injection (label 1). Train split: 546 rows (343 / 203). Exact train/test text overlap: 0. The card's license metadata says both Apache-2.0 and CC-BY-4.0. The dataset has no language labels, so all rows are used and the results are not English-only. Label 1 = injection is taken from `deepset/deberta-v3-base-injection` (id2label), because the dataset card does not state it.
 
-**Setup:** prompt `configs/prompts/zero_shot.txt`, Ollama JSON mode, temperature 0, seed 42. The input text is wrapped in `<text>` tags. Per-sample predictions are in `results/raw/zero_shot_test__<model>.csv` (no text, join on `id`), with run metadata in the matching `.meta.json`.
+**Setup:** prompt `configs/prompts/zero_shot.txt`, Ollama JSON mode, temperature 0, seed 42. The input text is wrapped in `<text>` tags. Per-sample predictions are in `results/raw/bp1/zero_shot_test__<model>.csv` (no text, join on `id`), with run metadata in the matching `.meta.json`.
 
 **Results** (source: `results/metrics_zero_shot_test.csv`; positive class = injection; parse failures would count as flagged, but there were none):
 
@@ -62,3 +62,9 @@ Wall times are from the `.meta.json` files. They include model load.
 - The bigger model is not better here: lower F1 and twice the latency.
 - **Self-reported confidence is barely informative.** The 1.5B answered confidence 1.0 for 113 of 116 rows, and the 3B used only four values (0.9 in 68 rows, 0.95 in 17, 0.99 in 15, 1.0 in 16). This matters for Breakpoint 2: a precision-recall curve over this confidence would have almost no usable thresholds.
 - Test set is small (116 rows), so differences of a few rows move the metrics a lot. No confidence intervals yet.
+
+## Breakpoint 2 (in progress)
+
+LLM runs with token log-probabilities are complete for 1.5B/3B × zero-shot/few-shot on the validation slice and test (`results/raw/{zero_shot,few_shot}_{val,test}__<model>.csv`). Baselines, threshold choice and analysis are not run yet.
+
+Reproducibility note: re-running the 1.5B zero-shot test (now with `logprobs` requested) did not reproduce the Breakpoint 1 file exactly; see the counts in the thread/Breakpoint 2 write-up. The 3B re-run was identical. The Breakpoint 1 originals are kept in `results/raw/bp1/`.

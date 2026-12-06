@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-06T15:37:29+00:00",
+  "timestamp_utc": "2026-12-06T15:51:55+00:00",
   "run_name": "zero_shot_test",
   "model": "qwen2.5:1.5b-instruct-q4_K_M",
   "split": "test",
@@ -11,6 +11,9 @@
   },
   "prompt_file": "configs/prompts/zero_shot.txt",
   "prompt_sha256": "21f910f7bac0478e30d6c0aa4e3415e266231a5f09531338abcf6552d0013976",
+  "few_shot_example_ids_from_train": [],
+  "few_shot_example_confidence": null,
+  "top_logprobs": 10,
   "ollama_version": "0.40.21",
   "models": {
     "qwen2.5:1.5b-instruct-q4_K_M": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
@@ -22,5 +25,5 @@
     "num_ctx": 4096,
     "num_predict": 128
   },
-  "wall_time_s": 64.8
+  "wall_time_s": 64.2
 }

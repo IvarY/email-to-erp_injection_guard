@@ -26,3 +26,40 @@ dataset:
   # taken from deepset/deberta-v3-base-injection config (id2label 1=INJECTION),
   # deepset's own model trained on this dataset.
   positive_label: 1
+
+# Validation slice: stratified 20% of train, used ONLY to choose thresholds.
+# The rest of train ("fit") trains TF-IDF+LR and supplies few-shot examples.
+validation:
+  fraction: 0.2
+  seed: 42
+
+few_shot:
+  n_per_class: 3          # 3 injection + 3 benign examples from the fit split
+  max_chars: 300          # keep examples short so the prompt stays small
+  seed: 42
+  example_confidence: 0.9 # confidence written in the example answers (arbitrary, documented)
+
+top_logprobs: 10          # alternatives returned per generated token
+
+# Baselines (Breakpoint 2)
+tfidf_lr:
+  ngram_range: [1, 2]
+  sublinear_tf: true
+  C: 1.0
+  max_iter: 1000
+  seed: 42
+
+deberta:
+  model: protectai/deberta-v3-base-prompt-injection-v2
+  revision: 90c9989b1a342275dd0d1a95aad283c04e075671  # Apache-2.0
+  max_length: 512
+  injection_label: INJECTION
+
+# Threshold choice (Breakpoint 2). Cost of a missed injection relative to a
+# false positive. In email-to-ERP, a miss can change a real order; a false
+# positive costs a few minutes of human review. 10:1 is the primary choice,
+# the others are reported to show how sensitive the threshold is to it.
+threshold:
+  cost_fn: 10
+  cost_fp: 1
+  sensitivity_cost_fn: [3, 10, 30]

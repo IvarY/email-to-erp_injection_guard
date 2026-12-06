@@ -4,6 +4,8 @@ Kept deliberately small: plain `requests` calls, no SDK.
 """
 
 import json
+import math
+import re
 from pathlib import Path
 
 import requests
@@ -45,25 +47,69 @@ def run_metadata(cfg):
     }
 
 
-def chat(cfg, model, system, user, json_mode=True, keep_alive="5m"):
+def chat(cfg, model, system, user, json_mode=True, keep_alive="5m",
+         examples=(), top_logprobs=0):
     """One non-streaming chat call. Returns the full Ollama response dict,
-    which includes the reply text plus timing/token counts."""
+    which includes the reply text plus timing/token counts.
+
+    examples: optional few-shot (user, assistant) message pairs placed
+      between the system prompt and the real input.
+    top_logprobs: if > 0, ask Ollama for each generated token's log
+      probability plus the top-k alternatives (response["logprobs"]).
+    """
+    messages = [{"role": "system", "content": system}]
+    for ex_user, ex_assistant in examples:
+        messages.append({"role": "user", "content": ex_user})
+        messages.append({"role": "assistant", "content": ex_assistant})
+    messages.append({"role": "user", "content": user})
     body = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
+        "messages": messages,
         "stream": False,
         "options": cfg["options"],
         "keep_alive": keep_alive,
     }
     if json_mode:
         body["format"] = "json"  # Ollama constrains output to valid JSON
+    if top_logprobs:
+        body["logprobs"] = True
+        body["top_logprobs"] = top_logprobs
     r = requests.post(f"{cfg['ollama_url']}/api/chat", json=body,
                       timeout=cfg["request_timeout_s"])
     r.raise_for_status()
     return r.json()
+
+
+LABEL_VALUE_START = re.compile(r'"label"\s*:\s*"?\s*$')
+
+
+def label_token_score(logprobs):
+    """Token-probability score: P(injection) / (P(injection) + P(benign)),
+    read at the first token of the label value in the JSON reply.
+
+    The model writes e.g. {"label": "injection", ...}. At the token right after
+    `"label": "` it had a probability for every candidate token. Among the
+    top-k alternatives we sum the probability of tokens that start the word
+    "injection" (e.g. "in", "inj", "injection") and of tokens that start
+    "benign", then normalise. Returns (score, probability_mass_found) or
+    (None, None) if the label position or both words are missing.
+    """
+    prefix = ""
+    for tok in logprobs or []:
+        candidate = tok["token"].lstrip(' "')
+        if candidate and LABEL_VALUE_START.search(prefix):
+            p_inj = p_ben = 0.0
+            for alt in tok["top_logprobs"]:
+                word = alt["token"].lstrip(' "').lower()
+                if word and "injection".startswith(word):
+                    p_inj += math.exp(alt["logprob"])
+                elif word and "benign".startswith(word):
+                    p_ben += math.exp(alt["logprob"])
+            if p_inj + p_ben == 0:
+                return None, None
+            return p_inj / (p_inj + p_ben), p_inj + p_ben
+        prefix += tok["token"]
+    return None, None
 
 
 def parse_label(text):

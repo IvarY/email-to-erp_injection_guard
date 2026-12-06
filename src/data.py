@@ -34,6 +34,15 @@ def load_split(split):
     return df
 
 
+def load_eval_split(name):
+    """`train`/`test` from parquet, or `fit`/`val` = parts of train from results/splits.json."""
+    if name in ("train", "test"):
+        return load_split(name)
+    splits = json.loads((ROOT / "results" / "splits.json").read_text())
+    train = load_split("train")
+    return train[train["id"].isin(splits[f"{name}_ids"])].reset_index(drop=True)
+
+
 def main():
     cfg = load_config()["dataset"]
     ds = load_dataset(cfg["name"], revision=cfg["revision"])

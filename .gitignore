@@ -16,3 +16,4 @@ hf_cache/
 .vscode/
 .idea/
 .DS_Store
+logs/
