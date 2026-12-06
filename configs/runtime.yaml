@@ -57,9 +57,9 @@ deberta:
 
 # Threshold choice (Breakpoint 2). Cost of a missed injection relative to a
 # false positive. In email-to-ERP, a miss can change a real order; a false
-# positive costs a few minutes of human review. 10:1 is the primary choice,
-# the others are reported to show how sensitive the threshold is to it.
+# positive costs a few minutes of human review. 10:1 is an assumption, used
+# for the headline table only; analyze.py also sweeps 1:1 to 100:1 and picks
+# thresholds by recall target and by review budget, which need no cost ratio.
 threshold:
   cost_fn: 10
   cost_fp: 1
-  sensitivity_cost_fn: [3, 10, 30]

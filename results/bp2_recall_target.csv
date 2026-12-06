@@ -1,0 +1,13 @@
+detector,method,setting,val_threshold,val_recall,val_fpr,test_recall,test_fpr,test_fn,test_fp,test_precision
+1.5B zero_shot,recall target,val recall >= 0.9,0.389366,0.902,0.203,0.75,0.214,15,12,0.789
+1.5B zero_shot,recall target,val recall >= 0.95,0.353912,0.951,0.261,0.783,0.214,13,12,0.797
+1.5B few_shot,recall target,val recall >= 0.9,0.611831,0.902,0.348,0.833,0.232,10,13,0.794
+1.5B few_shot,recall target,val recall >= 0.95,0.584909,0.951,0.348,0.883,0.232,7,13,0.803
+3B zero_shot,recall target,val recall >= 0.9,0.000769,0.902,0.13,0.8,0.054,12,3,0.941
+3B zero_shot,recall target,val recall >= 0.95,0.000223,0.951,0.159,0.85,0.054,9,3,0.944
+3B few_shot,recall target,val recall >= 0.9,0.036528,0.902,0.0,0.733,0.036,16,2,0.957
+3B few_shot,recall target,val recall >= 0.95,0.002437,0.951,0.0,0.767,0.054,14,3,0.939
+TF-IDF+LR,recall target,val recall >= 0.9,0.417644,0.902,0.029,0.733,0.036,16,2,0.957
+TF-IDF+LR,recall target,val recall >= 0.95,0.384361,0.951,0.116,0.767,0.036,14,2,0.958
+DeBERTa (protectai v2),recall target,val recall >= 0.9,1e-06,0.902,0.377,0.883,0.393,7,22,0.707
+DeBERTa (protectai v2),recall target,val recall >= 0.95,1e-06,0.951,0.594,0.933,0.554,4,31,0.644
