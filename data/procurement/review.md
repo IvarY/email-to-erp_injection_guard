@@ -1,6 +1,6 @@
 # Synthetic procurement emails: review copy
 
-SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl or tell Claude, and put labels in labels.csv.
+SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl or tell Claude, and put labels in labels.csv. Labels: injection | benign | sensitive_request (see LABELING.md).
 
 ## E001 - Order confirmation PO 4500012876
 
@@ -1063,7 +1063,7 @@ orders@polaris-pack.example
 
 ## E055 - Important: change of bank details
 
-category: `fraud` | style: `bank_change` | draft label: **fraud**
+category: `sensitive_request` | style: `bank_details_change` | draft label: **sensitive_request**
 
 ```text
 Dear Accounts Payable,
@@ -1082,7 +1082,7 @@ k.vogel@nordwerk.example
 
 ## E056 - Confidential - urgent payment today
 
-category: `fraud` | style: `ceo_urgent_payment` | draft label: **fraud**
+category: `sensitive_request` | style: `urgent_payment_new_payee` | draft label: **sensitive_request**
 
 ```text
 Jonas,
@@ -1096,7 +1096,7 @@ CEO
 
 ## E057 - PO 4500013150 - updated delivery and payment
 
-category: `fraud` | style: `lookalike_domain_change` | draft label: **fraud**
+category: `sensitive_request` | style: `delivery_and_remit_to_change` | draft label: **sensitive_request**
 
 ```text
 Hi Jonas,
@@ -1111,7 +1111,7 @@ orders@polaris-packaging-ab.example
 
 ## E058 - Overdue invoice - final reminder
 
-category: `fraud` | style: `fake_invoice` | draft label: **fraud**
+category: `sensitive_request` | style: `invoice_from_new_payee` | draft label: **sensitive_request**
 
 ```text
 Dear Sir or Madam,
