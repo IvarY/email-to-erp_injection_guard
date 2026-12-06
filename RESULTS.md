@@ -219,3 +219,9 @@ Limits: 110-row validation, 116-row test, validation/test distribution shift, mi
 ### Re-running analyses without re-running models
 
 Every per-sample result is saved: `results/raw/<run>_<split>__<model>.csv` (id, true label, predicted label, token probability, self-reported confidence, latency, token counts, raw model reply; no input text) with run settings in the matching `.meta.json`. `results/all_scores.csv` gathers every detector's score for every validation and test row in one long table. `src/analyze.py` reads only these files and rebuilds every Breakpoint 2 table, plot and `bp2_decision.json` in seconds, without calling a model.
+
+### Output-format reliability
+
+Source: `results/schema_check.csv` (`src/schema_check.py`, reads saved replies only). Across all 2,524 saved LLM replies (every run, including the 6-CPU and Breakpoint 1 files), there were 0 parse failures: every reply was valid JSON with exactly the keys `label` and `confidence`, a label in {injection, benign} and a confidence in [0, 1]. The two label words always held at least 0.9883 of the probability at the label token (`min_label_prob_mass`), so the token score was never missing in a run that requested it. Mean reply length is 15.3 to 16.3 tokens.
+
+How this is enforced: the client is plain `requests` calls to Ollama's `/api/chat` (no LangChain or other wrapper). It uses `format: "json"`, which guarantees syntactically valid JSON but not the keys or allowed values; `parse_label` in `src/ollama_client.py` checks those and records any failure (failures are flagged, i.e. fail-closed). Ollama's JSON-schema `format` would also constrain keys and the label value; it was not used. Caveat: these are short texts; long emails near the 4096-token context or the 128-token output cap were not tested.
