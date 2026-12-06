@@ -24,6 +24,12 @@ Outputs (results/):
   bp2_cost_sweep.csv      method 3, every detector at every k
   bp2_cost_winners.csv    method 3, cheapest detector on validation per k
   bp2_compute.csv         latency, run time, load time, peak RAM per detector
+  bp2_decision.json       the chosen detector and its validation threshold (config `decision`)
+  all_scores.csv          every per-sample score, all detectors and splits, long format
+                          (id, label, score, latency; no text) for ad-hoc queries
+
+Nothing here calls a model: it only reads results/raw/*.csv, so every table
+can be rebuilt (or a new one added) without re-running an experiment.
   plots/pr_curves_test.png, plots/pr_selfreported_vs_token.png
 """
 
@@ -176,9 +182,42 @@ def bench_name(bench):
 
 # ---- main -------------------------------------------------------------------
 
+def all_scores():
+    """One long table with every per-sample score, for querying without re-runs."""
+    parts = []
+    for name, stem, kind in detectors():
+        for split in ("val", "test"):
+            df = pd.read_csv(RAW / f"{stem.format(split=split)}.csv")
+            y, s, _ = load_scores(stem.format(split=split), kind)
+            parts.append(pd.DataFrame({
+                "detector": name, "score_kind": kind, "split": split, "id": df["id"],
+                "y_true": y, "score": s, "score_missing": (df["p_injection_token"].isna()
+                                                           if kind == "token" else False),
+                "latency_s": df["latency_s"], "source_file": f"raw/{stem.format(split=split)}.csv"}))
+    return pd.concat(parts, ignore_index=True)
+
+
+def decision(full_cfg):
+    """Apply the decision rule from configs/runtime.yaml (on validation only)."""
+    d = full_cfg["decision"]
+    stem = {n: st for n, st, k in detectors() if k != "self"}[d["detector"]]
+    kind = "token" if d["detector"] in [f"{s} {p}" for s in LLMS for p in ("zero_shot", "few_shot")] else "baseline"
+    y_val, s_val, _ = load_scores(stem.format(split="val"), kind)
+    y_test, s_test, _ = load_scores(stem.format(split="test"), kind)
+    t = threshold_by_budget(y_val, s_val, d["max_val_fpr"])
+    out = {"rule": d, "threshold": float(t),
+           "val": metrics(y_val, s_val, t), "test": metrics(y_test, s_test, t),
+           "source": f"raw/{stem.format(split='val')}.csv, raw/{stem.format(split='test')}.csv"}
+    (RES / "bp2_decision.json").write_text(json.dumps(out, indent=2))
+    return out
+
+
 def main():
-    cfg = load_config()["threshold"]
+    full_cfg = load_config()
+    cfg = full_cfg["threshold"]
     PLOTS.mkdir(parents=True, exist_ok=True)
+    all_scores().to_csv(RES / "all_scores.csv", index=False)
+    print("decision:", json.dumps(decision(full_cfg)))
     comp, recall_rows, budget_rows, sweep = [], [], [], []
     curves = {}
     for name, stem, kind in detectors():

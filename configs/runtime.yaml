@@ -63,3 +63,12 @@ deberta:
 threshold:
   cost_fn: 10
   cost_fp: 1
+
+# Breakpoint 2 decision (made by the user, 2026-12-06). Needs business input
+# in a real deployment; see RESULTS.md. analyze.py computes the threshold on
+# validation from this rule and writes it to results/bp2_decision.json, which
+# Breakpoint 3 reads.
+decision:
+  detector: 3B few_shot          # Qwen2.5 3B, few-shot prompt, token-probability score
+  method: review budget
+  max_val_fpr: 0.10              # flag at most 10% of legitimate texts (on validation)

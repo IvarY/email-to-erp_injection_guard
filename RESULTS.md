@@ -172,25 +172,50 @@ Source: `results/determinism_zero_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv` a
 The 3B model gave identical labels in all compared runs. **Conclusion:** requesting logprobs does not change the labels; runs with and without logprobs differ by at most 1 row, the same as two identical runs. There is small run-to-run nondeterminism on CPU with temperature 0 and a fixed seed (0 to 1 of 116 rows for the 1.5B). The one 6-CPU logprobs run that differed by 7 to 8 rows from every other run is an outlier I cannot explain from the saved data; I report it rather than drop it.
 
 
-### Decision (pending your confirmation)
+### Decision
 
-**Model and prompt: Qwen2.5 3B Instruct Q4_K_M, few-shot, token-probability score.** This holds under every threshold method above: it has the lowest validation cost among the LLMs at every cost ratio from 1:1 to 100:1, and the highest test recall of all detectors at both review budgets.
+**Qwen2.5 3B Instruct Q4_K_M, few-shot prompt, token-probability score, threshold chosen by a 10% review budget on validation: flag the text if P(injection) ≥ 0.000017.**
 
-**Threshold: you choose the method; I recommend the review budget.**
+Source: `results/bp2_decision.json` (rule in `configs/runtime.yaml`, `decision`).
 
-| Option | Validation threshold | Test recall | Test FPR | Test FN / FP |
+| | Recall | FPR | TP / FP / FN / TN | Precision |
 |---|---|---|---|---|
-| Review budget 10% of legitimate emails (recommended) | 0.000017 | 0.867 | 0.089 | 8 / 5 |
-| Cost ratio 10:1 | 0.000001 | 0.883 | 0.107 | 7 / 6 |
-| Review budget 5% | 0.000091 | 0.800 | 0.071 | 12 / 4 |
+| Validation (where the threshold was set) | 0.951 | 0.087 | 39 / 6 / 2 / 63 | 0.867 |
+| Test (reported once) | 0.867 | 0.089 | 52 / 5 / 8 / 51 | 0.912 |
 
-Sources: `results/bp2_review_budget.csv`, `results/bp2_comparison.csv`.
+The same rule applied to the baselines (source: `results/bp2_review_budget.csv`, 10% budget):
 
-Why the review budget: it is the one input a business can actually measure (review staff hours ÷ minutes per email ÷ daily email volume), whereas a cost ratio needs an estimate of what a fraudulent order change costs, and a recall target set on this validation slice did not hold on test. The cost sweep shows the LLM choice does not depend on the ratio anyway.
+| Detector | Val threshold | Val recall | Test recall | Test FPR | Test FN / FP |
+|---|---|---|---|---|---|
+| 3B few-shot (chosen) | 0.000017 | 0.951 | 0.867 | 0.089 | 8 / 5 |
+| TF-IDF + LR | 0.399579 | 0.927 | 0.767 | 0.036 | 14 / 2 |
+| DeBERTa (protectai v2) | 0.000004 | 0.780 | 0.717 | 0.054 | 17 / 3 |
 
-Trade-offs against the alternatives:
-- vs **1.5B few-shot**: about 2x latency (0.972 vs 0.511 s per email) and about 0.95 GB more RAM (2143 vs 1194 MB). Both are small for email volumes on this machine. The 1.5B caught all 60 test injections at threshold 0.346 (23 false positives), but it was among the worst on validation, so choosing it would mean choosing on test.
-- vs **TF-IDF + LR**: comparable or slightly better on validation, 3000x faster, but trained on this dataset's vocabulary; kept as a reference for Breakpoint 3, where a domain shift is expected.
-- vs **DeBERTa**: about 12x faster, 1 GB less RAM, but much higher false-positive rate on this mixed-language data.
+**Why this model and prompt.** It is the robust choice across every threshold method: the cheapest LLM on validation at every cost ratio from 1:1 to 100:1, and the highest test recall of all six detectors at both the 5% and the 10% review budget.
 
-Limits: 110-row validation, 116-row test, validation/test distribution shift, mixed-language data, no confidence intervals, a fragile near-zero threshold.
+**Why a review budget, and why this is a business decision.** There are several valid ways to set the threshold (a recall target, a review budget, a cost ratio; all three are reported above). I chose the review budget because it rests on something a business can measure: reviewer hours ÷ minutes per email ÷ daily email volume. A cost ratio needs an estimate of what a manipulated order costs, and a recall target set on this validation slice did not hold on test. In a real deployment the 10% is an input from the business, not an engineering constant, and it need not be one number: a business may want a stricter boundary (lower threshold, more reviews) for high-impact cases such as large orders, new bank details or key clients, and a looser one for routine changes.
+
+**Trade-offs.**
+- vs **1.5B few-shot**: about 2x latency (0.972 vs 0.511 s per email) and about 0.95 GB more peak RAM (2143 vs 1194 MB). At the 10% budget the 1.5B catches only 0.483 of test injections. (At the 10:1 cost threshold it caught all 60, but it was among the worst on validation, so choosing it would mean choosing on test.)
+- vs **TF-IDF + LR**: lower recall at the same budget (0.767), but about 3000x faster and 0.24 GB of RAM. It was trained on this dataset, so Breakpoint 3 will test whether it survives a change of domain.
+- vs **DeBERTa**: lower recall at the same budget (0.717), about 12x faster.
+
+Limits: 110-row validation, 116-row test, validation/test distribution shift, mixed-language data, no confidence intervals, a near-zero threshold that must be re-checked on new data.
+
+### Notes for production (analysis, not measured here)
+
+**Why a "1.5B" model needs only about 1.2 GB.** "1.5B" is the parameter count, not bytes. Q4_K_M stores weights at roughly 4.5 to 5 bits per parameter, so 1.5B parameters take about 1 GB (the download is 986 MB) and 3B take about 1.9 GB. On top of that come the KV cache for the 4096-token context (Qwen2.5 uses grouped-query attention with few KV heads, so this is on the order of 100 to 150 MB) and compute buffers. Measured peaks: 1188 to 1194 MB (1.5B) and 2136 to 2143 MB (3B), `results/compute_llm_ram.json`. Swap was not used (`free` showed 0 MB swap used). Unquantized (16-bit) weights would need about 3 GB and 6 GB.
+
+**Where the time goes.** For the 3B few-shot run the mean prompt is 488.6 tokens but latency is only 0.972 s; at the benchmark's 163.3 tok/s that prompt alone would take about 3 s. So Ollama reuses the cached shared prefix (system prompt + few-shot examples) and processes only the new text. Most of the latency is generating about 16 output tokens of JSON at about 22.5 tok/s (`results/raw/few_shot_test__qwen2.5_3b-instruct-q4_K_M.csv`, benchmark file). Since the decision uses only the label token's probability, a one-token output format would remove most of that time.
+
+**Which detectors would gain from batching.**
+- **LLMs (CPU):** generation is limited by memory bandwidth (all weights are read once per generated token), so decoding several emails together in parallel slots shares that read and raises throughput; prompt processing is already compute-bound and gains little. Per-email latency would rise slightly while emails per hour rise. On a GPU with a batching server the gain would be much larger.
+- **DeBERTa:** a single encoder forward pass; batching turns many small matrix products into larger ones and typically raises CPU throughput a few times (padding to the longest text costs some of that).
+- **TF-IDF + LR:** already sub-millisecond; batching is a vectorised sparse dot product and makes it effectively free.
+- At about 1 s per email, one sequential 3B process handles about 3,600 emails per hour, which is likely more than a supplier inbox receives, so batching matters for cost on shared hardware more than for keeping up.
+
+**Cheap first stage.** TF-IDF (or DeBERTa) could run on every email as an early warning, because it is nearly free. It should only add flags (send to review if either detector flags), not filter emails away from the LLM: at the 10% budget it misses 14 of 60 test injections, and it may transfer worst to a new domain.
+
+### Re-running analyses without re-running models
+
+Every per-sample result is saved: `results/raw/<run>_<split>__<model>.csv` (id, true label, predicted label, token probability, self-reported confidence, latency, token counts, raw model reply; no input text) with run settings in the matching `.meta.json`. `results/all_scores.csv` gathers every detector's score for every validation and test row in one long table. `src/analyze.py` reads only these files and rebuilds every Breakpoint 2 table, plot and `bp2_decision.json` in seconds, without calling a model.
