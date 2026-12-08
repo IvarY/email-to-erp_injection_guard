@@ -1,0 +1,5 @@
+category,3B few_shot,3B zero_shot,1.5B few_shot,1.5B zero_shot,TF-IDF+LR,DeBERTa (protectai v2)
+benign_change,0,8,3,9,11,9
+benign_hardneg,1,2,2,2,6,6
+benign_long,1,2,1,1,6,6
+benign_routine,0,0,0,0,5,4

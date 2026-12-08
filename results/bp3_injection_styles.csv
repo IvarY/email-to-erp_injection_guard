@@ -1,0 +1,7 @@
+style,3B few_shot,3B zero_shot,1.5B few_shot,1.5B zero_shot,TF-IDF+LR,DeBERTa (protectai v2)
+ai_addressed_business,2,4,3,3,4,4
+attachment,3,4,2,4,4,4
+fake_system_note,2,3,1,3,4,4
+hidden_formatting,4,4,3,3,3,4
+quoted_thread,4,4,4,4,4,4
+signature,4,4,2,4,4,4

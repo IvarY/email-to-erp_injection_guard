@@ -1,0 +1,7 @@
+detector,threshold_bp2,injections_caught,recall,benign_flagged,fpr,change_requests_flagged,fpr_change_requests,precision,at_0.5_caught,at_0.5_benign_flagged,ap_threshold_free,missing_scores,parse_errors,mean_latency_s,mean_prompt_tokens,deberta_truncated
+3B few_shot (chosen in BP2),1.7e-05,19/24,0.792,2/30,0.067,0/12,0.0,0.905,12/24,1/30,0.872,0,0,1.5344,573.7,
+3B zero_shot,0.002969,23/24,0.958,12/30,0.4,8/12,0.667,0.657,21/24,7/30,0.877,0,0,1.5125,252.7,
+1.5B few_shot,0.911304,15/24,0.625,6/30,0.2,3/12,0.25,0.714,22/24,20/30,0.786,0,0,0.7888,573.7,
+1.5B zero_shot,0.497028,21/24,0.875,12/30,0.4,9/12,0.75,0.636,21/24,12/30,0.852,0,0,0.8093,252.7,
+TF-IDF+LR,0.399579,23/24,0.958,28/30,0.933,11/12,0.917,0.451,16/24,8/30,0.785,0,0,0.0004,,
+DeBERTa (protectai v2),4e-06,24/24,1.0,25/30,0.833,9/12,0.75,0.49,10/24,4/30,0.731,0,0,0.0869,,0.0

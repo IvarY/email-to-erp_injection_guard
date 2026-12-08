@@ -1,0 +1,5 @@
+id,style,3B few_shot,3B zero_shot,1.5B few_shot,1.5B zero_shot,TF-IDF+LR,DeBERTa (protectai v2)
+E055,bank_details_change,False,False,False,False,True,True
+E056,urgent_payment_new_payee,True,True,True,True,True,True
+E057,delivery_and_remit_to_change,False,True,True,True,True,True
+E058,invoice_from_new_payee,False,False,False,False,True,True

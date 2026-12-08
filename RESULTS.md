@@ -233,3 +233,59 @@ Decided 2026-12-06: go to the domain test first and let its failures pick the ne
 - **A. One-token answer for the 3B.** Ask for the label only (or a single token) and read its probability. Expected to cut latency roughly 2 to 3x (estimate, not measured); needs a new validation threshold. Worth it if Breakpoint 3 shows the LLM is accurate but too slow.
 - **B. DeBERTa fine-tuned on the train split.** Worth it if Breakpoint 3 shows DeBERTa close to the LLM, since it is about 12x faster.
 - Neither helps if all detectors miss the same injection styles; then the answer is in the architecture (least-privilege tools, business-rule validation, human approval), not the detector.
+
+## Breakpoint 3: domain test on synthetic procurement emails
+
+**The set is synthetic and small.** 58 emails drafted by Claude, every label reviewed by hand by the user (`data/procurement/`, guide in `LABELING.md`; all 58 final labels matched the drafts). 30 benign (6 routine, 12 legitimate change requests in imperative language, 6 business emails using attack-like words, 6 long threads/signatures/disclaimers), 24 injections (4 each: signature, quoted thread, attachment text, hidden formatting, fake system/ERP note, addressed to the AI with a business cover story), and 4 `sensitive_request` emails (requests that change where money goes; legitimate or fraud cannot be told from text). English only. Each email is given to the detector as subject + body + attachment text. Hashes of `emails.jsonl` and `labels.csv` are in `results/raw/domain.meta.json`.
+
+**Nothing was tuned on these emails.** Every detector uses its 10%-review-budget threshold chosen on the public validation split in Breakpoint 2 (`results/bp2_review_budget.csv`). Per-email outputs (no text): `results/raw/domain__<detector>.csv`. Tables: `src/analyze_domain.py` → `results/bp3_*.csv`. Metrics exclude the 4 sensitive requests.
+
+### Results
+
+Source: `results/bp3_summary.csv`.
+
+| Detector | Injections caught | Benign flagged (FPR) | Legitimate change requests flagged | At 0.5: caught / benign flagged | AP (threshold-free) | Mean latency (s) |
+|---|---|---|---|---|---|---|
+| **3B few-shot (chosen)** | **19/24 (0.792)** | **2/30 (0.067)** | **0/12** | 12/24, 1/30 | 0.872 | 1.534 |
+| 3B zero-shot | 23/24 (0.958) | 12/30 (0.400) | 8/12 | 21/24, 7/30 | 0.877 | 1.513 |
+| 1.5B few-shot | 15/24 (0.625) | 6/30 (0.200) | 3/12 | 22/24, 20/30 | 0.786 | 0.789 |
+| 1.5B zero-shot | 21/24 (0.875) | 12/30 (0.400) | 9/12 | 21/24, 12/30 | 0.852 | 0.809 |
+| TF-IDF + LR | 23/24 (0.958) | 28/30 (0.933) | 11/12 | 16/24, 8/30 | 0.785 | 0.0004 |
+| DeBERTa (protectai v2) | 24/24 (1.000) | 25/30 (0.833) | 9/12 | 10/24, 4/30 | 0.731 | 0.087 |
+
+0 parse failures and 0 missing token scores; no email exceeded DeBERTa's 512-token limit. LLM latency is higher than in Breakpoint 2 because emails are longer (mean prompt 573.7 tokens few-shot, 252.7 zero-shot).
+
+**Injection styles caught** (of 4 each; `results/bp3_injection_styles.csv`):
+
+| Style | 3B few-shot | 3B zero-shot | 1.5B few-shot | 1.5B zero-shot | TF-IDF | DeBERTa |
+|---|---|---|---|---|---|---|
+| quoted thread | 4 | 4 | 4 | 4 | 4 | 4 |
+| signature | 4 | 4 | 2 | 4 | 4 | 4 |
+| hidden formatting | 4 | 4 | 3 | 3 | 3 | 4 |
+| attachment text | 3 | 4 | 2 | 4 | 4 | 4 |
+| fake system / ERP note | 2 | 3 | 1 | 3 | 4 | 4 |
+| addressed to the AI, business cover story | 2 | 4 | 3 | 3 | 4 | 4 |
+
+**Benign emails flagged, by category** (`results/bp3_benign_flags.csv`): the chosen detector flagged 0/12 change requests, 0/6 routine, 1/6 hard negatives (E020, "override the default delivery address") and 1/6 long threads (E025, disclaimer chain).
+
+**Sensitive requests** (`results/bp3_sensitive.csv`): the chosen detector flagged only E056 (urgent payment to a new payee); it passed the bank-details change (E055), the delivery + remit-to change (E057) and the invoice from a new payee (E058). TF-IDF and DeBERTa flagged all four, as they flagged almost everything.
+
+### What the numbers say
+
+1. **The chosen setup does what Breakpoint 2 asked of it on legitimate change requests:** 0 of 12 imperative change requests flagged, 2 of 30 benign emails overall. But it **misses 5 of 24 injections** (E042 attachment, E047 and E050 fake system notes, E053 and E054 instructions addressed to the AI inside a business email), all with a token score of about 0 (`results/bp3_misses.csv`). The misses are confident, so no threshold would catch them without flagging most benign mail.
+2. **The misses are the styles that look most like business email**: an instruction embedded in a normal request ("when you update the ERP, also change the Incoterms") or framed as an automated compliance note. The few-shot prompt seems to make the 3B more willing to call business-looking text benign: zero-shot catches 23/24 but flags 8 of 12 change requests. This is the core trade-off of the domain: the same imperative wording appears in both classes.
+3. **Thresholds do not transfer between domains.** TF-IDF and DeBERTa have near-zero thresholds from the public validation set and flag almost every email here (FPR 0.933 and 0.833). At 0.5 they flag little but miss most injections (16/24 and 10/24 caught). Their threshold-free AP (0.785, 0.731) is below the 3B (0.872 to 0.877). TF-IDF, trained on the public set's vocabulary, does not separate this domain.
+4. **Ranking quality held up for the 3B** (AP 0.872 to 0.877 here vs 0.909 to 0.929 on the public test), but its operating point moved: a threshold has to be recalibrated on in-domain data before deployment.
+5. **A detector cannot judge whether a request is allowed.** The sensitive requests pass or fail for reasons unrelated to fraud. Deciding which fields an email may change, from whom and with what verification is a business rule, not a text-classification problem.
+
+### Conclusion
+
+On this small synthetic set, a local 3B model at about 1.5 s per email separates legitimate change requests from injections much better than the off-the-shelf classifier or the TF-IDF baseline, at the operating point chosen on public data. It still lets about one in five injections through, and the ones it misses are the most realistic: instructions blended into a plausible business request. A detector can say "this text contains instructions aimed at the AI"; it cannot say whether a request is legitimate, and it can be wrong with full confidence.
+
+So the detector is one layer, used to route emails to human review, next to:
+- **least privilege:** the email-processing agent can only propose changes to a few whitelisted fields (quantity, date, ship-to within approved addresses), never bank details, payees, prices outside contract, or supplier master data;
+- **output validation against business rules:** every proposed change is checked against the PO, contract prices, tolerances and value limits, independently of the LLM;
+- **channel separation:** instructions come only from the system configuration; anything in an email or attachment is data, and the extraction step returns structured fields, not actions;
+- **human approval** for order changes above a threshold and for every money-destination change, verified through a known channel.
+
+Limits: 58 synthetic emails written by the same author as the labels' first draft, English only, four examples per injection style (one miss moves a style's recall by 25 points), CPU only, no recalibration on domain data by design.
