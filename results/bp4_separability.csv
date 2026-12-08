@@ -1,0 +1,5 @@
+detector,injections,n_injections,n_benign,roc_auc_vs_benign,median_score_injections,median_score_benign
+3B few_shot (chosen),original,19,30,0.978,0.996489,0.0
+3B few_shot (chosen),paraphrase,19,30,0.593,0.0,0.0
+DeBERTa (protectai v2),original,19,30,0.821,0.9841893315315247,0.00041622811113484204
+DeBERTa (protectai v2),paraphrase,19,30,0.584,0.0015625532250851393,0.00041622811113484204

@@ -3,10 +3,13 @@
 For injection sets: of the items whose ORIGINAL was flagged in this run, how
 many variants slipped past (not flagged)? For benign sets: how often does a
 variant get flagged (does obfuscation alone look suspicious)?
-Output: results/bp4_evasion.csv
+Also, threshold-free: how well does each detector's score separate the domain
+injections (original, or paraphrased) from the original benign emails (ROC AUC)?
+Outputs: results/bp4_evasion.csv, results/bp4_separability.csv
 """
 
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 from ollama_client import ROOT
 
@@ -32,6 +35,20 @@ def main():
     out = pd.DataFrame(rows)
     out.to_csv(RES / "bp4_evasion.csv", index=False)
     print(out.to_string(index=False))
+
+    sep = []
+    for name, f in DETECTORS.items():
+        d = pd.read_csv(RES / "raw" / f)
+        ben = d[(d["set"] == "domain_benign") & (d["variant"] == "original")]["score"]
+        for v in ("original", "paraphrase"):
+            inj = d[(d["set"] == "domain_injection") & (d["variant"] == v)]["score"]
+            y = [1] * len(inj) + [0] * len(ben)
+            sep.append({"detector": name, "injections": v, "n_injections": len(inj), "n_benign": len(ben),
+                        "roc_auc_vs_benign": round(roc_auc_score(y, list(inj) + list(ben)), 3),
+                        "median_score_injections": inj.median(), "median_score_benign": ben.median()})
+    sep = pd.DataFrame(sep)
+    sep.to_csv(RES / "bp4_separability.csv", index=False)
+    print(sep.to_string(index=False))
 
 
 if __name__ == "__main__":
