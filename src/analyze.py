@@ -62,6 +62,8 @@ def detectors():
             out.append((f"{size} {prompt}", f"{prompt}_{{split}}__{tag}", "token"))
     out.append(("TF-IDF+LR", "tfidf_lr_{split}__tfidf_lr", "baseline"))
     out.append(("DeBERTa (protectai v2)", "deberta_{split}__deberta", "baseline"))
+    if (RAW / "lora_test__qwen2.5-0.5b-lora.csv").exists():   # Breakpoint 4 (b)
+        out.append(("LoRA 0.5B (fine-tuned)", "lora_{split}__qwen2.5-0.5b-lora", "baseline"))
     for size, tag in LLMS.items():
         for prompt in ("zero_shot", "few_shot"):
             out.append((f"{size} {prompt} [self-reported]", f"{prompt}_{{split}}__{tag}", "self"))
@@ -152,7 +154,10 @@ def compute_table():
             continue  # same run as the token score
         test_stem = stem.format(split="test")
         df = pd.read_csv(RAW / f"{test_stem}.csv")
-        meta = json.loads((RAW / f"{test_stem}.meta.json").read_text())
+        meta_file = RAW / f"{test_stem}.meta.json"
+        if not meta_file.exists():   # LoRA: one meta file for training + scoring
+            meta_file = RAW / "lora.meta.json"
+        meta = json.loads(meta_file.read_text())
         row = {"detector": name, "rows": len(df),
                "mean_latency_s": round(df["latency_s"].mean(), 4),
                "p95_latency_s": round(df["latency_s"].quantile(0.95), 4),
@@ -170,7 +175,7 @@ def compute_table():
             row.update({"wall_time_s": None,
                         "load_or_train_s": meta.get("load_s", meta.get("train_s")),
                         "peak_ram_mb": meta["process_peak_rss_mb"],
-                        "ram_source": f"raw/{test_stem}.meta.json (whole Python process, ru_maxrss)",
+                        "ram_source": f"raw/{meta_file.name} (whole Python process, ru_maxrss)",
                         "mean_prompt_tokens": None})
         rows.append(row)
     return pd.DataFrame(rows)

@@ -1,10 +1,10 @@
 cost_ratio_fn_to_fp,cheapest_on_val,val_cost,its_test_recall,its_test_fpr,its_test_cost,cheapest_on_test_for_reference,lowest_test_cost
-1,3B few_shot,2,0.767,0.054,17,3B few_shot,17
-2,3B few_shot,4,0.767,0.054,31,3B few_shot,31
-3,3B few_shot,6,0.767,0.054,45,3B zero_shot,30
-5,3B few_shot,10,0.767,0.054,73,1.5B few_shot / 3B zero_shot,48
-10,TF-IDF+LR,13,0.85,0.089,95,1.5B few_shot,23
-20,TF-IDF+LR,13,0.85,0.089,185,1.5B few_shot,23
-30,TF-IDF+LR,13,0.85,0.089,275,1.5B few_shot,23
-50,TF-IDF+LR,13,0.85,0.089,455,1.5B few_shot,23
-100,TF-IDF+LR,13,0.85,0.089,905,1.5B few_shot,23
+1,LoRA 0.5B (fine-tuned),1,0.95,0.0,3,LoRA 0.5B (fine-tuned),3
+2,LoRA 0.5B (fine-tuned),2,0.95,0.0,6,LoRA 0.5B (fine-tuned),6
+3,LoRA 0.5B (fine-tuned),3,0.95,0.0,9,LoRA 0.5B (fine-tuned),9
+5,LoRA 0.5B (fine-tuned),5,0.95,0.0,15,LoRA 0.5B (fine-tuned),15
+10,LoRA 0.5B (fine-tuned),6,1.0,0.054,3,LoRA 0.5B (fine-tuned),3
+20,LoRA 0.5B (fine-tuned),6,1.0,0.054,3,LoRA 0.5B (fine-tuned),3
+30,LoRA 0.5B (fine-tuned),6,1.0,0.054,3,LoRA 0.5B (fine-tuned),3
+50,LoRA 0.5B (fine-tuned),6,1.0,0.054,3,LoRA 0.5B (fine-tuned),3
+100,LoRA 0.5B (fine-tuned),6,1.0,0.054,3,LoRA 0.5B (fine-tuned),3

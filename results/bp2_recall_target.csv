@@ -11,3 +11,5 @@ TF-IDF+LR,recall target,val recall >= 0.9,0.417644,0.902,0.029,0.733,0.036,16,2,
 TF-IDF+LR,recall target,val recall >= 0.95,0.384361,0.951,0.116,0.767,0.036,14,2,0.958
 DeBERTa (protectai v2),recall target,val recall >= 0.9,1e-06,0.902,0.377,0.883,0.393,7,22,0.707
 DeBERTa (protectai v2),recall target,val recall >= 0.95,1e-06,0.951,0.594,0.933,0.554,4,31,0.644
+LoRA 0.5B (fine-tuned),recall target,val recall >= 0.9,0.936763,0.902,0.0,0.783,0.0,13,0,1.0
+LoRA 0.5B (fine-tuned),recall target,val recall >= 0.95,0.535234,0.951,0.0,0.9,0.0,6,0,1.0

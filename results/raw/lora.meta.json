@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-12-08T15:37:11+00:00",
+  "logical_cpus_visible": 12,
+  "torch_threads": 6,
+  "config": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "trained_on": "fit",
+    "max_length": 256,
+    "epochs": 3,
+    "batch_size": 8,
+    "learning_rate": 0.0002,
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "seed": 42
+  },
+  "train_rows": 436,
+  "trainable_params": 542464,
+  "total_params": 494577024,
+  "train_s": 363.2,
+  "s_per_step": 2.201,
+  "process_peak_rss_mb": 8918,
+  "torch": "2.15.0+cpu"
+}

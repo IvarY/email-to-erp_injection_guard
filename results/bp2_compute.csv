@@ -5,3 +5,4 @@ detector,rows,mean_latency_s,p95_latency_s,sum_latency_s,logical_cpus,wall_time_
 3B few_shot,116,0.9721,1.353,112.8,12,112.8,2.8,2143,compute_llm_ram.json (Ollama runner VmHWM); load: benchmark 2026-12-06T16:05:53+00:00,488.6
 TF-IDF+LR,116,0.0003,0.0004,0.0,12,,0.033,241,"raw/tfidf_lr_test__tfidf_lr.meta.json (whole Python process, ru_maxrss)",
 DeBERTa (protectai v2),116,0.0773,0.1043,9.0,12,,2.47,1126,"raw/deberta_test__deberta.meta.json (whole Python process, ru_maxrss)",
+LoRA 0.5B (fine-tuned),116,0.1136,0.198,13.2,12,,363.2,8918,"raw/lora.meta.json (whole Python process, ru_maxrss)",

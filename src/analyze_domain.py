@@ -19,6 +19,21 @@ from ollama_client import ROOT
 RES = ROOT / "results"
 RAW = RES / "raw"
 ORDER = ["3B few_shot", "3B zero_shot", "1.5B few_shot", "1.5B zero_shot", "TF-IDF+LR", "DeBERTa (protectai v2)"]
+LORA = "LoRA 0.5B (fine-tuned)"
+
+
+def add_lora():
+    """Breakpoint 4 (b): apply the LoRA model's 10%-review-budget threshold (chosen on
+    validation in analyze.py) to its procurement-email scores."""
+    scores = RAW / "domain__LoRA_0.5B_scores.csv"
+    if not scores.exists():
+        return
+    t = pd.read_csv(RES / "bp2_review_budget.csv")
+    th = float(t[(t["detector"] == LORA) & (t["setting"] == "val FPR <= 0.1")]["val_threshold"].iloc[0])
+    d = pd.read_csv(scores).assign(threshold_bp2=th)
+    d["flagged"] = d["score"] >= th
+    d.to_csv(RAW / f"{stem(LORA)}.csv", index=False)
+    ORDER.append(LORA)
 CHOSEN = "3B few_shot"
 
 
@@ -27,6 +42,7 @@ def stem(name):
 
 
 def main():
+    add_lora()
     summary, styles, benign, sens, misses = [], [], [], [], []
     for name in ORDER:
         d = pd.read_csv(RAW / f"{stem(name)}.csv")

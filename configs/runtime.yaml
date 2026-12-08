@@ -72,3 +72,18 @@ decision:
   detector: 3B few_shot          # Qwen2.5 3B, few-shot prompt, token-probability score
   method: review budget
   max_val_fpr: 0.10              # flag at most 10% of legitimate texts (on validation)
+
+# Breakpoint 4 (b): LoRA fine-tune of a small model as a classifier (CPU).
+lora:
+  base_model: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775   # Apache-2.0
+  trained_on: fit            # same 80% of train as TF-IDF; val is for the threshold only
+  max_length: 256            # tokens; longer texts are truncated
+  epochs: 3
+  batch_size: 8
+  learning_rate: 0.0002
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+  seed: 42
