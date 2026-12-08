@@ -1,0 +1,6 @@
+text_chars,tokens_llama,tokens_hf,same_token_ids,cos_last_postnorm,cos_last_prenorm,cos_mean_postnorm,norm_ratio_llama_vs_hf
+59,12,12,True,0.9901,0.7811,0.6645,0.9852
+72,14,14,True,0.9796,0.8988,0.7662,0.9534
+17,4,4,True,0.9568,0.6589,0.8229,1.049
+86,13,13,True,0.9939,0.8031,0.7423,0.9844
+89,17,17,True,0.9952,0.8086,0.8542,1.0129

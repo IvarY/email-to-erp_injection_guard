@@ -88,6 +88,9 @@ def chat(cfg, model, system, user, json_mode=True, keep_alive="5m",
         "options": cfg["options"],
         "keep_alive": keep_alive,
     }
+    think = next((m.get("think") for m in cfg["models"] if m["tag"] == model), None)
+    if think is not None:
+        body["think"] = think    # reasoning models (Qwen3.5): False = answer directly, no thinking block
     if json_mode:
         body["format"] = "json"  # Ollama constrains output to valid JSON
     if top_logprobs:

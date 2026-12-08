@@ -18,9 +18,10 @@ from ollama_client import ROOT
 
 RES = ROOT / "results"
 RAW = RES / "raw"
-MODELS = ["qwen2.5_0.5b-instruct-q4_K_M", "qwen2.5_1.5b-instruct-q4_K_M", "qwen2.5_3b-instruct-q4_K_M"]
+MODELS = ["qwen2.5_0.5b-instruct-q4_K_M", "qwen2.5_1.5b-instruct-q4_K_M", "qwen2.5_3b-instruct-q4_K_M",
+          "qwen2.5_7b-instruct-q4_K_M"]
 SIZE = {"qwen2.5_0.5b-instruct-q4_K_M": "0.5B", "qwen2.5_1.5b-instruct-q4_K_M": "1.5B",
-        "qwen2.5_3b-instruct-q4_K_M": "3B"}
+        "qwen2.5_3b-instruct-q4_K_M": "3B", "qwen2.5_7b-instruct-q4_K_M": "7B"}
 
 
 def load(path):

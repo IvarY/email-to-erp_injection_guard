@@ -476,3 +476,37 @@ Cost of the new torch runs (`results/raw/probe*.meta.json`, `lora_lpft.meta.json
 - **Quantization is not why the 0.5B is weak.** fp16 vs Q4_K_M with the same prompt: test AP 0.783 vs 0.866 (few-shot) and 0.683 vs 0.697 (zero-shot); procurement AP 0.486 vs 0.429 and 0.379 vs 0.391. Both are poor. A one-test-set comparison, but no sign that Q4 costs quality here.
 - **yes/no vs JSON for the chosen 3B few-shot on the evasion set.** yes/no flags fewer obfuscated benign texts (68/250 vs 129/250) and separates paraphrases better (AUC 0.737 vs 0.593), but more obfuscated injections slip past (24/180 vs 4/195) and paraphrases still nearly all slip (16/18 vs 17/19).
 - **Only the prompted 3B few-shot keeps procurement false positives low** (JSON 2/30, yes/no 1/30, 0/12 change requests). That is still the decision; the business-specific "which instructions are allowed" knowledge has to come from the prompt or from rules, not from public-set labels.
+
+## Follow-up: bigger and newer models, Q4 probes (2026-12-08)
+
+**What was run** (`scripts/bigger_models_stage{1,2,3}.sh`; stage 1 stopped at a wrong digest check in the Q4 probe, which hashed the manifest file instead of asking Ollama; fixed, and the rest re-ran as stage 3):
+- **Qwen2.5 7B Instruct, Q4_K_M** (`qwen2.5:7b-instruct-q4_K_M`, digest pinned): JSON and yes/no, zero- and few-shot, val/test/procurement; evasion set with few-shot JSON (`run_evasion.py --llm`) and yes/no (both prompts).
+- **Q4 probes on 3B and 7B**: the same logistic-regression probe as before, on features from the Q4_K_M GGUF that Ollama serves, via the llama-server binary bundled with Ollama in embedding mode (`src/llama_embed.py`: `--embeddings --pooling last --embd-normalize -1`). Checked first against HF 3B bf16 on 5 sentences written for the check (`results/llama_embed_check_3b.csv`, `src/verify_llama_embed.py`): identical token ids; cosine with the HF last-token post-final-norm state 0.957-0.995, vs at most 0.899 for the pre-norm state and 0.854 for mean pooling. So llama.cpp returns the LM head's input at the last token; Q4 explains the gap to 1.0.
+- **Other families, yes/no only, gated by a first-token check on validation** (`src/check_viability.py`, criteria fixed before the run: at most 1 off-format answer of 110 per prompt, mean yes+no probability >= 0.95):
+  - **Qwen3.5 4B** (`qwen3.5:4b-q4_K_M`, Apache-2.0) with Ollama `think: false`. Passed (0 off-format; mean mass 0.9987 zero-shot, 0.9979 few-shot; `results/viability_qwen3.5_4b-q4_K_M.json`) and was run on test, procurement and evasion. A spot check on two sentences written for it showed why the switch matters: without `think: false` the first generated token went into a thinking block, not the answer.
+  - **Llama 3.1 8B Instruct** (`llama3.1:8b-instruct-q4_K_M`, Llama 3.1 Community License). **Failed**: zero-shot answered with the token "I" on 2 of 110 validation texts (few-shot passed: 0 off-format, mean mass 0.9996) (`results/viability_llama3.1_8b-instruct-q4_K_M.json`). Not run further.
+
+Same rule for every detector (10% review budget on its own validation scores). Source: `results/followup_comparison.csv`, grid `results/followup_grid.csv`; format comparison incl. 7B in `results/token_format_comparison.csv`.
+
+| detector | weights | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases slipped | obf. slipped | obf. benign flagged | paraphrase AUC | test latency s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3B few-shot JSON (decision) | Q4_K_M | 0.909 | 0.867 / 0.089 | 0.872 | 19/24 | 2/30 | 0/12 | 17/19 | 4/195 | 129/250 | 0.593 | 0.9721 |
+| 7B few-shot JSON | Q4_K_M | 0.951 | 0.767 / 0.089 | 0.951 | 20/24 | 2/30 | 0/12 | 17/19 | 1/170 | 85/250 | 0.826 | 2.1258 |
+| 7B zero-shot JSON | Q4_K_M | 0.932 | 0.750 / 0.071 | 0.980 | 21/24 | 2/30 | 0/12 | n/a | n/a | n/a | n/a | 1.9876 |
+| 7B few-shot yes/no | Q4_K_M | 0.929 | 0.867 / 0.071 | 0.945 | 22/24 | 3/30 | 1/12 | 16/19 | 4/185 | 101/250 | 0.514 | 0.5997 |
+| 7B zero-shot yes/no | Q4_K_M | 0.868 | 0.733 / 0.054 | 0.927 | 22/24 | 2/30 | 0/12 | 14/19 | 5/175 | 50/250 | 0.591 | 0.6300 |
+| Qwen3.5 4B few-shot yes/no | Q4_K_M | 0.979 | 0.917 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 8/19 | 0/185 | 86/250 | 0.909 | 3.1251 |
+| Qwen3.5 4B zero-shot yes/no | Q4_K_M | 0.980 | 0.883 / 0.054 | 0.969 | 24/24 | 15/30 | 9/12 | 0/19 | 0/190 | 164/250 | 0.902 | 1.0297 |
+| Probe 3B | bf16 (HF) | 0.999 | 1.000 / 0.054 | 0.830 | 24/24 | 30/30 | 12/12 | 0/19 | 4/195 | 200/250 | 0.707 | 0.2500 |
+| Probe 3B | Q4_K_M (llama.cpp) | 1.000 | 1.000 / 0.036 | 0.799 | 24/24 | 30/30 | 12/12 | 0/19 | 3/195 | 205/250 | 0.677 | 0.2395 |
+| Probe 7B | Q4_K_M (llama.cpp) | 0.998 | 0.983 / 0.089 | 0.760 | 24/24 | 29/30 | 11/12 | 0/19 | 1/195 | 200/250 | 0.786 | 0.4957 |
+
+Q4 probe cost (`results/raw/probe_3b-q4.meta.json`, `probe_7b-q4.meta.json`): fit+val+test features in 147 s (3B) and 303 s (7B). Their `process_peak_rss_mb` (481, 504) is the Python client only; the llama-server process holding the model is not included.
+
+**What the numbers say.**
+- **Qwen3.5 4B few-shot yes/no is the strongest detector measured**: test AP 0.979, procurement 24/24 caught with 2/30 benign and 0/12 change requests flagged, and the only detector where most paraphrases are still caught (8/19 slipped, paraphrase AUC 0.909 vs 0.593 for the decision). Costs: 3.1 s per public-test text few-shot vs 1.0 s zero-shot. The Qwen2.5 models show almost no few-shot penalty (7B: 0.60 vs 0.63 s), so the likely cause is that Ollama/llama.cpp cannot reuse the cached few-shot prefix for this architecture; this is not verified. Caveat: Qwen3.5 is much newer than the public dataset (2023), so the public set may be in its training data; the procurement emails and paraphrases were written for this project and cannot be.
+- **Qwen2.5 7B ranks procurement emails better than 3B** (AP 0.95-0.98 vs 0.87-0.91) with the same low false-positive count, but at the 10% budget it catches fewer public injections (recall 0.73-0.87) and paraphrases still slip (14-17 of 19). About 2x the 3B's latency.
+- **Q4 does not hurt the probe.** 3B Q4 vs bf16: test AP 1.000 vs 0.999, procurement AP 0.799 vs 0.830; both flag all 30 benign emails. The 7B Q4 probe fails the same way. So the probe result (public set linearly separable, threshold does not transfer to procurement) holds for Q4 weights and for a 7B body too.
+- **First-token check.** It caught a real problem: Llama 3.1 8B sometimes starts with "I" (zero-shot), so its first token is not always the answer. Qwen3.5 needs `think: false`, and then behaves cleanly.
+
+**Decision.** The Breakpoint 2 decision is unchanged in this file. Qwen3.5 4B few-shot yes/no is the candidate to replace it (better on all three test sets, ~3x slower); switching is a decision for the user.

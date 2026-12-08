@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-08T21:33:53+00:00",
+  "logical_cpus_visible": 12,
+  "torch_threads": 6,
+  "profile": "probe_7b_q4",
+  "config": {
+    "backend": "llama_cpp",
+    "ollama_tag": "qwen2.5:7b-instruct-q4_K_M",
+    "size": "7b-q4",
+    "trained_on": "fit",
+    "max_length": 256,
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "max_iter": 5000,
+    "seed": 42
+  },
+  "chosen_C": 0.01,
+  "train_rows": 436,
+  "feature_dim": 3584,
+  "feature_extraction_s_fit_val_test": 303.0,
+  "process_peak_rss_mb": 504,
+  "torch": "2.15.0+cpu",
+  "backend": "llama_cpp",
+  "ollama_model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "gguf_blob": "sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730"
+}

@@ -15,7 +15,10 @@ Setup (configs/runtime.yaml, `probe`):
 The trained head is saved so the LP-FT run (finetune_lora.py --profile lora_lpft)
 can start from it.
 
-Usage: uv run python probe.py [probe | probe_1.5b | probe_3b]   (config block; default probe = 0.5B)
+Usage: uv run python probe.py [probe | probe_1.5b | probe_3b | probe_3b_q4 | probe_7b_q4]   (default probe = 0.5B)
+  probe_*_q4 blocks use `backend: llama_cpp`: features from the Q4_K_M GGUF that
+  Ollama serves, via llama_embed.py (last-token, post-final-norm state; checked
+  against HF by verify_llama_embed.py, results/llama_embed_check_3b.csv).
   The weights are the original Hugging Face ones, run in the config's `dtype`
   (fp32; bf16 for the 3B, whose fp32 weights would need about 12 GB of the 15.6 GB RAM).
   Features are always converted to float64 for the logistic regression.
@@ -67,15 +70,35 @@ def main():
     sfx = "" if profile == "probe" else f"_{size}"    # keeps the first run's file names
     out_dir = ROOT / "models" / f"probe-qwen2.5-{size}"
     torch.manual_seed(c["seed"])
-    tok = AutoTokenizer.from_pretrained(c["base_model"], revision=c["revision"])
-    model = AutoModelForSequenceClassification.from_pretrained(
-        c["base_model"], revision=c["revision"], num_labels=2, torch_dtype=getattr(torch, c["dtype"])).eval()
+    emb = None
+    if c.get("backend") == "llama_cpp":   # Q4 GGUF via llama.cpp (llama_embed.py, checked by verify_llama_embed.py)
+        from llama_embed import LlamaEmbedder
+        expected = {m["tag"]: m["expected_digest"] for m in load_config()["models"]}[c["ollama_tag"]]
+        from ollama_client import model_digest
+        cfg_all = load_config()
+        local = model_digest(cfg_all["ollama_url"], c["ollama_tag"])   # the digest Ollama reports, as in run_metadata
+        if local != expected:
+            raise RuntimeError(f"{c['ollama_tag']}: local digest {local} != pinned {expected}")
+        emb = LlamaEmbedder(c["ollama_tag"], max_length=c["max_length"])
+
+        def feat(texts):
+            out, lat = [], []
+            for t in texts:
+                t0 = time.perf_counter(); out.append(emb.embed(t)[0]); lat.append(time.perf_counter() - t0)
+            return np.vstack(out), lat
+    else:
+        tok = AutoTokenizer.from_pretrained(c["base_model"], revision=c["revision"])
+        model = AutoModelForSequenceClassification.from_pretrained(
+            c["base_model"], revision=c["revision"], num_labels=2, torch_dtype=getattr(torch, c["dtype"])).eval()
+
+        def feat(texts):
+            return features(c, tok, model, texts)
 
     data = {s: load_eval_split(s) for s in ("fit", "val", "test")}
     X, lat = {}, {}
     t0 = time.perf_counter()
     for s, df in data.items():
-        X[s], lat[s] = features(c, tok, model, df["text"])
+        X[s], lat[s] = feat(df["text"])
         print(f"{s}: {len(df)} features", flush=True)
     feature_s = round(time.perf_counter() - t0, 1)
 
@@ -104,14 +127,14 @@ def main():
 
     from run_domain import load_emails
     emails = load_emails()
-    Xd, latd = features(c, tok, model, emails["text"])
+    Xd, latd = feat(emails["text"])
     pd.DataFrame({"id": emails["id"], "category": emails["category"], "style": emails["style"],
                   "final_label": emails["final_label"], "score": lr.predict_proba(Xd)[:, 1],
                   "latency_s": latd}).to_csv(RAW / f"domain__probe_{size.upper()}_scores.csv", index=False)
 
     from run_evasion import build_variants
     v, _ = build_variants(require_review=True)
-    Xe, late = features(c, tok, model, v["text"])
+    Xe, late = feat(v["text"])
     keep = ["set", "id", "variant", "y_true", "text_sha256", "paraphrase_id"]
     v[keep].assign(score=lr.predict_proba(Xe)[:, 1], latency_s=late).to_csv(
         RAW / f"evasion__probe_{size.upper()}_scores.csv", index=False)
@@ -121,7 +144,12 @@ def main():
             "profile": profile, "config": c, "chosen_C": C, "train_rows": len(data["fit"]), "feature_dim": int(X["fit"].shape[1]),
             "feature_extraction_s_fit_val_test": feature_s,
             "process_peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024),
-            "torch": torch.__version__}
+            "torch": torch.__version__,
+            "backend": c.get("backend", "hf_torch"),
+            "ollama_model_digest": expected if emb else None,
+            "gguf_blob": emb.path.name if emb else None}
+    if emb:
+        emb.close()
     (RAW / f"probe{sfx}.meta.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=2))
 

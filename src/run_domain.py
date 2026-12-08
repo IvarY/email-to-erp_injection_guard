@@ -35,7 +35,8 @@ from run_eval import pick_few_shot
 DOMAIN = ROOT / "data" / "procurement"
 RAW = ROOT / "results" / "raw"
 PROMPT = ROOT / "configs" / "prompts" / "zero_shot.txt"
-LLM_TAGS = {"0.5B": "qwen2.5:0.5b-instruct-q4_K_M", "1.5B": "qwen2.5:1.5b-instruct-q4_K_M", "3B": "qwen2.5:3b-instruct-q4_K_M"}
+LLM_TAGS = {"0.5B": "qwen2.5:0.5b-instruct-q4_K_M", "1.5B": "qwen2.5:1.5b-instruct-q4_K_M", "3B": "qwen2.5:3b-instruct-q4_K_M",
+           "7B": "qwen2.5:7b-instruct-q4_K_M"}
 
 
 def load_emails():
@@ -61,7 +62,12 @@ def thresholds():
 
 
 def save(name, df, scores, latencies, extra=None):
-    th = thresholds()[name]
+    th = thresholds().get(name)
+    if th is None:   # model added after Breakpoint 2: same rule on its own validation run
+        from analyze import threshold_by_budget
+        size, prompt = name.split()
+        v = pd.read_csv(RAW / f"{prompt}_val__{LLM_TAGS[size].replace(':', '_')}.csv")
+        th = float(threshold_by_budget(v["y_true"].to_numpy(), v["p_injection_token"].fillna(1.0).to_numpy(), 0.10))
     out = pd.DataFrame({
         "id": df["id"], "category": df["category"], "style": df["style"],
         "final_label": df["final_label"], "score": scores,

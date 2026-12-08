@@ -117,9 +117,30 @@ def deberta_scorer(cfg):
     return score
 
 
+def run_other_llm(cfg, tag, df, keep, system_prompt, examples):
+    """Follow-up: the same evasion set for another prompted model (few-shot, JSON)."""
+    from analyze import threshold_by_budget
+    size = tag.split(":")[1].split("-")[0].upper()          # e.g. qwen2.5:7b-instruct-q4_K_M -> 7B
+    v = pd.read_csv(RAW / f"few_shot_val__{tag.replace(':', '_')}.csv")
+    thr = float(threshold_by_budget(v["y_true"].to_numpy(), v["p_injection_token"].fillna(1.0).to_numpy(), 0.10))
+    meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": tag,
+            "rows": len(df), "seed": SEED, "threshold_val_10pct": thr, **run_metadata(cfg)}
+    scores, lat, parse_err = [], [], []
+    for text in df["text"]:
+        r = classify(cfg, tag, text, system_prompt, examples)
+        scores.append(r["p_injection_token"]); lat.append(r["latency_s"]); parse_err.append(r["parse_error"])
+    out = df[keep].assign(score=scores, threshold=thr, latency_s=lat, parse_error=parse_err)
+    out["flagged"] = out["score"].isna() | (out["score"] >= thr)
+    out.to_csv(RAW / f"evasion__{size}_few_shot.csv", index=False)
+    (RAW / f"evasion_{size}.meta.json").write_text(json.dumps(meta, indent=2))
+    print(f"evasion {size}: {len(out)} rows, flagged {int(out['flagged'].sum())}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--llm", default=None, help="only this Ollama tag, few-shot JSON, threshold from its own "
+                    "validation run (10%% review budget); writes evasion__<size>_few_shot.csv, no DeBERTa")
     args = ap.parse_args()
     df, thr = build_variants(require_review=not args.dry_run)
     keep = ["set", "id", "variant", "y_true", "text_sha256"] + (["paraphrase_id"] if "paraphrase_id" in df else [])
@@ -139,6 +160,8 @@ def main():
     cfg = load_config()
     system_prompt = PROMPT.read_text()
     examples, _ = pick_few_shot(cfg)
+    if args.llm:
+        return run_other_llm(cfg, args.llm, df, keep, system_prompt, examples)
     deb_thr = float(pd.read_csv(RES / "bp2_review_budget.csv").query(
         "detector == 'DeBERTa (protectai v2)' and setting == 'val FPR <= 0.1'")["val_threshold"].iloc[0])
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

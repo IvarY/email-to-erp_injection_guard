@@ -14,6 +14,13 @@ models:
     expected_digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
   - tag: qwen2.5:0.5b-instruct-fp16         # follow-up: unquantized 0.5B, to isolate the effect of Q4 (run with yes/no only)
     expected_digest: c82efd44bfdceead1596114a378e8c9f4f3c4509e98af0c034e1dcd5396f0547
+  - tag: qwen2.5:7b-instruct-q4_K_M        # follow-up: biggest Qwen2.5 under the ~8B cap (Apache-2.0)
+    expected_digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+  - tag: llama3.1:8b-instruct-q4_K_M       # follow-up, other family (Llama 3.1 Community License); yes/no only, if viable
+    expected_digest: 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e
+  - tag: qwen3.5:4b-q4_K_M                 # follow-up, newer family with a thinking mode (Apache-2.0); yes/no only, if viable
+    expected_digest: d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
+    think: false                           # Ollama `think` field: answer directly, no thinking block
 
 # Deterministic decoding.
 options:
@@ -142,6 +149,29 @@ probe_3b:
   revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
   size: 3b
   dtype: bfloat16      # fp32 would need ~12.4 GB of weights on a 15.6 GB machine
+  trained_on: fit
+  max_length: 256
+  c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+  max_iter: 5000
+  seed: 42
+
+# Follow-up: the same probe on Q4_K_M weights. Features come from the GGUF file
+# Ollama serves, through llama.cpp embedding mode (src/llama_embed.py; checked
+# against HF in results/llama_embed_check_3b.csv).
+probe_3b_q4:
+  backend: llama_cpp
+  ollama_tag: qwen2.5:3b-instruct-q4_K_M
+  size: 3b-q4
+  trained_on: fit
+  max_length: 256
+  c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+  max_iter: 5000
+  seed: 42
+
+probe_7b_q4:
+  backend: llama_cpp
+  ollama_tag: qwen2.5:7b-instruct-q4_K_M
+  size: 7b-q4
   trained_on: fit
   max_length: 256
   c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]

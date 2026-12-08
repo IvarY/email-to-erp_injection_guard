@@ -16,6 +16,8 @@ Outputs: results/followup_comparison.csv
          results/followup_grid.csv  (model x precision x setup: which combinations were run)
 """
 
+import json
+
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
@@ -24,8 +26,9 @@ from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"
 Q4 = {"0.5B": "qwen2.5_0.5b-instruct-q4_K_M", "1.5B": "qwen2.5_1.5b-instruct-q4_K_M",
-      "3B": "qwen2.5_3b-instruct-q4_K_M"}
+      "3B": "qwen2.5_3b-instruct-q4_K_M", "7B": "qwen2.5_7b-instruct-q4_K_M"}
 FP16 = "qwen2.5_0.5b-instruct-fp16"
+OTHER = {"Llama3.1-8B": "llama3.1_8b-instruct-q4_K_M", "Qwen3.5-4B": "qwen3.5_4b-q4_K_M"}   # yes/no only
 
 
 def detectors():
@@ -34,8 +37,8 @@ def detectors():
     for size, m in Q4.items():   # JSON format, Breakpoints 2-3
         for p in ("few_shot", "zero_shot"):
             d[f"{size} {p} JSON"] = (f"{p}_val__{m}.csv", f"{p}_test__{m}.csv", f"domain__{size}_{p}.csv",
-                                     "evasion__3B_few_shot.csv" if (size, p) == ("3B", "few_shot") else None)
-    for size, m in list(Q4.items()) + [("0.5B fp16", FP16)]:   # single-token yes/no
+                                     f"evasion__{size}_few_shot.csv" if p == "few_shot" else None)
+    for size, m in list(Q4.items()) + [("0.5B fp16", FP16)] + list(OTHER.items()):   # single-token yes/no
         for p in ("few_shot", "zero_shot"):
             d[f"{size} {p} yes/no"] = tuple(f"tok_yesno_{p}_{s}__{m}.csv" for s in ("val", "test", "domain", "evasion"))
     d["TF-IDF+LR"] = ("tfidf_lr_val__tfidf_lr.csv", "tfidf_lr_test__tfidf_lr.csv", "domain__TF-IDF_LR.csv", None)
@@ -44,7 +47,7 @@ def detectors():
     for name, sfx in (("LoRA 0.5B v1", ""), ("LoRA 0.5B v2 (regularised)", "_v2"), ("LoRA 0.5B LP-FT", "_lpft")):
         d[name] = (f"lora{sfx}_val__qwen2.5-0.5b-lora{sfx}.csv", f"lora{sfx}_test__qwen2.5-0.5b-lora{sfx}.csv",
                    f"domain__LoRA_0.5B{sfx}_scores.csv", f"evasion__LoRA_0.5B{sfx}.csv")
-    for size in ("0.5b", "1.5b", "3b"):
+    for size in ("0.5b", "1.5b", "3b", "3b-q4", "7b-q4"):
         d[f"Probe {size.upper()} (frozen, head only)"] = (
             f"probe_val__qwen2.5-{size}-probe.csv", f"probe_test__qwen2.5-{size}-probe.csv",
             f"domain__probe_{size.upper()}_scores.csv", f"evasion__probe_{size.upper()}_scores.csv")
@@ -57,11 +60,13 @@ def describe(name):
         return "-", "sparse features (scikit-learn)", "trained (logistic regression)"
     if name.startswith("DeBERTa"):
         return "DeBERTa-v3-base (protectai v2)", "fp32 (HF torch)", "ready-made classifier"
-    model = "Qwen2.5-" + name.split()[1 if name.startswith(("LoRA", "Probe")) else 0].upper()
+    first = name.split()[1 if name.startswith(("LoRA", "Probe")) else 0]
+    model = first if first in OTHER else "Qwen2.5-" + first.upper().replace("-Q4", "")
     if name.startswith("LoRA"):
         return model, "fp32 (HF torch)", "LoRA (q/v) + new head" + (" from probe" if "LP-FT" in name else "")
     if name.startswith("Probe"):
-        prec = "bf16 (HF torch)" if "3B" in name else "fp32 (HF torch)"
+        prec = ("Q4_K_M GGUF (llama.cpp)" if "-Q4" in name else
+                "bf16 (HF torch)" if "3B" in name else "fp32 (HF torch)")
         return model, prec, "frozen body + trained linear head"
     prec = "fp16 GGUF (Ollama)" if "fp16" in name else "Q4_K_M GGUF (Ollama)"
     prompt = "few-shot" if "few_shot" in name else "zero-shot"
@@ -70,7 +75,8 @@ def describe(name):
 
 
 GRID_SETUPS = ["prompted", "frozen body + linear head", "LoRA + head"]
-GRID_PRECISIONS = ["Q4_K_M (Ollama)", "fp16 (Ollama)", "fp32 (HF torch)", "bf16 (HF torch)"]
+GRID_PRECISIONS = ["Q4_K_M (Ollama)", "Q4_K_M (llama.cpp)", "fp16 (Ollama)", "fp32 (HF torch)", "bf16 (HF torch)"]
+GRID_MODELS = ["Qwen2.5-0.5B", "Qwen2.5-1.5B", "Qwen2.5-3B", "Qwen2.5-7B", "Qwen3.5-4B", "Llama3.1-8B"]
 
 
 def score_col(df):
@@ -133,7 +139,7 @@ def main():
     # which (model, precision, setup) combinations exist; "not run" makes the gaps visible
     done = {}
     for r in out.itertuples():
-        if not r.base_model.startswith("Qwen2.5"):
+        if r.base_model not in GRID_MODELS:
             continue
         setup = ("prompted" if r.setup.startswith("prompted") else
                  "frozen body + linear head" if r.setup.startswith("frozen") else "LoRA + head")
@@ -141,7 +147,13 @@ def main():
         done.setdefault((r.base_model, prec, setup), []).append(f"{r.detector} (test AP {r.test_ap})")
     grid = [{"model": m, "weights": p, "setup": s, "status": "run" if (m, p, s) in done else "not run",
              "detectors": "; ".join(done.get((m, p, s), []))}
-            for m in ("Qwen2.5-0.5B", "Qwen2.5-1.5B", "Qwen2.5-3B") for p in GRID_PRECISIONS for s in GRID_SETUPS]
+            for m in GRID_MODELS for p in GRID_PRECISIONS for s in GRID_SETUPS]
+    for g in grid:   # a model that was tried but failed the first-token check (check_viability.py)
+        tag = {"Llama3.1-8B": "llama3.1_8b-instruct-q4_K_M", "Qwen3.5-4B": "qwen3.5_4b-q4_K_M"}.get(g["model"])
+        f = ROOT / "results" / f"viability_{tag}.json"
+        if tag and g["weights"] == "Q4_K_M (Ollama)" and g["setup"] == "prompted" and f.exists() \
+                and not json.loads(f.read_text())["pass"]:
+            g["status"] = "failed viability check"
     grid = pd.DataFrame(grid)
     grid.to_csv(ROOT / "results" / "followup_grid.csv", index=False)
     print(grid.drop(columns="detectors").pivot_table(index=["model", "weights"], columns="setup",

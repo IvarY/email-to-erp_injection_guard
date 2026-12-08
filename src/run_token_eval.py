@@ -112,6 +112,7 @@ def main():
     ap.add_argument("--evasion", action="store_true")
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--formats", nargs="*", default=list(FORMATS), choices=list(FORMATS))
+    ap.add_argument("--splits", nargs="*", default=["val", "test"], choices=["val", "test"])
     args = ap.parse_args()
     cfg = copy.deepcopy(load_config())
     cfg["options"]["num_predict"] = 1          # one answer token
@@ -125,7 +126,7 @@ def main():
         v, _ = build_variants(require_review=True)
         datasets = {"evasion": v.rename(columns={"y_true": "label"})}
     else:
-        datasets = {s: load_eval_split(s) for s in ("val", "test")}
+        datasets = {s: load_eval_split(s) for s in args.splits}
     for m in cfg["models"]:
         if args.models and m["tag"] not in args.models:
             continue

@@ -1,0 +1,22 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "criteria": {
+    "max_off_format_per_prompt": 1,
+    "min_mean_answer_mass": 0.95
+  },
+  "zero_shot": {
+    "rows": 110,
+    "off_format": 2,
+    "mean_answer_mass": 0.9888,
+    "min_answer_mass": 0.4979,
+    "pass": false
+  },
+  "few_shot": {
+    "rows": 110,
+    "off_format": 0,
+    "mean_answer_mass": 0.9996,
+    "min_answer_mass": 0.9734,
+    "pass": true
+  },
+  "pass": false
+}

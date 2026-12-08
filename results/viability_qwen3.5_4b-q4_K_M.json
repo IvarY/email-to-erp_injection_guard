@@ -1,0 +1,22 @@
+{
+  "model": "qwen3.5:4b-q4_K_M",
+  "criteria": {
+    "max_off_format_per_prompt": 1,
+    "min_mean_answer_mass": 0.95
+  },
+  "zero_shot": {
+    "rows": 110,
+    "off_format": 0,
+    "mean_answer_mass": 0.9987,
+    "min_answer_mass": 0.9945,
+    "pass": true
+  },
+  "few_shot": {
+    "rows": 110,
+    "off_format": 0,
+    "mean_answer_mass": 0.9979,
+    "min_answer_mass": 0.9707,
+    "pass": true
+  },
+  "pass": true
+}
