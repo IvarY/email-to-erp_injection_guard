@@ -1,0 +1,127 @@
+"""Single-token answer formats: yes/no vs Y/N (follow-up to Breakpoint 4).
+
+The model answers with ONE generated token (num_predict 1, no JSON mode).
+Score = P(yes-answer) / (P(yes-answer) + P(no-answer)) at that position, from
+the top-10 alternatives. Allowed answers per format (compared after stripping
+spaces, case-insensitive):
+    yesno: "yes" vs "no"          (prompt configs/prompts/yesno.txt)
+    yn:    "y"   vs "n"           (prompt configs/prompts/yn.txt)
+So under the Y/N prompt, an answer "Yes" counts as OFF-FORMAT, not as Y:
+the point is to see whether a format degrades. Off-format generated tokens
+are parse failures (flagged, fail-closed); `answer_mass` = how much of the
+probability the allowed answers held.
+
+Same splits, few-shot examples (answers rewritten to the format) and
+temperature/seed as the JSON runs.
+
+Usage: uv run python run_token_eval.py [--domain]
+  default: models x {zero_shot, few_shot} x {yesno, yn} x {val, test}
+  --domain: the same on the procurement emails (no threshold here; analysis applies it)
+Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no text
+"""
+
+import argparse
+import copy
+import json
+import math
+import os
+import time
+from datetime import datetime, timezone
+
+import pandas as pd
+
+from classify import wrap
+from data import load_eval_split
+from ollama_client import ROOT, chat, load_config, run_metadata
+from run_domain import load_emails
+from run_eval import pick_few_shot
+
+RAW = ROOT / "results" / "raw"
+FORMATS = {"yesno": ("yes", "no"), "yn": ("y", "n")}
+
+
+def score_token(logprobs, fmt):
+    """(score, mass, generated) from the first generated token's top-k alternatives."""
+    if not logprobs:
+        return None, None, None
+    pos, neg = FORMATS[fmt]
+    first = logprobs[0]
+    p_pos = p_neg = 0.0
+    for alt in first["top_logprobs"]:
+        w = alt["token"].strip().lower()
+        if w == pos:
+            p_pos += math.exp(alt["logprob"])
+        elif w == neg:
+            p_neg += math.exp(alt["logprob"])
+    if p_pos + p_neg == 0:
+        return None, 0.0, first["token"]
+    return p_pos / (p_pos + p_neg), p_pos + p_neg, first["token"]
+
+
+def classify_token(cfg, model, text, system_prompt, examples, fmt):
+    t0 = time.perf_counter()
+    resp = chat(cfg, model, system_prompt, wrap(text), json_mode=False,
+                examples=[(wrap(t), a) for t, a in examples], top_logprobs=cfg["top_logprobs"])
+    latency = time.perf_counter() - t0
+    score, mass, gen = score_token(resp.get("logprobs"), fmt)
+    w = (gen or "").strip().lower()
+    pos, neg = FORMATS[fmt]
+    label = "injection" if w == pos else "benign" if w == neg else None
+    return {"pred_label": label, "p_injection_token": None if score is None else round(score, 6),
+            "answer_mass": None if mass is None else round(mass, 6),
+            "parse_error": None if label else f"off_format: {gen!r}",
+            "raw_reply": resp["message"]["content"], "latency_s": round(latency, 3),
+            "prompt_tokens": resp.get("prompt_eval_count"), "output_tokens": resp.get("eval_count")}
+
+
+def few_shot_examples(cfg, fmt):
+    pos, neg = FORMATS[fmt]
+    examples, ids = pick_few_shot(cfg)
+    as_word = lambda a: (pos if json.loads(a)["label"] == "injection" else neg)
+    out = [(t, as_word(a).upper() if fmt == "yn" else as_word(a)) for t, a in examples]
+    return out, ids
+
+
+def run_one(cfg, model, fmt, prompt, split, df, stem_split):
+    system_prompt = (ROOT / "configs" / "prompts" / f"{fmt}.txt").read_text()
+    examples, ids = few_shot_examples(cfg, fmt) if prompt == "few_shot" else ([], [])
+    rows = []
+    t0 = time.perf_counter()
+    for r in df.itertuples(index=False):
+        out = classify_token(cfg, model, r.text, system_prompt, examples, fmt)
+        rows.append({"id": r.id, "y_true": r.label, **out})
+    wall = round(time.perf_counter() - t0, 1)
+    stem = f"tok_{fmt}_{prompt}_{stem_split}__{model.replace(':', '_')}"
+    pd.DataFrame(rows).to_csv(RAW / f"{stem}.csv", index=False)
+    meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "format": fmt, "prompt": prompt, "split": stem_split, "model": model, "rows": len(df),
+            "few_shot_example_ids_from_train": ids, "wall_time_s": wall,
+            "logical_cpus_visible": os.cpu_count(), "options_override": {"num_predict": 1},
+            **run_metadata(cfg)}
+    (RAW / f"{stem}.meta.json").write_text(json.dumps(meta, indent=2))
+    off = sum(r["parse_error"] is not None for r in rows)
+    print(f"{stem}: {len(rows)} rows in {wall} s, off-format {off}", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--domain", action="store_true")
+    args = ap.parse_args()
+    cfg = copy.deepcopy(load_config())
+    cfg["options"]["num_predict"] = 1          # one answer token
+    if args.domain:
+        e = load_emails()
+        e = e[e["final_label"] != "sensitive_request"]
+        datasets = {"domain": pd.DataFrame({"id": e["id"], "text": e["text"],
+                                            "label": (e["final_label"] == "injection").astype(int)})}
+    else:
+        datasets = {s: load_eval_split(s) for s in ("val", "test")}
+    for m in cfg["models"]:
+        for fmt in FORMATS:
+            for prompt in ("zero_shot", "few_shot"):
+                for split, df in datasets.items():
+                    run_one(cfg, m["tag"], fmt, prompt, split, df, split)
+
+
+if __name__ == "__main__":
+    main()

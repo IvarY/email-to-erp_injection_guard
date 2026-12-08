@@ -6,9 +6,12 @@ Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-in
 
 ```bash
 # 1. Ollama (needs sudo once)
-sudo apt-get install -y zstd && curl -fsSL https://ollama.com/install.sh | sh
+# Installs the pinned version; the scripts refuse to run on any other version.
+sudo apt-get install -y zstd && curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.21 sh
+ollama --version   # expect 0.40.21
 
 # 2. Models (tags pinned in configs/runtime.yaml)
+ollama pull qwen2.5:0.5b-instruct-q4_K_M
 ollama pull qwen2.5:1.5b-instruct-q4_K_M
 ollama pull qwen2.5:3b-instruct-q4_K_M
 
@@ -41,7 +44,7 @@ uv run python metrics.py zero_shot_test     # -> results/metrics_zero_shot_test.
 
 ## Reproducibility
 
-Every run records the Ollama version, model digests, CPU count and settings, and fails if a local model digest differs from the one pinned in the config. Decoding uses temperature 0 and a fixed seed; splits, few-shot examples, transforms and training use fixed seeds.
+Every run records the Ollama version, model digests, CPU count and settings, and fails if the Ollama server version or a local model digest differs from the one pinned in `configs/runtime.yaml`. For full isolation the runtime could also be run as the pinned `ollama/ollama` Docker image; this project does not do that. Decoding uses temperature 0 and a fixed seed; splits, few-shot examples, transforms and training use fixed seeds.
 
 What this guarantees, precisely:
 - **Every reported number is reproducible from saved files.** All per-sample outputs are in `results/raw/` (no input text), and `src/analyze.py`, `src/analyze_domain.py` and `src/analyze_evasion.py` rebuild every table without calling a model.

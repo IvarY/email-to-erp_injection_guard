@@ -24,6 +24,20 @@ def ollama_version(url):
     return requests.get(f"{url}/api/version", timeout=10).json()["version"]
 
 
+_version_checked = set()
+
+
+def check_ollama_version(cfg):
+    """Stop if the Ollama server is not the version pinned in the config.
+    Checked once per process (chat() calls this before its first request)."""
+    url = cfg["ollama_url"]
+    version = ollama_version(url)
+    if cfg.get("ollama_version") and version != str(cfg["ollama_version"]):
+        raise RuntimeError(f"Ollama server is {version}, pinned {cfg['ollama_version']} (configs/runtime.yaml)")
+    _version_checked.add(url)
+    return version
+
+
 def model_digest(url, tag):
     """Digest of a locally pulled model, from /api/tags. None if not pulled."""
     for m in requests.get(f"{url}/api/tags", timeout=10).json()["models"]:
@@ -33,8 +47,9 @@ def model_digest(url, tag):
 
 
 def run_metadata(cfg):
-    """Ollama version + model digests. Saved next to every run's outputs."""
+    """Ollama version + model digests, both checked against the pins in the config. Saved next to every run's outputs."""
     url = cfg["ollama_url"]
+    version = check_ollama_version(cfg)
     digests = {}
     for m in cfg["models"]:
         d = model_digest(url, m["tag"])
@@ -42,7 +57,7 @@ def run_metadata(cfg):
             raise RuntimeError(f"{m['tag']}: local digest {d} != pinned {m['expected_digest']}")
         digests[m["tag"]] = d
     return {
-        "ollama_version": ollama_version(url),
+        "ollama_version": version,
         "models": digests,
         "options": cfg["options"],
         "logical_cpus_visible": os.cpu_count(),
@@ -59,6 +74,8 @@ def chat(cfg, model, system, user, json_mode=True, keep_alive="5m",
     top_logprobs: if > 0, ask Ollama for each generated token's log
       probability plus the top-k alternatives (response["logprobs"]).
     """
+    if cfg["ollama_url"] not in _version_checked:
+        check_ollama_version(cfg)
     messages = [{"role": "system", "content": system}]
     for ex_user, ex_assistant in examples:
         messages.append({"role": "user", "content": ex_user})

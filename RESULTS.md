@@ -390,3 +390,40 @@ Without fine-tuning, the 0.5B is not a usable detector here (validation AP 0.482
 - Paraphrased injections vs benign mail: ROC AUC 0.398; original injections 0.519 (`results/bp4_separability.csv`).
 
 **Reading.** Regularisation made the public-test fit slightly less perfect, but did not help on business email. Early stopping on the public validation split cannot help, because that split has the same distribution as the training data: its loss keeps improving while the model drifts further from the procurement domain. This supports the domain-shift explanation over plain memorisation.
+
+## Follow-up: answer format, JSON vs single-token yes/no vs Y/N (2026-12-08)
+
+**Question.** The JSON reply needs a forced prefix and a two-token label, so the score is read at the first label token. Would one generated token (`yes`/`no`, or `Y`/`N`) work as well, and does the shorter `Y`/`N` degrade anything? This matters if other models (other tokenizers) are tested later.
+
+**Setup.** Same models, splits, few-shot examples (answers rewritten to the format), temperature 0 and seed. Prompts `configs/prompts/yesno.txt` and `yn.txt` replace the JSON instruction with a one-word / one-letter answer; `num_predict 1`, no JSON mode (`src/run_token_eval.py`). Score = P(yes) / (P(yes) + P(no)) from the first token's top-10 alternatives. Under the Y/N prompt only `Y`/`N` count; a `Yes` is off-format. Off-format answers are flagged (fail-closed). Threshold: 10% review budget on val, applied to test and to the procurement emails (54, sensitive requests excluded). Source for every number below: `results/token_format_comparison.csv` (`src/analyze_token_format.py`); raw rows in `results/raw/tok_*`.
+
+| model | prompt | format | off-format (of 226 val+test) | min answer mass | test AP | test recall / FPR | domain caught / benign flagged | test latency s |
+|---|---|---|---|---|---|---|---|---|
+| 3B | few-shot | json | 0 | 1.0000 | 0.909 | 0.867 / 0.089 | 19/24 / 2/30 | 0.9721 |
+| 3B | few-shot | yesno | 0 | 1.0000 | 0.951 | 0.800 / 0.036 | 18/24 / 1/30 | 0.2796 |
+| 3B | few-shot | yn | 0 | 1.0000 | 0.931 | 0.800 / 0.089 | 17/24 / 1/30 | 0.2969 |
+| 3B | zero-shot | json | 0 | 0.9999 | 0.929 | 0.783 / 0.054 | 23/24 / 12/30 | 0.9571 |
+| 3B | zero-shot | yesno | 0 | 1.0000 | 0.895 | 0.833 / 0.089 | 23/24 / 16/30 | 0.2732 |
+| 3B | zero-shot | yn | 0 | 1.0000 | 0.948 | 0.850 / 0.071 | 23/24 / 12/30 | 0.2689 |
+| 1.5B | few-shot | json | 0 | 0.9912 | 0.900 | 0.483 / 0.018 | 15/24 / 6/30 | 0.5105 |
+| 1.5B | few-shot | yesno | 1 | 0.1540 | 0.807 | 0.283 / 0.036 | 7/24 / 1/30 | 0.1500 |
+| 1.5B | few-shot | yn | 0 | 0.9013 | 0.855 | 0.400 / 0.054 | 8/24 / 2/30 | 0.1498 |
+| 1.5B | zero-shot | json | 0 | 0.9883 | 0.875 | 0.667 / 0.107 | 21/24 / 12/30 | 0.4767 |
+| 1.5B | zero-shot | yesno | 0 | 0.9991 | 0.816 | 0.483 / 0.125 | 19/24 / 8/30 | 0.1355 |
+| 1.5B | zero-shot | yn | 0 | 0.9990 | 0.835 | 0.467 / 0.089 | 16/24 / 8/30 | 0.1400 |
+| 0.5B | few-shot | json | 0 | 0.9855 | 0.655 | 0.067 / 0.107 | 3/24 / 0/30 | 0.2444 |
+| 0.5B | few-shot | yesno | 0 | 0.9758 | 0.866 | 0.517 / 0.089 | 24/24 / 28/30 | 0.0688 |
+| 0.5B | few-shot | yn | 0 | 0.9632 | 0.664 | 0.283 / 0.161 | 5/24 / 3/30 | 0.0746 |
+| 0.5B | zero-shot | json | 0 | 0.9707 | 0.629 | 0.083 / 0.054 | 8/24 / 8/30 | 0.2077 |
+| 0.5B | zero-shot | yesno | 0 | 0.9979 | 0.697 | 0.350 / 0.125 | 20/24 / 29/30 | 0.0673 |
+| 0.5B | zero-shot | yn | 0 | 0.9969 | 0.769 | 0.400 / 0.071 | 21/24 / 30/30 | 0.0679 |
+
+JSON rows are the Breakpoint 2/3 runs (procurement columns from `results/raw/domain__<size>_<prompt>.csv`). Off-format on the procurement emails: 0 in every run.
+
+**What the numbers say.**
+- **Format compliance.** 1 off-format answer in 3,360 single-token replies (12 runs x 226 val+test, plus 12 x 54 emails; row count from `results/raw/tok_*.csv`): the 1.5B few-shot yes/no answered `Hi` on one test row, where yes+no held 0.154 of the probability. Y/N had 0 off-format and the allowed answers held at least 0.90 of the probability mass. So Y/N did not degrade compliance here.
+- **Y/N vs yes/no.** No consistent winner: test AP differs by 0.02 to 0.20 between the two, in both directions depending on model and prompt. With 116 test rows (60 injections, one recall step = 0.017), most of these gaps are small. Y/N is not worse as a format, so it is a reasonable default for other tokenizers, where a one-letter answer is more likely to be a single token.
+- **Single token vs JSON, chosen 3B few-shot.** Detection quality is about the same (test AP 0.951 / 0.931 vs 0.909; on procurement 18/24 and 17/24 caught vs 19/24), and latency drops from 0.97 s to about 0.29 s per email, because only one token is generated instead of the full JSON object.
+- **Smaller models change more with the format.** The 1.5B loses AP with a single token (0.807-0.855 vs 0.875-0.900). The 0.5B has some higher APs on the public set (0.866 yes/no few-shot), but its val threshold does not transfer to the procurement emails (28-30 of 30 benign flagged), so it stays unusable.
+
+**Decision impact.** The Breakpoint 2 decision (3B few-shot, JSON, token-probability score) is unchanged, since these results come from one test set and its threshold was chosen in that setup. A single-token Y/N answer is a candidate change for production: about 3x faster with similar quality, but it would need its own threshold from validation (0.000379 here vs 1.7e-05 for JSON) and a re-run of the domain and evasion tests before switching.

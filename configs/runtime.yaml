@@ -1,5 +1,7 @@
 # Runtime config for Breakpoint 0. Every run script reads this file.
 ollama_url: http://localhost:11434
+# Pinned Ollama version: every run refuses to start if the server reports another one.
+ollama_version: 0.40.21
 
 # Pinned model tags (explicit quantization). The expected digests are recorded
 # here so a run can detect if the tag was silently updated upstream.
