@@ -1,14 +1,18 @@
 file,rows,parse_errors,invalid_json,exact_keys,label_valid,confidence_in_0_1,token_score_missing,min_label_prob_mass,mean_output_tokens
+few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9855,16.0
 few_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9912,16.0
 few_shot_test__qwen2.5_3b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,1.0,15.8
+few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,0.9903,16.0
 few_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,0.9945,16.0
 few_shot_val__qwen2.5_3b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,1.0,15.8
+zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9707,14.0
 zero_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9893,15.9
 zero_shot_test__qwen2.5_3b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9999,16.3
 zero_shot_test_nologprobs1__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,not requested,not requested,15.9
 zero_shot_test_nologprobs2__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,not requested,not requested,15.9
 zero_shot_test_repeat1__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9893,15.8
 zero_shot_test_repeat2__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9893,15.9
+zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,0.9828,14.0
 zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,0.9883,15.9
 zero_shot_val__qwen2.5_3b-instruct-q4_K_M.csv,110,0,0,110,110,110,0,0.9999,16.3
 cpu6/few_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv,116,0,0,116,116,116,0,0.9914,16.0
