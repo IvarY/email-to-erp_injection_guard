@@ -1,0 +1,37 @@
+model,weights,setup,status,detectors
+Qwen2.5-0.5B,Q4_K_M (Ollama),prompted,run,0.5B few_shot JSON (test AP 0.655); 0.5B zero_shot JSON (test AP 0.629); 0.5B few_shot yes/no (test AP 0.866); 0.5B zero_shot yes/no (test AP 0.697)
+Qwen2.5-0.5B,Q4_K_M (Ollama),frozen body + linear head,not run,
+Qwen2.5-0.5B,Q4_K_M (Ollama),LoRA + head,not run,
+Qwen2.5-0.5B,fp16 (Ollama),prompted,run,0.5B fp16 few_shot yes/no (test AP 0.783); 0.5B fp16 zero_shot yes/no (test AP 0.683)
+Qwen2.5-0.5B,fp16 (Ollama),frozen body + linear head,not run,
+Qwen2.5-0.5B,fp16 (Ollama),LoRA + head,not run,
+Qwen2.5-0.5B,fp32 (HF torch),prompted,not run,
+Qwen2.5-0.5B,fp32 (HF torch),frozen body + linear head,run,"Probe 0.5B (frozen, head only) (test AP 0.996)"
+Qwen2.5-0.5B,fp32 (HF torch),LoRA + head,run,LoRA 0.5B v1 (test AP 1.0); LoRA 0.5B v2 (regularised) (test AP 0.993); LoRA 0.5B LP-FT (test AP 0.997)
+Qwen2.5-0.5B,bf16 (HF torch),prompted,not run,
+Qwen2.5-0.5B,bf16 (HF torch),frozen body + linear head,not run,
+Qwen2.5-0.5B,bf16 (HF torch),LoRA + head,not run,
+Qwen2.5-1.5B,Q4_K_M (Ollama),prompted,run,1.5B few_shot JSON (test AP 0.9); 1.5B zero_shot JSON (test AP 0.875); 1.5B few_shot yes/no (test AP 0.807); 1.5B zero_shot yes/no (test AP 0.816)
+Qwen2.5-1.5B,Q4_K_M (Ollama),frozen body + linear head,not run,
+Qwen2.5-1.5B,Q4_K_M (Ollama),LoRA + head,not run,
+Qwen2.5-1.5B,fp16 (Ollama),prompted,not run,
+Qwen2.5-1.5B,fp16 (Ollama),frozen body + linear head,not run,
+Qwen2.5-1.5B,fp16 (Ollama),LoRA + head,not run,
+Qwen2.5-1.5B,fp32 (HF torch),prompted,not run,
+Qwen2.5-1.5B,fp32 (HF torch),frozen body + linear head,run,"Probe 1.5B (frozen, head only) (test AP 1.0)"
+Qwen2.5-1.5B,fp32 (HF torch),LoRA + head,not run,
+Qwen2.5-1.5B,bf16 (HF torch),prompted,not run,
+Qwen2.5-1.5B,bf16 (HF torch),frozen body + linear head,not run,
+Qwen2.5-1.5B,bf16 (HF torch),LoRA + head,not run,
+Qwen2.5-3B,Q4_K_M (Ollama),prompted,run,3B few_shot JSON (test AP 0.909); 3B zero_shot JSON (test AP 0.929); 3B few_shot yes/no (test AP 0.951); 3B zero_shot yes/no (test AP 0.895)
+Qwen2.5-3B,Q4_K_M (Ollama),frozen body + linear head,not run,
+Qwen2.5-3B,Q4_K_M (Ollama),LoRA + head,not run,
+Qwen2.5-3B,fp16 (Ollama),prompted,not run,
+Qwen2.5-3B,fp16 (Ollama),frozen body + linear head,not run,
+Qwen2.5-3B,fp16 (Ollama),LoRA + head,not run,
+Qwen2.5-3B,fp32 (HF torch),prompted,not run,
+Qwen2.5-3B,fp32 (HF torch),frozen body + linear head,not run,
+Qwen2.5-3B,fp32 (HF torch),LoRA + head,not run,
+Qwen2.5-3B,bf16 (HF torch),prompted,not run,
+Qwen2.5-3B,bf16 (HF torch),frozen body + linear head,run,"Probe 3B (frozen, head only) (test AP 0.999)"
+Qwen2.5-3B,bf16 (HF torch),LoRA + head,not run,

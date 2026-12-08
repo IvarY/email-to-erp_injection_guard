@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-12-08T18:42:18+00:00",
+  "logical_cpus_visible": 12,
+  "torch_threads": 6,
+  "profile": "probe_3b",
+  "config": {
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "size": "3b",
+    "dtype": "bfloat16",
+    "trained_on": "fit",
+    "max_length": 256,
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "max_iter": 5000,
+    "seed": 42
+  },
+  "chosen_C": 0.1,
+  "train_rows": 436,
+  "feature_dim": 2048,
+  "feature_extraction_s_fit_val_test": 161.0,
+  "process_peak_rss_mb": 6894,
+  "torch": "2.15.0+cpu"
+}

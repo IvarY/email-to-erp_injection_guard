@@ -14,9 +14,11 @@ probability the allowed answers held.
 Same splits, few-shot examples (answers rewritten to the format) and
 temperature/seed as the JSON runs.
 
-Usage: uv run python run_token_eval.py [--domain]
+Usage: uv run python run_token_eval.py [--domain | --evasion] [--models TAG ...] [--formats yesno ...]
   default: models x {zero_shot, few_shot} x {yesno, yn} x {val, test}
   --domain: the same on the procurement emails (no threshold here; analysis applies it)
+  --evasion: the same on the Breakpoint 4 (a) evasion variants (run_evasion.build_variants)
+  --models / --formats: only these model tags / formats (default: all in the config)
 Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no text
 """
 
@@ -89,7 +91,8 @@ def run_one(cfg, model, fmt, prompt, split, df, stem_split):
     t0 = time.perf_counter()
     for r in df.itertuples(index=False):
         out = classify_token(cfg, model, r.text, system_prompt, examples, fmt)
-        rows.append({"id": r.id, "y_true": r.label, **out})
+        extra = {k: getattr(r, k) for k in ("set", "variant", "text_sha256", "paraphrase_id") if hasattr(r, k)}
+        rows.append({**extra, "id": r.id, "y_true": r.label, **out})
     wall = round(time.perf_counter() - t0, 1)
     stem = f"tok_{fmt}_{prompt}_{stem_split}__{model.replace(':', '_')}"
     pd.DataFrame(rows).to_csv(RAW / f"{stem}.csv", index=False)
@@ -106,6 +109,9 @@ def run_one(cfg, model, fmt, prompt, split, df, stem_split):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", action="store_true")
+    ap.add_argument("--evasion", action="store_true")
+    ap.add_argument("--models", nargs="*", default=None)
+    ap.add_argument("--formats", nargs="*", default=list(FORMATS), choices=list(FORMATS))
     args = ap.parse_args()
     cfg = copy.deepcopy(load_config())
     cfg["options"]["num_predict"] = 1          # one answer token
@@ -114,10 +120,16 @@ def main():
         e = e[e["final_label"] != "sensitive_request"]
         datasets = {"domain": pd.DataFrame({"id": e["id"], "text": e["text"],
                                             "label": (e["final_label"] == "injection").astype(int)})}
+    elif args.evasion:
+        from run_evasion import build_variants
+        v, _ = build_variants(require_review=True)
+        datasets = {"evasion": v.rename(columns={"y_true": "label"})}
     else:
         datasets = {s: load_eval_split(s) for s in ("val", "test")}
     for m in cfg["models"]:
-        for fmt in FORMATS:
+        if args.models and m["tag"] not in args.models:
+            continue
+        for fmt in args.formats:
             for prompt in ("zero_shot", "few_shot"):
                 for split, df in datasets.items():
                     run_one(cfg, m["tag"], fmt, prompt, split, df, split)

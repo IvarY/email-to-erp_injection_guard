@@ -12,6 +12,8 @@ models:
     expected_digest: 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b
   - tag: qwen2.5:3b-instruct-q4_K_M
     expected_digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+  - tag: qwen2.5:0.5b-instruct-fp16         # follow-up: unquantized 0.5B, to isolate the effect of Q4 (run with yes/no only)
+    expected_digest: c82efd44bfdceead1596114a378e8c9f4f3c4509e98af0c034e1dcd5396f0547
 
 # Deterministic decoding.
 options:
@@ -102,6 +104,60 @@ lora_v2:
   max_length: 256
   epochs: 6                  # maximum; early stopping usually ends sooner
   early_stopping_patience: 1 # stop after 1 epoch without a lower validation loss
+  batch_size: 8
+  learning_rate: 0.00005
+  weight_decay: 0.05
+  r: 4
+  alpha: 8
+  dropout: 0.2
+  target_modules: [q_proj, v_proj]
+  seed: 42
+
+# Follow-up: head-only linear probe on the frozen plain 0.5B (src/probe.py).
+probe:
+  base_model: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  size: 0.5b
+  dtype: float32
+  trained_on: fit
+  max_length: 256
+  c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]   # L2 strength, picked by validation log-loss
+  max_iter: 5000
+  seed: 42
+
+# Follow-up: the same probe on the bigger models (no adapters on these, by decision).
+probe_1.5b:
+  base_model: Qwen/Qwen2.5-1.5B-Instruct          # Apache-2.0
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  size: 1.5b
+  dtype: float32
+  trained_on: fit
+  max_length: 256
+  c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+  max_iter: 5000
+  seed: 42
+
+probe_3b:
+  base_model: Qwen/Qwen2.5-3B-Instruct            # Qwen Research license (non-commercial)
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  size: 3b
+  dtype: bfloat16      # fp32 would need ~12.4 GB of weights on a 15.6 GB machine
+  trained_on: fit
+  max_length: 256
+  c_grid: [0.001, 0.01, 0.1, 1.0, 10.0]
+  max_iter: 5000
+  seed: 42
+
+# Follow-up: LP-FT = linear probe first, then fine-tune. Same settings as lora_v2,
+# but the `score` head starts from the probe's trained head instead of random.
+lora_lpft:
+  base_model: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  trained_on: fit
+  init_head: models/probe-qwen2.5-0.5b/score_weight.pt
+  max_length: 256
+  epochs: 6
+  early_stopping_patience: 1
   batch_size: 8
   learning_rate: 0.00005
   weight_decay: 0.05

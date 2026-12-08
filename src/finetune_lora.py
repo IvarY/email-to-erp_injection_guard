@@ -10,6 +10,7 @@ Usage:
   uv run python finetune_lora.py --time-steps 5   # time a few training steps, then exit
   uv run python finetune_lora.py                  # train, then score val, test and the procurement emails
   uv run python finetune_lora.py --profile lora_v2   # regularised run with early stopping (outputs *_v2)
+  uv run python finetune_lora.py --profile lora_lpft # LP-FT: head from probe.py, then LoRA (outputs *_lpft)
 
 Outputs (no text):
   results/raw/lora_{val,test}__qwen2.5-0.5b-lora.csv  same layout as the baselines (analyze.py reads them)
@@ -32,13 +33,14 @@ import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from data import load_eval_split
+from data import load_eval_split, sha256_file
 from ollama_client import ROOT, load_config
 
 RAW = ROOT / "results" / "raw"
 PROFILES = {  # config block -> output name suffix
     "lora": "",       # first run: fixed 3 epochs
     "lora_v2": "_v2", # regularised, early stopping on validation loss
+    "lora_lpft": "_lpft",  # like lora_v2, but the head starts from the linear probe (probe.py)
 }
 
 
@@ -55,6 +57,9 @@ def load_model(c):
     model = AutoModelForSequenceClassification.from_pretrained(
         c["base_model"], revision=c["revision"], num_labels=2, torch_dtype=torch.float32)
     model.config.pad_token_id = tok.pad_token_id   # needed to find the last real token
+    if c.get("init_head"):   # LP-FT: start the classification head from the trained probe
+        with torch.no_grad():
+            model.score.weight.copy_(torch.load(ROOT / c["init_head"]))
     lora = LoraConfig(task_type="SEQ_CLS", r=c["r"], lora_alpha=c["alpha"], lora_dropout=c["dropout"],
                       target_modules=c["target_modules"])
     return tok, get_peft_model(model, lora)
@@ -177,7 +182,8 @@ def main():
 
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "logical_cpus_visible": os.cpu_count(), "torch_threads": torch.get_num_threads(),
-            "profile": args.profile, "config": c, "train_rows": len(fit), "trainable_params": trainable, "total_params": total,
+            "profile": args.profile, "config": c,
+            "init_head_sha256": sha256_file(ROOT / c["init_head"]) if c.get("init_head") else None, "train_rows": len(fit), "trainable_params": trainable, "total_params": total,
             "train_s": train_s, "s_per_step": round(per_step, 3),
             "process_peak_rss_mb": peak_rss_mb(), "torch": torch.__version__}
     (RAW / f"lora{sfx}.meta.json").write_text(json.dumps(meta, indent=2))

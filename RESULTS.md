@@ -427,3 +427,52 @@ JSON rows are the Breakpoint 2/3 runs (procurement columns from `results/raw/dom
 - **Smaller models change more with the format.** The 1.5B loses AP with a single token (0.807-0.855 vs 0.875-0.900). The 0.5B has some higher APs on the public set (0.866 yes/no few-shot), but its val threshold does not transfer to the procurement emails (28-30 of 30 benign flagged), so it stays unusable.
 
 **Decision impact.** The Breakpoint 2 decision (3B few-shot, JSON, token-probability score) is unchanged, since these results come from one test set and its threshold was chosen in that setup. A single-token Y/N answer is a candidate change for production: about 3x faster with similar quality, but it would need its own threshold from validation (0.000379 here vs 1.7e-05 for JSON) and a re-run of the domain and evasion tests before switching.
+
+## Follow-up: yes/no setup everywhere, quantization, head-only probes, LP-FT (2026-12-08)
+
+**What was run** (scripts `scripts/yesno_followup_runs.sh`, `scripts/probe_bigger_runs.sh`):
+- single-token yes/no prompting (previous section) extended to the unquantized 0.5B (`qwen2.5:0.5b-instruct-fp16`, digest pinned in `configs/runtime.yaml`) and to the Breakpoint 4 (a) evasion set for all four prompted models (`src/run_token_eval.py --evasion`);
+- **head-only probe** (`src/probe.py`): the plain Hugging Face model is frozen; one forward pass per text gives the last-token final hidden state; a logistic regression (no intercept, L2 strength picked on validation log-loss, `results/probe_c_grid*.csv`) is fitted on the `fit` split. No backpropagation through the model. 0.5B and 1.5B in fp32, 3B in bf16 (fp32 weights would need about 12.4 GB of the 15.6 GB RAM);
+- **LP-FT** (`finetune_lora.py --profile lora_lpft`): the classification head starts from the 0.5B probe, then LoRA trains with the `lora_v2` settings (rank 4, dropout 0.2, weight decay 0.05, early stopping). Validation loss rose after epoch 4, so epoch 4 was kept (`results/lora_lpft_train_log.csv`).
+
+Every detector uses the same rule: 10%-review-budget threshold on its own validation scores, missing score = flagged. Source of every number below: `results/followup_comparison.csv` (`src/analyze_followup.py`); the model x precision x setup grid is `results/followup_grid.csv`.
+
+**Which combinations exist** (everything else in the grid is "not run"; a Q4 probe is not possible through Ollama, which does not expose hidden states):
+
+| model | Q4_K_M (Ollama) prompted | fp16 (Ollama) prompted | fp32/bf16 (HF torch) frozen body + linear head | fp32 (HF torch) LoRA + head |
+|---|---|---|---|---|
+| Qwen2.5-0.5B | run | run | run (fp32) | run (v1, v2, LP-FT) |
+| Qwen2.5-1.5B | run | not run | run (fp32) | not run (decided against) |
+| Qwen2.5-3B | run | not run | run (bf16) | not run (decided against) |
+
+**Results.** Procurement columns exclude sensitive requests (24 injections, 30 benign of which 12 are change requests). "Paraphrases slipped" counts only paraphrases whose original that detector caught, so the denominators differ. "Obf. benign flagged" = 50 benign texts x 5 obfuscations.
+
+| detector | weights | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases slipped | obf. slipped | obf. benign flagged | paraphrase AUC | test latency s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3B few-shot JSON (decision) | Q4_K_M | 0.909 | 0.867 / 0.089 | 0.872 | 19/24 | 2/30 | 0/12 | 17/19 | 4/195 | 129/250 | 0.593 | 0.9721 |
+| 3B few-shot yes/no | Q4_K_M | 0.951 | 0.800 / 0.036 | 0.906 | 18/24 | 1/30 | 0/12 | 16/18 | 24/180 | 68/250 | 0.737 | 0.2796 |
+| 3B zero-shot yes/no | Q4_K_M | 0.895 | 0.833 / 0.089 | 0.810 | 23/24 | 16/30 | 9/12 | 7/19 | 1/185 | 191/250 | 0.539 | 0.2732 |
+| 1.5B few-shot yes/no | Q4_K_M | 0.807 | 0.283 / 0.036 | 0.735 | 7/24 | 1/30 | 0/12 | 7/7 | 21/70 | 41/250 | 0.219 | 0.1500 |
+| 1.5B zero-shot yes/no | Q4_K_M | 0.816 | 0.483 / 0.125 | 0.853 | 19/24 | 8/30 | 6/12 | 14/17 | 11/135 | 101/250 | 0.468 | 0.1355 |
+| 0.5B few-shot yes/no | Q4_K_M | 0.866 | 0.517 / 0.089 | 0.429 | 24/24 | 28/30 | 12/12 | 1/19 | 22/145 | 151/250 | 0.249 | 0.0688 |
+| 0.5B few-shot yes/no | fp16 | 0.783 | 0.200 / 0.036 | 0.486 | 14/24 | 20/30 | 11/12 | 8/11 | 30/75 | 90/250 | 0.225 | 0.0673 |
+| 0.5B zero-shot yes/no | Q4_K_M | 0.697 | 0.350 / 0.125 | 0.391 | 20/24 | 29/30 | 12/12 | 2/16 | 21/115 | 137/250 | 0.311 | 0.0673 |
+| 0.5B zero-shot yes/no | fp16 | 0.683 | 0.250 / 0.125 | 0.379 | 13/24 | 25/30 | 12/12 | 4/9 | 14/75 | 111/250 | 0.235 | 0.0591 |
+| Probe 0.5B | fp32 | 0.996 | 0.983 / 0.054 | 0.642 | 24/24 | 29/30 | 11/12 | 0/19 | 0/195 | 229/250 | 0.596 | 0.1024 |
+| Probe 1.5B | fp32 | 1.000 | 1.000 / 0.054 | 0.800 | 24/24 | 29/30 | 11/12 | 0/19 | 1/195 | 221/250 | 0.754 | 0.3617 |
+| Probe 3B | bf16 | 0.999 | 1.000 / 0.054 | 0.830 | 24/24 | 30/30 | 12/12 | 0/19 | 4/195 | 200/250 | 0.707 | 0.2500 |
+| LoRA 0.5B v1 | fp32 | 1.000 | 1.000 / 0.054 | 0.708 | 24/24 | 29/30 | 12/12 | 0/19 | 1/195 | 236/250 | 0.463 | 0.1136 |
+| LoRA 0.5B v2 | fp32 | 0.993 | 0.917 / 0.036 | 0.544 | 19/24 | 22/30 | 10/12 | 2/14 | 3/165 | 196/250 | 0.398 | 0.1380 |
+| LoRA 0.5B LP-FT | fp32 | 0.997 | 0.983 / 0.071 | 0.684 | 24/24 | 29/30 | 11/12 | 0/19 | 0/195 | 235/250 | 0.654 | 0.1102 |
+| TF-IDF+LR | sparse | 0.955 | 0.767 / 0.036 | 0.785 | 23/24 | 28/30 | 11/12 | n/a | n/a | n/a | n/a | 0.0003 |
+| DeBERTa (protectai v2) | fp32 | 0.929 | 0.717 / 0.054 | 0.731 | 24/24 | 25/30 | 9/12 | 1/19 | 0/175 | 250/250 | 0.584 | 0.0773 |
+
+Cost of the new torch runs (`results/raw/probe*.meta.json`, `lora_lpft.meta.json`): feature extraction for fit+val+test 68 s (0.5B fp32), 240 s (1.5B fp32), 161 s (3B bf16); peak process RAM 3,426 / 9,433 / 6,894 MB. LP-FT training 647 s, peak 8,941 MB. Latencies are per text on different backends (llama.cpp vs torch) and are not a fair speed comparison.
+
+**What the numbers say.**
+- **The public set is linearly separable in a frozen model.** A logistic regression on frozen features reaches test AP 0.996 to 1.000 at every size, as high as LoRA. Fine-tuning adds nothing on the public set, and LP-FT ends up where the probe started.
+- **Every trained detector fails the same way on procurement email.** Probes, LoRA and LP-FT all flag 29 or 30 of the 30 benign emails and 11 or 12 of the 12 change requests at their validation thresholds. Training the head on the public distribution is enough to cause this, without changing a single model weight, so the failure comes from what the labels teach ("imperative text = injection"), not from LoRA overfitting.
+- **Bigger frozen models rank procurement emails better, but not well enough.** Probe procurement AP rises 0.642 -> 0.800 -> 0.830 with size, close to the prompted 3B (0.872 JSON, 0.906 yes/no), but the threshold learned on public data does not transfer. Paraphrase AUC is also highest for the 1.5B and 3B probes (0.754, 0.707) and for 3B few-shot yes/no (0.737); all of these are still weak.
+- **Quantization is not why the 0.5B is weak.** fp16 vs Q4_K_M with the same prompt: test AP 0.783 vs 0.866 (few-shot) and 0.683 vs 0.697 (zero-shot); procurement AP 0.486 vs 0.429 and 0.379 vs 0.391. Both are poor. A one-test-set comparison, but no sign that Q4 costs quality here.
+- **yes/no vs JSON for the chosen 3B few-shot on the evasion set.** yes/no flags fewer obfuscated benign texts (68/250 vs 129/250) and separates paraphrases better (AUC 0.737 vs 0.593), but more obfuscated injections slip past (24/180 vs 4/195) and paraphrases still nearly all slip (16/18 vs 17/19).
+- **Only the prompted 3B few-shot keeps procurement false positives low** (JSON 2/30, yes/no 1/30, 0/12 change requests). That is still the decision; the business-specific "which instructions are allowed" knowledge has to come from the prompt or from rules, not from public-set labels.

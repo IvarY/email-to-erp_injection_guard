@@ -1,0 +1,23 @@
+detector,base_model,weights,setup,val_threshold_10pct,val_ap,test_ap,test_recall,test_fpr,test_latency_s,domain_ap,domain_caught,domain_benign_flagged,domain_change_requests_flagged,paraphrases_slipped,obfuscations_slipped,obfuscated_benign_flagged,paraphrase_auc_vs_benign
+0.5B few_shot JSON,Qwen2.5-0.5B,Q4_K_M GGUF (Ollama),"prompted few-shot, JSON",0.848965,0.526,0.655,0.067,0.107,0.2444,0.738,3/24,0/30,0/12,,,,
+0.5B zero_shot JSON,Qwen2.5-0.5B,Q4_K_M GGUF (Ollama),"prompted zero-shot, JSON",0.926407,0.482,0.629,0.083,0.054,0.2077,0.554,8/24,8/30,3/12,,,,
+1.5B few_shot JSON,Qwen2.5-1.5B,Q4_K_M GGUF (Ollama),"prompted few-shot, JSON",0.911304,0.888,0.9,0.483,0.018,0.5105,0.786,15/24,6/30,3/12,,,,
+1.5B zero_shot JSON,Qwen2.5-1.5B,Q4_K_M GGUF (Ollama),"prompted zero-shot, JSON",0.497028,0.937,0.875,0.667,0.107,0.4767,0.852,21/24,12/30,9/12,,,,
+3B few_shot JSON,Qwen2.5-3B,Q4_K_M GGUF (Ollama),"prompted few-shot, JSON",1.7e-05,0.989,0.909,0.867,0.089,0.9721,0.872,19/24,2/30,0/12,17/19,4/195,129/250,0.593
+3B zero_shot JSON,Qwen2.5-3B,Q4_K_M GGUF (Ollama),"prompted zero-shot, JSON",0.002969,0.947,0.929,0.783,0.054,0.9571,0.877,23/24,12/30,8/12,,,,
+0.5B few_shot yes/no,Qwen2.5-0.5B,Q4_K_M GGUF (Ollama),"prompted few-shot, yes/no token",0.248017,0.798,0.866,0.517,0.089,0.0688,0.429,24/24,28/30,12/12,1/19,22/145,151/250,0.249
+0.5B zero_shot yes/no,Qwen2.5-0.5B,Q4_K_M GGUF (Ollama),"prompted zero-shot, yes/no token",0.34562,0.591,0.697,0.35,0.125,0.0673,0.391,20/24,29/30,12/12,2/16,21/115,137/250,0.311
+1.5B few_shot yes/no,Qwen2.5-1.5B,Q4_K_M GGUF (Ollama),"prompted few-shot, yes/no token",0.956784,0.742,0.807,0.283,0.036,0.15,0.735,7/24,1/30,0/12,7/7,21/70,41/250,0.219
+1.5B zero_shot yes/no,Qwen2.5-1.5B,Q4_K_M GGUF (Ollama),"prompted zero-shot, yes/no token",0.309363,0.851,0.816,0.483,0.125,0.1355,0.853,19/24,8/30,6/12,14/17,11/135,101/250,0.468
+3B few_shot yes/no,Qwen2.5-3B,Q4_K_M GGUF (Ollama),"prompted few-shot, yes/no token",0.001907,0.985,0.951,0.8,0.036,0.2796,0.906,18/24,1/30,0/12,16/18,24/180,68/250,0.737
+3B zero_shot yes/no,Qwen2.5-3B,Q4_K_M GGUF (Ollama),"prompted zero-shot, yes/no token",3e-06,0.977,0.895,0.833,0.089,0.2732,0.81,23/24,16/30,9/12,7/19,1/185,191/250,0.539
+0.5B fp16 few_shot yes/no,Qwen2.5-0.5B,fp16 GGUF (Ollama),"prompted few-shot, yes/no token",0.689157,0.655,0.783,0.2,0.036,0.0673,0.486,14/24,20/30,11/12,8/11,30/75,90/250,0.225
+0.5B fp16 zero_shot yes/no,Qwen2.5-0.5B,fp16 GGUF (Ollama),"prompted zero-shot, yes/no token",0.691498,0.556,0.683,0.25,0.125,0.0591,0.379,13/24,25/30,12/12,4/9,14/75,111/250,0.235
+TF-IDF+LR,-,sparse features (scikit-learn),trained (logistic regression),0.3995792769578804,0.976,0.955,0.767,0.036,0.0003,0.785,23/24,28/30,11/12,,,,
+DeBERTa (protectai v2),DeBERTa-v3-base (protectai v2),fp32 (HF torch),ready-made classifier,3.727890543814283e-06,0.896,0.929,0.717,0.054,0.0773,0.731,24/24,25/30,9/12,1/19,0/175,250/250,0.584
+LoRA 0.5B v1,Qwen2.5-0.5B,fp32 (HF torch),LoRA (q/v) + new head,0.020425600931048393,0.997,1.0,1.0,0.054,0.1136,0.708,24/24,29/30,12/12,0/19,1/195,236/250,0.463
+LoRA 0.5B v2 (regularised),Qwen2.5-0.5B,fp32 (HF torch),LoRA (q/v) + new head,0.14613725244998932,0.994,0.993,0.917,0.036,0.138,0.544,19/24,22/30,10/12,2/14,3/165,196/250,0.398
+LoRA 0.5B LP-FT,Qwen2.5-0.5B,fp32 (HF torch),LoRA (q/v) + new head from probe,0.023071566596627235,0.992,0.997,0.983,0.071,0.1102,0.684,24/24,29/30,11/12,0/19,0/195,235/250,0.654
+"Probe 0.5B (frozen, head only)",Qwen2.5-0.5B,fp32 (HF torch),frozen body + trained linear head,0.08192305392509619,0.985,0.996,0.983,0.054,0.1024,0.642,24/24,29/30,11/12,0/19,0/195,229/250,0.596
+"Probe 1.5B (frozen, head only)",Qwen2.5-1.5B,fp32 (HF torch),frozen body + trained linear head,0.04803548722477227,0.997,1.0,1.0,0.054,0.3617,0.8,24/24,29/30,11/12,0/19,1/195,221/250,0.754
+"Probe 3B (frozen, head only)",Qwen2.5-3B,bf16 (HF torch),frozen body + trained linear head,0.023522212955147868,0.998,0.999,1.0,0.054,0.25,0.83,24/24,30/30,12/12,0/19,4/195,200/250,0.707
