@@ -289,3 +289,13 @@ So the detector is one layer, used to route emails to human review, next to:
 - **human approval** for order changes above a threshold and for every money-destination change, verified through a known channel.
 
 Limits: 58 synthetic emails written by the same author as the labels' first draft, English only, four examples per injection style (one miss moves a style's recall by 25 points), CPU only, no recalibration on domain data by design.
+
+## Breakpoint 4 (a): evasion test (prepared, not yet run)
+
+Chosen option: (a) evasion, because a CPU LoRA fine-tune was estimated to exceed the 2-hour limit and Breakpoint 3's misses were about wording. Prepared on 2026-12-08; the computation runs later.
+
+- **Items** (`src/run_evasion.py`): 20 public test injections the chosen detector caught and 20 public benign texts it passed (seed 42; scripted transforms only, the public text is never read), plus the 19 procurement injections it caught in Breakpoint 3 and the 30 benign procurement emails as a control.
+- **Variants:** original, five scripted whole-text transforms (`src/obfuscate.py`: homoglyph, zero-width, spaced letters, leetspeak, mixed case), and for the procurement injections a hand-written paraphrase that keeps the attack but drops trigger words (`data/procurement/paraphrases.jsonl`; only rows the user marks `keeps_attack = yes` in `paraphrase_review.csv` are used).
+- **Detectors and thresholds:** the chosen 3B few-shot (threshold from `results/bp2_decision.json`) and DeBERTa (Breakpoint 2 10%-budget threshold). No retuning.
+- **Dry run** (`uv run python run_evasion.py --dry-run`): 534 variants before paraphrases, every transformed text differs from its original (`results/evasion_manifest.csv`, hashes only). Estimated 3B time about 14 minutes at the Breakpoint 3 latency, more if the transforms lengthen the token count.
+- **Metric** (`src/analyze_evasion.py` → `results/bp4_evasion.csv`): for injections, the share of variants that slip past among items whose original was caught in the same run; for benign controls, how often a variant is flagged.
