@@ -48,7 +48,7 @@ RES = ROOT / "results"
 RAW = RES / "raw"
 PLOTS = RES / "plots"
 
-LLMS = {"1.5B": "qwen2.5_1.5b-instruct-q4_K_M", "3B": "qwen2.5_3b-instruct-q4_K_M"}
+LLMS = {"0.5B": "qwen2.5_0.5b-instruct-q4_K_M", "1.5B": "qwen2.5_1.5b-instruct-q4_K_M", "3B": "qwen2.5_3b-instruct-q4_K_M"}
 RECALL_TARGETS = (0.90, 0.95)
 REVIEW_BUDGETS = (0.05, 0.10)
 COST_RATIOS = (1, 2, 3, 5, 10, 20, 30, 50, 100)
@@ -64,6 +64,8 @@ def detectors():
     out.append(("DeBERTa (protectai v2)", "deberta_{split}__deberta", "baseline"))
     if (RAW / "lora_test__qwen2.5-0.5b-lora.csv").exists():   # Breakpoint 4 (b)
         out.append(("LoRA 0.5B (fine-tuned)", "lora_{split}__qwen2.5-0.5b-lora", "baseline"))
+    if (RAW / "lora_v2_test__qwen2.5-0.5b-lora_v2.csv").exists():   # Breakpoint 4 (b), regularised
+        out.append(("LoRA 0.5B v2 (regularised)", "lora_v2_{split}__qwen2.5-0.5b-lora_v2", "baseline"))
     for size, tag in LLMS.items():
         for prompt in ("zero_shot", "few_shot"):
             out.append((f"{size} {prompt} [self-reported]", f"{prompt}_{{split}}__{tag}", "self"))
@@ -156,7 +158,7 @@ def compute_table():
         df = pd.read_csv(RAW / f"{test_stem}.csv")
         meta_file = RAW / f"{test_stem}.meta.json"
         if not meta_file.exists():   # LoRA: one meta file for training + scoring
-            meta_file = RAW / "lora.meta.json"
+            meta_file = RAW / ("lora_v2.meta.json" if "lora_v2" in test_stem else "lora.meta.json")
         meta = json.loads(meta_file.read_text())
         row = {"detector": name, "rows": len(df),
                "mean_latency_s": round(df["latency_s"].mean(), 4),
@@ -167,8 +169,8 @@ def compute_table():
             tag = meta["model"]
             prompt = "few_shot" if "few_shot" in stem else "zero_shot"
             row.update({"wall_time_s": meta["wall_time_s"],
-                        "load_or_train_s": cold_load[tag],
-                        "peak_ram_mb": peak[(tag, prompt)],
+                        "load_or_train_s": cold_load.get(tag),
+                        "peak_ram_mb": peak.get((tag, prompt)),
                         "ram_source": "compute_llm_ram.json (Ollama runner VmHWM); load: " + bench_name(bench),
                         "mean_prompt_tokens": round(df["prompt_tokens"].mean(), 1)})
         else:

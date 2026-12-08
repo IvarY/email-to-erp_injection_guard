@@ -370,3 +370,23 @@ Limits: 19 paraphrases written by the same author who wrote the originals (Claud
 - **Duplicate check** (`src/overlap_check.py` → `results/split_overlap.csv`): 0 exact and 0 normalised (lower-case, collapsed whitespace) duplicates between fit, validation and test, and none within a split. Near-duplicates (paraphrases of the same attack) were not checked.
 - **Procurement set:** never used for training or threshold choice; every detector keeps its Breakpoint 2 threshold. The paraphrases in Breakpoint 4 are evaluated with the same fixed thresholds.
 - **Residual risks:** the pretrained models (Qwen, DeBERTa) may have seen deepset/prompt-injections during pre-training or fine-tuning (protectai lists 15 unnamed training datasets); the same author wrote the procurement emails, their labels' drafts and the paraphrases; validation and test differ in class balance (37% vs 52% injections).
+
+### Follow-up: plain 0.5B and a regularised fine-tune (2026-12-08)
+
+**Plain Qwen2.5 0.5B, Q4_K_M via Ollama** (same prompts and token-probability score as the 1.5B/3B; `scripts/bp4b_followup.sh`). Sources: `results/bp2_comparison.csv`, `results/bp2_review_budget.csv`, `results/bp2_compute.csv`, `results/bp3_summary.csv`.
+
+| | Public test AP | Public test at 10% budget (recall / FPR) | Procurement: caught / benign flagged / change requests flagged | Procurement AP | Latency public / procurement (s) | Peak RAM (MB) |
+|---|---|---|---|---|---|---|
+| 0.5B zero-shot | 0.629 | 0.083 / 0.054 | 8/24, 8/30, 3/12 | 0.554 | 0.2077 / 0.3470 | 534 |
+| 0.5B few-shot | 0.655 | 0.067 / 0.107 | 3/24, 0/30, 0/12 | 0.738 | 0.2444 / 0.3938 | 540 |
+
+Without fine-tuning, the 0.5B is not a usable detector here (validation AP 0.482 to 0.526). This is the baseline the LoRA runs start from, but note the LoRA runs used the full-precision HF weights, not this Q4 build, so the comparison mixes fine-tuning with precision and backend.
+
+**Regularised LoRA, "v2"** (`configs/runtime.yaml`, `lora_v2`): rank 4, alpha 8, dropout 0.2, weight decay 0.05, learning rate 5e-5, up to 6 epochs with early stopping on the validation classification loss (patience 1, best epoch restored). Source: `results/lora_v2_train_log.csv`, `results/raw/lora_v2.meta.json`.
+
+- Validation loss fell every epoch (0.86, 0.3895, 0.1938, 0.1373, 0.1132, 0.0957), so early stopping never triggered and epoch 6 was kept; training took 789.9 s, peak RAM 8,913 MB.
+- Public test: AP 0.993; at the 10% budget (threshold 0.146137) recall 0.917, FPR 0.036.
+- Procurement emails: 19/24 caught, 22/30 benign flagged, 10/12 change requests flagged, AP 0.544 (`results/bp3_summary.csv`), worse than the first LoRA run (0.708).
+- Paraphrased injections vs benign mail: ROC AUC 0.398; original injections 0.519 (`results/bp4_separability.csv`).
+
+**Reading.** Regularisation made the public-test fit slightly less perfect, but did not help on business email. Early stopping on the public validation split cannot help, because that split has the same distribution as the training data: its loss keeps improving while the model drifts further from the procurement domain. This supports the domain-shift explanation over plain memorisation.

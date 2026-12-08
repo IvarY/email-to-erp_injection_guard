@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-06T17:04:02+00:00",
+  "timestamp_utc": "2026-12-08T16:27:47+00:00",
   "logical_cpus_visible": 12,
   "split": "val",
-  "note": "peak RSS (VmHWM) of the Ollama llama-server runner; excludes the Python client",
+  "note": "peak RSS (VmHWM) of the Ollama llama-server runner; excludes the Python client; qwen2.5:0.5b-instruct-q4_K_M added 2026-12-08T16:27:47+00:00, others from 2026-12-06T17:04:02+00:00",
   "results": [
     {
       "model": "qwen2.5:1.5b-instruct-q4_K_M",
@@ -31,6 +31,20 @@
       "rows": 110,
       "runner_processes": 1,
       "peak_rss_mb": 2143
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct-q4_K_M",
+      "prompt": "zero_shot",
+      "rows": 110,
+      "runner_processes": 1,
+      "peak_rss_mb": 534
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct-q4_K_M",
+      "prompt": "few_shot",
+      "rows": 110,
+      "runner_processes": 1,
+      "peak_rss_mb": 540
     }
   ]
 }

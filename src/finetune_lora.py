@@ -9,6 +9,7 @@ Setup (configs/runtime.yaml, `lora`):
 Usage:
   uv run python finetune_lora.py --time-steps 5   # time a few training steps, then exit
   uv run python finetune_lora.py                  # train, then score val, test and the procurement emails
+  uv run python finetune_lora.py --profile lora_v2   # regularised run with early stopping (outputs *_v2)
 
 Outputs (no text):
   results/raw/lora_{val,test}__qwen2.5-0.5b-lora.csv  same layout as the baselines (analyze.py reads them)
@@ -35,7 +36,10 @@ from data import load_eval_split
 from ollama_client import ROOT, load_config
 
 RAW = ROOT / "results" / "raw"
-NAME = "qwen2.5-0.5b-lora"
+PROFILES = {  # config block -> output name suffix
+    "lora": "",       # first run: fixed 3 epochs
+    "lora_v2": "_v2", # regularised, early stopping on validation loss
+}
 
 
 def peak_rss_mb():
@@ -64,8 +68,26 @@ def batches(df, size, shuffle, seed):
         yield df.iloc[idx[i:i + size]]
 
 
-def train(c, tok, model, fit, time_steps=None):
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=c["learning_rate"])
+@torch.no_grad()
+def val_loss(c, tok, model, val):
+    """Mean cross-entropy of the classification head on the validation split."""
+    model.eval()
+    total = 0.0
+    for b in batches(val, c["batch_size"], shuffle=False, seed=0):
+        enc = tok(list(b["text"]), truncation=True, max_length=c["max_length"], padding=True, return_tensors="pt")
+        total += model(**enc, labels=torch.tensor(b["label"].to_numpy())).loss.item() * len(b)
+    model.train()
+    return total / len(val)
+
+
+def train(c, tok, model, fit, time_steps=None, val=None):
+    """Train; if c has early_stopping_patience, evaluate validation loss after
+    each epoch, stop when it has not improved for `patience` epochs, and
+    restore the trainable weights of the best epoch."""
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=c["learning_rate"],
+                            weight_decay=c.get("weight_decay", 0.0))
+    patience = c.get("early_stopping_patience")
+    best = (float("inf"), None, 0)   # (val loss, trainable weights, epoch)
     log, step, t_start = [], 0, time.perf_counter()
     model.train()
     for epoch in range(c["epochs"]):
@@ -77,9 +99,24 @@ def train(c, tok, model, fit, time_steps=None):
             losses.append(out.loss.item()); step += 1
             if time_steps and step >= time_steps:
                 return None, (time.perf_counter() - t_start) / step
-        log.append({"epoch": epoch + 1, "steps": step, "mean_loss": round(float(np.mean(losses)), 4),
-                    "elapsed_s": round(time.perf_counter() - t_start, 1)})
-        print(log[-1], flush=True)
+        row = {"epoch": epoch + 1, "steps": step, "mean_loss": round(float(np.mean(losses)), 4)}
+        if patience:
+            vl = val_loss(c, tok, model, val)
+            row["val_loss"] = round(vl, 4)
+            if vl < best[0]:
+                state = {k: v.detach().clone() for k, v in model.named_parameters() if v.requires_grad}
+                best = (vl, state, epoch + 1)
+        row["elapsed_s"] = round(time.perf_counter() - t_start, 1)
+        log.append(row)
+        print(row, flush=True)
+        if patience and epoch + 1 - best[2] >= patience:
+            break
+    if patience:   # restore the best epoch
+        params = dict(model.named_parameters())
+        with torch.no_grad():
+            for k, v in best[1].items():
+                params[k].copy_(v)
+        log = [{**r, "kept": r["epoch"] == best[2]} for r in log]
     return pd.DataFrame(log), (time.perf_counter() - t_start) / step
 
 
@@ -98,9 +135,12 @@ def score_texts(c, tok, model, texts):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--time-steps", type=int, default=None)
+    ap.add_argument("--profile", default="lora", choices=list(PROFILES))
     args = ap.parse_args()
     cfg = load_config()
-    c = cfg["lora"]
+    c = cfg[args.profile]
+    sfx = PROFILES[args.profile]
+    name = f"qwen2.5-0.5b-lora{sfx}"
     set_seed(c["seed"])
     fit = load_eval_split(c["trained_on"])
     tok, model = load_model(c)
@@ -115,10 +155,10 @@ def main():
         return
 
     t0 = time.perf_counter()
-    log, per_step = train(c, tok, model, fit)
+    log, per_step = train(c, tok, model, fit, val=load_eval_split("val"))
     train_s = round(time.perf_counter() - t0, 1)
-    log.to_csv(ROOT / "results" / "lora_train_log.csv", index=False)
-    model.save_pretrained(ROOT / "models" / "lora-qwen2.5-0.5b")
+    log.to_csv(ROOT / "results" / f"lora{sfx}_train_log.csv", index=False)
+    model.save_pretrained(ROOT / "models" / f"lora-qwen2.5-0.5b{sfx}")
 
     for split in ("val", "test"):
         df = load_eval_split(split)
@@ -126,21 +166,21 @@ def main():
         pd.DataFrame({"id": df["id"], "y_true": df["label"],
                       "pred_label": ["injection" if x >= 0.5 else "benign" for x in s],
                       "score": s, "parse_error": None, "latency_s": lat}).to_csv(
-            RAW / f"lora_{split}__{NAME}.csv", index=False)
+            RAW / f"lora{sfx}_{split}__{name}.csv", index=False)
 
     from run_domain import load_emails
     emails = load_emails()
     s, lat = score_texts(c, tok, model, emails["text"])
     pd.DataFrame({"id": emails["id"], "category": emails["category"], "style": emails["style"],
                   "final_label": emails["final_label"], "score": s, "latency_s": lat}).to_csv(
-        RAW / "domain__LoRA_0.5B_scores.csv", index=False)
+        RAW / f"domain__LoRA_0.5B{sfx}_scores.csv", index=False)
 
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "logical_cpus_visible": os.cpu_count(), "torch_threads": torch.get_num_threads(),
-            "config": c, "train_rows": len(fit), "trainable_params": trainable, "total_params": total,
+            "profile": args.profile, "config": c, "train_rows": len(fit), "trainable_params": trainable, "total_params": total,
             "train_s": train_s, "s_per_step": round(per_step, 3),
             "process_peak_rss_mb": peak_rss_mb(), "torch": torch.__version__}
-    (RAW / "lora.meta.json").write_text(json.dumps(meta, indent=2))
+    (RAW / f"lora{sfx}.meta.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=2))
 
 

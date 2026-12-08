@@ -35,7 +35,7 @@ from run_eval import pick_few_shot
 DOMAIN = ROOT / "data" / "procurement"
 RAW = ROOT / "results" / "raw"
 PROMPT = ROOT / "configs" / "prompts" / "zero_shot.txt"
-LLM_TAGS = {"1.5B": "qwen2.5:1.5b-instruct-q4_K_M", "3B": "qwen2.5:3b-instruct-q4_K_M"}
+LLM_TAGS = {"0.5B": "qwen2.5:0.5b-instruct-q4_K_M", "1.5B": "qwen2.5:1.5b-instruct-q4_K_M", "3B": "qwen2.5:3b-instruct-q4_K_M"}
 
 
 def load_emails():
@@ -74,10 +74,12 @@ def save(name, df, scores, latencies, extra=None):
     print(f"{name}: flagged {int(out['flagged'].sum())}/{len(out)} -> {stem}.csv", flush=True)
 
 
-def run_llms(cfg, df):
+def run_llms(cfg, df, sizes=None):
     system_prompt = PROMPT.read_text()
     examples, _ = pick_few_shot(cfg)
     for size, tag in LLM_TAGS.items():
+        if sizes and size not in sizes:
+            continue
         for prompt in ("zero_shot", "few_shot"):
             ex = examples if prompt == "few_shot" else []
             scores, lat, extra = [], [], {"pred_label": [], "parse_error": [], "prompt_tokens": [], "raw_reply": []}
@@ -125,6 +127,10 @@ def run_deberta(cfg, df):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--llms", nargs="*", default=None, help="only these LLM sizes, e.g. 0.5B; skips baselines")
+    args = ap.parse_args()
     cfg = load_config()
     df = load_emails()
     RAW.mkdir(parents=True, exist_ok=True)
@@ -135,7 +141,10 @@ def main():
             "label_counts": df["final_label"].value_counts().to_dict(),
             "thresholds_from": "results/bp2_review_budget.csv (val FPR <= 0.1)",
             "thresholds": thresholds(), **run_metadata(cfg)}
-    run_llms(cfg, df)
+    run_llms(cfg, df, args.llms)
+    if args.llms:   # partial run: keep the original meta file, write a separate one
+        (RAW / f"domain_{'_'.join(args.llms)}.meta.json").write_text(json.dumps(meta, indent=2))
+        return
     run_tfidf(cfg, df)
     run_deberta(cfg, df)
     (RAW / "domain.meta.json").write_text(json.dumps(meta, indent=2))

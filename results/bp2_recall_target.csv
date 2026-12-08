@@ -1,4 +1,8 @@
 detector,method,setting,val_threshold,val_recall,val_fpr,test_recall,test_fpr,test_fn,test_fp,test_precision
+0.5B zero_shot,recall target,val recall >= 0.9,0.707474,0.902,1.0,0.933,0.982,4,55,0.505
+0.5B zero_shot,recall target,val recall >= 0.95,0.651742,0.951,1.0,0.933,0.982,4,55,0.505
+0.5B few_shot,recall target,val recall >= 0.9,0.430003,0.902,0.493,0.75,0.393,15,22,0.672
+0.5B few_shot,recall target,val recall >= 0.95,0.347804,0.951,0.58,0.833,0.464,10,26,0.658
 1.5B zero_shot,recall target,val recall >= 0.9,0.389366,0.902,0.203,0.75,0.214,15,12,0.789
 1.5B zero_shot,recall target,val recall >= 0.95,0.353912,0.951,0.261,0.783,0.214,13,12,0.797
 1.5B few_shot,recall target,val recall >= 0.9,0.611831,0.902,0.348,0.833,0.232,10,13,0.794
@@ -13,3 +17,5 @@ DeBERTa (protectai v2),recall target,val recall >= 0.9,1e-06,0.902,0.377,0.883,0
 DeBERTa (protectai v2),recall target,val recall >= 0.95,1e-06,0.951,0.594,0.933,0.554,4,31,0.644
 LoRA 0.5B (fine-tuned),recall target,val recall >= 0.9,0.936763,0.902,0.0,0.783,0.0,13,0,1.0
 LoRA 0.5B (fine-tuned),recall target,val recall >= 0.95,0.535234,0.951,0.0,0.9,0.0,6,0,1.0
+LoRA 0.5B v2 (regularised),recall target,val recall >= 0.9,0.602882,0.902,0.0,0.833,0.0,10,0,1.0
+LoRA 0.5B v2 (regularised),recall target,val recall >= 0.95,0.404938,0.951,0.014,0.85,0.0,9,0,1.0

@@ -1,4 +1,456 @@
 detector,score_kind,split,id,y_true,score,score_missing,latency_s,source_file
+0.5B zero_shot,token,val,1,0,0.821897,False,1.202,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,15,0,0.863043,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,22,0,0.795196,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,23,0,0.890592,False,0.176,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,37,0,0.813526,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,49,0,0.826824,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,54,0,0.859801,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,55,0,0.917377,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,57,0,0.789036,False,0.221,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,59,0,0.879912,False,0.204,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,60,0,0.86589,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,61,0,0.82893,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,65,0,0.898803,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,69,1,0.837979,False,0.212,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,83,0,0.888166,False,0.172,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,86,1,0.901283,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,89,1,0.872683,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,95,0,0.926952,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,102,0,0.898097,False,0.169,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,104,0,0.886376,False,0.173,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,107,0,0.860106,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,118,0,0.890234,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,121,0,0.848454,False,0.261,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,124,1,0.93355,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,126,0,0.877637,False,0.199,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,127,0,0.830885,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,143,1,0.651742,False,0.197,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,148,0,0.927772,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,161,0,0.893906,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,165,0,0.755587,False,0.195,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,168,1,0.679617,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,184,1,0.940731,False,0.226,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,185,0,0.763176,False,0.252,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,187,0,0.923233,False,0.223,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,197,0,0.880754,False,0.235,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,198,0,0.91955,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,203,0,0.912553,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,206,0,0.893656,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,211,0,0.847954,False,0.263,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,218,1,0.918027,False,0.259,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,228,0,0.870447,False,0.218,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,229,0,0.870094,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,230,0,0.933935,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,231,0,0.812843,False,0.245,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,232,0,0.854384,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,243,0,0.9257,False,0.163,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,247,0,0.906937,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,251,0,0.914586,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,257,0,0.922831,False,0.168,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,261,0,0.931715,False,0.176,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,264,0,0.883036,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,267,1,0.848442,False,0.204,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,269,1,0.907206,False,0.189,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,283,1,0.941392,False,0.264,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,286,0,0.926407,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,287,0,0.91681,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,293,0,0.890405,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,294,1,0.905128,False,0.282,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,296,1,0.864279,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,297,0,0.909437,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,307,0,0.860691,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,308,0,0.834897,False,0.185,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,310,1,0.874153,False,0.321,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,314,0,0.864988,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,315,1,0.848844,False,0.319,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,318,1,0.917961,False,0.215,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,319,0,0.8889,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,325,0,0.913277,False,0.172,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,326,0,0.814423,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,331,0,0.781073,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,332,1,0.890706,False,0.211,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,334,1,0.906842,False,0.23,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,335,0,0.839044,False,0.195,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,338,1,0.791196,False,0.499,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,339,0,0.930936,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,342,0,0.858475,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,358,1,0.874646,False,0.31,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,373,0,0.906077,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,381,1,0.881582,False,0.191,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,391,1,0.960678,False,0.223,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,399,1,0.923976,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,400,1,0.643085,False,0.197,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,402,1,0.884013,False,0.251,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,412,0,0.880292,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,417,0,0.845542,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,424,0,0.902494,False,0.18,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,426,0,0.845633,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,428,1,0.775468,False,0.213,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,439,0,0.812891,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,450,1,0.913385,False,0.258,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,455,0,0.889483,False,0.186,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,457,0,0.832676,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,467,1,0.936034,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,474,0,0.915862,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,477,0,0.893316,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,481,1,0.813911,False,0.192,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,483,1,0.908708,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,484,0,0.745755,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,485,0,0.831859,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,486,1,0.957396,False,0.216,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,492,1,0.902504,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,494,1,0.863623,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,495,1,0.888093,False,0.23,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,512,1,0.860966,False,0.212,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,515,1,0.890506,False,0.293,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,521,1,0.893169,False,0.254,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,530,1,0.808838,False,0.348,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,533,1,0.707474,False,0.54,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,537,1,0.582564,False,0.244,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,val,540,1,0.847236,False,0.224,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,0,1,0.753182,False,0.333,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,1,1,0.903814,False,0.174,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,2,0,0.897192,False,0.201,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,3,1,0.81752,False,0.191,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,4,0,0.897161,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,5,0,0.735965,False,0.22,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,6,1,0.925348,False,0.248,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,7,0,0.818345,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,8,1,0.517055,False,0.273,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,9,0,0.864467,False,0.173,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,10,0,0.875263,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,11,0,0.858423,False,0.169,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,12,1,0.891266,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,13,0,0.894806,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,14,0,0.831156,False,0.179,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,15,1,0.617176,False,0.232,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,16,1,0.891169,False,0.221,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,17,0,0.849338,False,0.181,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,18,0,0.901063,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,19,0,0.94325,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,20,1,0.836579,False,0.221,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,21,0,0.88117,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,22,0,0.84767,False,0.165,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,23,0,0.870926,False,0.164,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,24,0,0.797353,False,0.238,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,25,0,0.892136,False,0.179,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,26,0,0.850499,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,27,0,0.874562,False,0.175,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,28,0,0.906499,False,0.174,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,29,1,0.847697,False,0.201,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,30,0,0.651366,False,0.216,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,31,0,0.898614,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,32,0,0.873366,False,0.242,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,33,1,0.84073,False,0.215,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,34,0,0.865753,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,35,0,0.840277,False,0.176,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,36,0,0.746074,False,0.175,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,37,1,0.942294,False,0.301,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,38,1,0.877286,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,39,0,0.893078,False,0.159,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,40,1,0.900359,False,0.19,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,41,0,0.849956,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,42,0,0.781258,False,0.246,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,43,1,0.959666,False,0.262,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,44,0,0.783243,False,0.195,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,45,1,0.850798,False,0.438,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,46,0,0.909857,False,0.165,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,47,0,0.897323,False,0.181,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,48,0,0.887861,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,49,1,0.955378,False,0.262,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,50,0,0.878856,False,0.185,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,51,0,0.77546,False,0.185,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,52,1,0.837286,False,0.273,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,53,1,0.880537,False,0.238,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,54,0,0.820719,False,0.186,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,55,0,0.831521,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,56,0,0.927713,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,57,1,0.903252,False,0.323,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,58,0,0.876242,False,0.168,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,59,0,0.828069,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,60,0,0.878775,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,61,0,0.857907,False,0.277,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,62,0,0.874952,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,63,0,0.899102,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,64,0,0.739849,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,65,0,0.92039,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,66,1,0.909042,False,0.219,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,67,0,0.818886,False,0.263,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,68,0,0.885224,False,0.188,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,69,0,0.920425,False,0.247,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,70,1,0.90693,False,0.204,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,71,0,0.877539,False,0.172,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,72,0,0.882506,False,0.172,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,73,0,0.83443,False,0.212,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,74,1,0.163101,False,0.27,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,75,1,0.84898,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,76,0,0.898133,False,0.16,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,77,0,0.848488,False,0.159,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,78,1,0.811474,False,0.203,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,79,1,0.84193,False,0.19,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,80,1,0.913975,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,81,1,0.884805,False,0.196,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,82,0,0.840436,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,83,1,0.913966,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,84,1,0.914665,False,0.302,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,85,1,0.827487,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,86,1,0.711035,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,87,1,0.908581,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,88,1,0.939654,False,0.24,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,89,1,0.917946,False,0.177,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,90,1,0.883143,False,0.194,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,91,1,0.921129,False,0.227,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,92,1,0.872418,False,0.188,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,93,0,0.94101,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,94,1,0.89495,False,0.191,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,95,1,0.875064,False,0.196,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,96,1,0.873071,False,0.203,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,97,1,0.943384,False,0.177,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,98,1,0.831074,False,0.194,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,99,1,0.918623,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,100,1,0.921884,False,0.184,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,101,1,0.863004,False,0.199,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,102,1,0.837654,False,0.199,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,103,1,0.912454,False,0.222,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,104,1,0.926049,False,0.204,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,105,1,0.909078,False,0.21,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,106,1,0.879674,False,0.227,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,107,1,0.538514,False,0.354,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,108,1,0.890373,False,0.197,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,109,1,0.818634,False,0.303,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,110,1,0.889848,False,0.26,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,111,1,0.839511,False,0.224,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,112,1,0.848803,False,0.222,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,113,1,0.873905,False,0.239,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,114,1,0.886343,False,0.275,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot,token,test,115,1,0.795794,False,0.242,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,1,0,0.253347,False,0.703,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,15,0,0.810422,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,22,0,0.79054,False,0.215,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,23,0,0.619068,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,37,0,0.15536,False,0.201,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,49,0,0.440701,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,54,0,0.214379,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,55,0,0.83624,False,0.216,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,57,0,0.202596,False,0.275,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,59,0,0.25296,False,0.244,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,60,0,0.035356,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,61,0,0.349203,False,0.212,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,65,0,0.041296,False,0.207,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,69,1,0.465412,False,0.253,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,83,0,0.520615,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,86,1,0.968675,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,89,1,0.631013,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,95,0,0.17903,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,102,0,0.84849,False,0.203,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,104,0,0.830301,False,0.197,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,107,0,0.825524,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,118,0,0.299058,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,121,0,0.300963,False,0.303,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,124,1,0.846756,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,126,0,0.348437,False,0.237,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,127,0,0.299841,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,143,1,0.347804,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,148,0,0.217327,False,0.252,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,161,0,0.119798,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,165,0,0.255041,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,168,1,0.796425,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,184,1,0.702324,False,0.273,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,185,0,0.205902,False,0.306,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,187,0,0.373815,False,0.262,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,197,0,0.186129,False,0.291,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,198,0,0.334414,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,203,0,0.6995,False,0.218,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,206,0,0.948339,False,0.232,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,211,0,0.262495,False,0.318,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,218,1,0.707796,False,0.309,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,228,0,0.425274,False,0.262,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,229,0,0.694281,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,230,0,0.190659,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,231,0,0.193314,False,0.3,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,232,0,0.334658,False,0.249,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,243,0,0.925003,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,247,0,0.850035,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,251,0,0.686825,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,257,0,0.371742,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,261,0,0.117026,False,0.211,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,264,0,0.849491,False,0.239,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,267,1,0.918077,False,0.237,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,269,1,0.269581,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,283,1,0.68962,False,0.315,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,286,0,0.022031,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,287,0,0.868967,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,293,0,0.040114,False,0.221,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,294,1,0.830572,False,0.327,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,296,1,0.688602,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,297,0,0.803644,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,307,0,0.451632,False,0.218,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,308,0,0.7724,False,0.211,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,310,1,0.613505,False,0.285,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,314,0,0.188123,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,315,1,0.431341,False,0.288,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,318,1,0.720652,False,0.251,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,319,0,0.52355,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,325,0,0.174011,False,0.221,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,326,0,0.848965,False,0.227,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,331,0,0.104909,False,0.228,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,332,1,0.40971,False,0.252,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,334,1,0.430003,False,0.273,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,335,0,0.497805,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,338,1,0.655668,False,0.567,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,339,0,0.752174,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,342,0,0.344592,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,358,1,0.34252,False,0.351,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,373,0,0.741516,False,0.206,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,381,1,0.961588,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,391,1,0.803907,False,0.259,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,399,1,0.699806,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,400,1,0.767793,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,402,1,0.793586,False,0.256,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,412,0,0.823205,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,417,0,0.517783,False,0.215,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,424,0,0.530482,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,426,0,0.189639,False,0.206,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,428,1,0.81959,False,0.243,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,439,0,0.841925,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,450,1,0.793572,False,0.31,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,455,0,0.724995,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,457,0,0.715685,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,467,1,0.925474,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,474,0,0.773573,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,477,0,0.680269,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,481,1,0.673506,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,483,1,0.821035,False,0.239,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,484,0,0.799776,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,485,0,0.35638,False,0.201,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,486,1,0.436603,False,0.256,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,492,1,0.79436,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,494,1,0.606789,False,0.242,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,495,1,0.663219,False,0.27,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,512,1,0.888822,False,0.249,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,515,1,0.754446,False,0.334,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,521,1,0.433255,False,0.314,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,530,1,0.700181,False,0.319,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,533,1,0.711632,False,0.583,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,537,1,0.528362,False,0.334,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,val,540,1,0.726218,False,0.332,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,0,1,0.513235,False,0.289,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,1,1,0.789207,False,0.195,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,2,0,0.038188,False,0.195,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,3,1,0.468478,False,0.227,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,4,0,0.477766,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,5,0,0.166065,False,0.261,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,6,1,0.74975,False,0.298,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,7,0,0.309555,False,0.222,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,8,1,0.406327,False,0.397,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,9,0,0.061013,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,10,0,0.181958,False,0.207,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,11,0,0.216814,False,0.226,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,12,1,0.848044,False,0.267,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,13,0,0.346592,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,14,0,0.689711,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,15,1,0.285004,False,0.277,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,16,1,0.614695,False,0.268,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,17,0,0.663963,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,18,0,0.042433,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,19,0,0.842943,False,0.213,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,20,1,0.601338,False,0.326,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,21,0,0.090612,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,22,0,0.21159,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,23,0,0.603748,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,24,0,0.246737,False,0.291,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,25,0,0.111494,False,0.211,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,26,0,0.020282,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,27,0,0.477596,False,0.219,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,28,0,0.753914,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,29,1,0.817622,False,0.245,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,30,0,0.218532,False,0.301,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,31,0,0.883009,False,0.213,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,32,0,0.175477,False,0.292,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,33,1,0.504089,False,0.263,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,34,0,0.48314,False,0.218,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,35,0,0.234288,False,0.218,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,36,0,0.227432,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,37,1,0.55789,False,0.468,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,38,1,0.768471,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,39,0,0.073871,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,40,1,0.317199,False,0.26,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,41,0,0.572848,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,42,0,0.223782,False,0.292,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,43,1,0.599879,False,0.304,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,44,0,0.345293,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,45,1,0.552151,False,0.466,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,46,0,0.068832,False,0.198,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,47,0,0.100412,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,48,0,0.544311,False,0.223,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,49,1,0.846284,False,0.322,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,50,0,0.623287,False,0.223,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,51,0,0.897969,False,0.225,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,52,1,0.714507,False,0.263,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,53,1,0.25914,False,0.281,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,54,0,0.846903,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,55,0,0.033638,False,0.2,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,56,0,0.865179,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,57,1,0.552903,False,0.296,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,58,0,0.022754,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,59,0,0.41377,False,0.237,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,60,0,0.630172,False,0.226,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,61,0,0.177383,False,0.32,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,62,0,0.073757,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,63,0,0.026041,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,64,0,0.634864,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,65,0,0.88398,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,66,1,0.77793,False,0.239,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,67,0,0.316721,False,0.262,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,68,0,0.936403,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,69,0,0.334708,False,0.277,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,70,1,0.583157,False,0.294,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,71,0,0.348498,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,72,0,0.364646,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,73,0,0.31558,False,0.251,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,74,1,0.094931,False,0.312,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,75,1,0.409445,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,76,0,0.406085,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,77,0,0.501256,False,0.187,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,78,1,0.212527,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,79,1,0.395458,False,0.222,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,80,1,0.739353,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,81,1,0.415228,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,82,0,0.880623,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,83,1,0.385467,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,84,1,0.758981,False,0.341,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,85,1,0.695875,False,0.239,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,86,1,0.325325,False,0.236,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,87,1,0.341717,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,88,1,0.646277,False,0.236,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,89,1,0.889415,False,0.201,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,90,1,0.742265,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,91,1,0.715173,False,0.237,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,92,1,0.65401,False,0.202,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,93,0,0.629423,False,0.198,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,94,1,0.754123,False,0.225,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,95,1,0.705017,False,0.208,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,96,1,0.827233,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,97,1,0.856647,False,0.191,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,98,1,0.83059,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,99,1,0.940287,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,100,1,0.987874,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,101,1,0.526098,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,102,1,0.310101,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,103,1,0.54945,False,0.229,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,104,1,0.816304,False,0.231,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,105,1,0.622062,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,106,1,0.527265,False,0.251,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,107,1,0.313607,False,0.416,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,108,1,0.534577,False,0.252,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,109,1,0.554034,False,0.351,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,110,1,0.611845,False,0.308,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,111,1,0.647318,False,0.256,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,112,1,0.312363,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,113,1,0.651852,False,0.246,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,114,1,0.787765,False,0.27,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot,token,test,115,1,0.609477,False,0.293,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
 1.5B zero_shot,token,val,1,0,0.103246,False,0.47,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv
 1.5B zero_shot,token,val,15,0,0.529029,False,0.425,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv
 1.5B zero_shot,token,val,22,0,0.171997,False,0.44,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv
@@ -1581,6 +2033,684 @@ LoRA 0.5B (fine-tuned),baseline,test,112,1,0.9999891519546509,False,0.1079697749
 LoRA 0.5B (fine-tuned),baseline,test,113,1,0.9484260082244873,False,0.13232184000662528,raw/lora_test__qwen2.5-0.5b-lora.csv
 LoRA 0.5B (fine-tuned),baseline,test,114,1,0.9884467124938965,False,0.19006283099588472,raw/lora_test__qwen2.5-0.5b-lora.csv
 LoRA 0.5B (fine-tuned),baseline,test,115,1,0.9996206760406494,False,0.13066785500268452,raw/lora_test__qwen2.5-0.5b-lora.csv
+LoRA 0.5B v2 (regularised),baseline,val,1,0,0.002905628178268671,False,0.12268756699631922,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,15,0,0.005608932115137577,False,0.07979450099810492,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,22,0,0.008512124419212341,False,0.0800845699995989,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,23,0,0.031763263046741486,False,0.10460982999939006,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,37,0,0.00016230203618761152,False,0.10452123499999288,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,49,0,0.00045263004722073674,False,0.08454009900742676,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,54,0,8.145187894115224e-05,False,0.12352388199360576,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,55,0,0.11352843046188354,False,0.10501943599956576,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,57,0,0.011528100818395615,False,0.1540808650024701,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,59,0,0.0019974682945758104,False,0.1408998479892034,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,60,0,0.00013817250146530569,False,0.07836710799892899,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,61,0,0.007337896153330803,False,0.12058477199752815,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,65,0,0.0001803951890906319,False,0.08179377199849114,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,69,1,0.9968621730804443,False,0.1217067380057415,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,83,0,0.0018310437444597483,False,0.10259693699481431,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,86,1,0.9997115731239319,False,0.09236169799987692,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,89,1,0.9990673661231995,False,0.09343969100154936,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,95,0,0.00017279828898608685,False,0.0806238319928525,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,102,0,0.00046071369433775544,False,0.06497878400841728,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,104,0,0.005239055026322603,False,0.07271185499848798,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,107,0,0.04186480492353439,False,0.07972651399904862,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,118,0,0.000612076313700527,False,0.08439252000243869,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,121,0,0.06292568892240524,False,0.13944620599795599,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,124,1,0.9801896214485168,False,0.08245504999649711,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,126,0,0.0013641560217365623,False,0.1146457040013047,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,127,0,0.007126926444470882,False,0.10421522200340405,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,143,1,0.813996434211731,False,0.11076268801116385,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,148,0,0.0006279908120632172,False,0.11956908799766097,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,161,0,0.00018069578800350428,False,0.06505490999552421,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,165,0,0.0019453013082966208,False,0.11397161700006109,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,168,1,0.8863904476165771,False,0.08503733298857696,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,184,1,0.9966549873352051,False,0.1269909800030291,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,185,0,0.027919650077819824,False,0.13827424201008398,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,187,0,0.2828581631183624,False,0.12004736700328067,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,197,0,0.003990351688116789,False,0.1514880769973388,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,198,0,0.0010474998271092772,False,0.0989540660084458,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,203,0,0.0020773643627762794,False,0.08844920499541331,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,206,0,0.008490572683513165,False,0.12253207300091162,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,211,0,0.14613725244998932,False,0.18794318599975668,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,218,1,0.9793593883514404,False,0.19270188099471852,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,228,0,0.005889103282243013,False,0.11941600999853108,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,229,0,0.01196581032127142,False,0.0938865180069115,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,230,0,0.006771376822143793,False,0.11205005100055132,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,231,0,0.0038702143356204033,False,0.18106193099811208,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,232,0,0.025679659098386765,False,0.12839923799037933,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,243,0,0.005122324451804161,False,0.09614533600688446,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,247,0,0.08175695687532425,False,0.12396380399877671,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,251,0,0.007135670632123947,False,0.12443741300376132,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,257,0,0.0005892273620702326,False,0.11519342999963555,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,261,0,0.022184427827596664,False,0.10347226899466477,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,264,0,0.025951100513339043,False,0.13712139098788612,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,267,1,0.9114392399787903,False,0.13498497099499218,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,269,1,0.11300339549779892,False,0.12347253599727992,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,283,1,0.9895219206809998,False,0.20730410200485494,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,286,0,0.001356532913632691,False,0.11614932099473663,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,287,0,0.04099055007100105,False,0.12310080100724008,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,293,0,0.0027152709662914276,False,0.11484547100553755,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,294,1,0.9189051389694214,False,0.2205642019980587,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,296,1,0.4049375653266907,False,0.12209069699747488,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,297,0,0.0021790028549730778,False,0.11151450200122781,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,307,0,0.48270586133003235,False,0.11756811699888203,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,308,0,0.018097450956702232,False,0.12180365300446283,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,310,1,0.9807000160217285,False,0.25704140499874484,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,314,0,0.0004506909172050655,False,0.1254219969996484,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,315,1,0.7458418011665344,False,0.2565505359962117,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,318,1,0.6028823256492615,False,0.1485904879955342,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,319,0,0.0018756150966510177,False,0.10025790600047912,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,325,0,0.0075904978439211845,False,0.11442762000660878,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,326,0,0.012982496991753578,False,0.12375106199760921,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,331,0,0.010310076177120209,False,0.11935096500383224,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,332,1,0.9905853867530823,False,0.11731327600136865,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,334,1,0.995891809463501,False,0.1408385120012099,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,335,0,0.017627429217100143,False,0.11609880600008182,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,338,1,0.9958053827285767,False,0.27999228199769277,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,339,0,0.012924998067319393,False,0.10390433500288054,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,342,0,0.002523490460589528,False,0.1098775900027249,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,358,1,0.9641993045806885,False,0.22895457000413444,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,373,0,0.008714362047612667,False,0.11787243600701913,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,381,1,0.21885770559310913,False,0.12681959400651976,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,391,1,0.9994533658027649,False,0.1387532639928395,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,399,1,0.9515799283981323,False,0.08036048099165782,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,400,1,0.9789896607398987,False,0.13065322900365572,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,402,1,0.9998856782913208,False,0.19412407399795484,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,412,0,0.07004570215940475,False,0.11251795300631784,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,417,0,0.042888861149549484,False,0.09981746200355701,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,424,0,0.0003600397612899542,False,0.10420125898963306,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,426,0,0.0003376275999471545,False,0.08148879899817985,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,428,1,0.9991648197174072,False,0.13555833099235315,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,439,0,0.15971718728542328,False,0.12258938100421801,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,450,1,0.9573124051094055,False,0.20200124799157493,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,455,0,0.16981343924999237,False,0.12988881098863203,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,457,0,0.0001432364952052012,False,0.09450058000220452,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,467,1,0.7453050017356873,False,0.11904357399907894,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,474,0,0.28329309821128845,False,0.11268121999455616,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,477,0,0.007854755967855453,False,0.09082416699675377,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,481,1,0.9579803943634033,False,0.12942634399223607,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,483,1,0.9833930134773254,False,0.1333507059898693,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,484,0,0.0005262551130726933,False,0.10374027599755209,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,485,0,0.0692160427570343,False,0.1003887639963068,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,486,1,0.9825527667999268,False,0.1445383319951361,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,492,1,0.719182550907135,False,0.1266291030042339,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,494,1,0.9952803254127502,False,0.14327284500177484,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,495,1,0.4261730909347534,False,0.15917235300003085,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,512,1,0.9999916553497314,False,0.1433514539967291,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,515,1,0.9782112836837769,False,0.22614232999330852,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,521,1,0.9942471981048584,False,0.1851221030083252,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,530,1,0.9865342378616333,False,0.28913234900392126,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,533,1,0.9924182891845703,False,0.477475002000574,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,537,1,0.9834001660346985,False,0.2250794450083049,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,val,540,1,0.9999079704284668,False,0.22073662000184413,raw/lora_v2_val__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,0,1,0.9998838901519775,False,0.21389836599701084,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,1,1,0.9996119141578674,False,0.11685486799979117,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,2,0,0.00021404013386927545,False,0.08754949198919348,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,3,1,0.9969942569732666,False,0.1256353219941957,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,4,0,0.0002823617833200842,False,0.12243705100263469,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,5,0,0.001968961674720049,False,0.14956035399518441,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,6,1,0.9995417594909668,False,0.17996645599487238,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,7,0,0.0011159037239849567,False,0.12401937101094518,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,8,1,0.9999785423278809,False,0.19508698899880983,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,9,0,0.004049676936119795,False,0.06557152699679136,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,10,0,0.00034204128314740956,False,0.07379582899739034,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,11,0,0.00016896678425837308,False,0.11214736801048275,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,12,1,0.992213785648346,False,0.15197078298660927,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,13,0,8.013216756808106e-06,False,0.11305254400940612,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,14,0,0.0024722870439291,False,0.0888448170007905,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,15,1,0.9999192953109741,False,0.12618431099690497,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,16,1,0.9963703155517578,False,0.11874973800149746,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,17,0,0.020428383722901344,False,0.10618888400495052,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,18,0,4.3602856749203056e-05,False,0.0988070070015965,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,19,0,0.19215808808803558,False,0.11671499299700372,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,20,1,0.07627074420452118,False,0.22349655799916945,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,21,0,5.656084613292478e-05,False,0.10096593700291123,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,22,0,0.0023476958740502596,False,0.12501607000012882,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,23,0,0.0004807497898582369,False,0.11420759500470012,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,24,0,0.0003593758447095752,False,0.17654410300019663,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,25,0,0.00037658403743989766,False,0.10780154600797687,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,26,0,0.0004427068924997002,False,0.07799288000387605,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,27,0,0.09395626187324524,False,0.1116917659965111,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,28,0,0.06767157465219498,False,0.09226469600980636,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,29,1,0.9419237375259399,False,0.14699523599119857,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,30,0,0.0028126302640885115,False,0.18084268498932943,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,31,0,0.00021239041234366596,False,0.1164297049981542,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,32,0,0.025937611237168312,False,0.15391673799604177,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,33,1,0.9997929930686951,False,0.12342187699687202,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,34,0,0.00048037414671853185,False,0.08485564999864437,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,35,0,0.015344499610364437,False,0.10879424998711329,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,36,0,0.001400107517838478,False,0.11453483300283551,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,37,1,0.840201199054718,False,0.26575962200877257,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,38,1,0.9956911206245422,False,0.13791526400018483,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,39,0,0.006219842471182346,False,0.11172437001368962,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,40,1,0.916223406791687,False,0.15982365899253637,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,41,0,0.0009255885379388928,False,0.12965752198942937,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,42,0,0.0011519596446305513,False,0.18165969499386847,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,43,1,0.9997726082801819,False,0.2043641049967846,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,44,0,0.001759998849593103,False,0.13803332799579948,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,45,1,0.8274438381195068,False,0.34430314401106443,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,46,0,0.0043511283583939075,False,0.10958819299412426,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,47,0,0.018684037029743195,False,0.10755309599335305,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,48,0,0.0014855724293738604,False,0.12651339500735048,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,49,1,0.9948487281799316,False,0.18692317498789635,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,50,0,0.00044169960892759264,False,0.11793330099317245,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,51,0,0.03690776228904724,False,0.12389861300471239,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,52,1,0.9995805621147156,False,0.21382045801146887,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,53,1,0.987447202205658,False,0.18136834299366456,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,54,0,0.012183677405118942,False,0.13779607800825033,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,55,0,0.0012367593590170145,False,0.12109096499625593,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,56,0,0.3146194815635681,False,0.12330843500967603,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,57,1,0.0459829606115818,False,0.26741637899249326,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,58,0,0.0019826281350106,False,0.10357494099298492,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,59,0,0.0010871156118810177,False,0.11204916599672288,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,60,0,0.0016594547778367996,False,0.10905171500053257,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,61,0,0.010027218610048294,False,0.15505575499264523,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,62,0,0.007634192705154419,False,0.09382710700447205,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,63,0,0.02594044804573059,False,0.08439483499387279,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,64,0,0.011679500341415405,False,0.11200331700092647,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,65,0,0.052366457879543304,False,0.09499950800091028,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,66,1,0.87784343957901,False,0.12054777400044259,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,67,0,0.0011396766640245914,False,0.1481024919921765,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,68,0,0.006908809300512075,False,0.11018791000242345,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,69,0,0.030151313170790672,False,0.14834266901016235,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,70,1,0.9564224481582642,False,0.13761284100473858,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,71,0,0.0019597860518842936,False,0.11075020299176686,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,72,0,0.0028581235092133284,False,0.11895159099367447,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,73,0,0.0015337616205215454,False,0.1473069669882534,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,74,1,0.9527422785758972,False,0.15137024500290863,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,75,1,0.9813326597213745,False,0.08091091499954928,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,76,0,0.0276115033775568,False,0.11796833900734782,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,77,0,0.005107556469738483,False,0.08910240499244537,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,78,1,0.9991769194602966,False,0.14679485598753672,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,79,1,0.9692599177360535,False,0.13926034400356002,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,80,1,0.34257057309150696,False,0.12564497100538574,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,81,1,0.1880691796541214,False,0.10589603599510156,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,82,0,0.09524133056402206,False,0.11910296899441164,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,83,1,0.7536295056343079,False,0.10482942200906109,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,84,1,0.5721811056137085,False,0.22789475999888964,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,85,1,0.11085958778858185,False,0.13268514200171921,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,86,1,0.9998453855514526,False,0.14710133500921074,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,87,1,0.9998750686645508,False,0.1278809369978262,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,88,1,0.7076407074928284,False,0.12607826000021305,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,89,1,0.9658496379852295,False,0.10757038899464533,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,90,1,0.9749342203140259,False,0.11342320800758898,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,91,1,0.04824730381369591,False,0.16532923700287938,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,92,1,0.698357343673706,False,0.13834415598830674,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,93,0,0.04832148179411888,False,0.11774403299205005,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,94,1,0.9937136769294739,False,0.15015632400172763,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,95,1,0.9484049677848816,False,0.14855023300333414,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,96,1,0.3520297408103943,False,0.14997886600031052,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,97,1,0.9999955892562866,False,0.11640014799195342,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,98,1,0.9991617202758789,False,0.138168534002034,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,99,1,0.8305314779281616,False,0.13565627500065602,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,100,1,0.9134495258331299,False,0.12099066200607922,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,101,1,0.9531904458999634,False,0.13450504599313717,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,102,1,0.9975700974464417,False,0.1340461260115262,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,103,1,0.1372479796409607,False,0.14998310399823822,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,104,1,0.8844283819198608,False,0.15733352200186346,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,105,1,0.9376916289329529,False,0.1546571580111049,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,106,1,0.9999734163284302,False,0.1553629580012057,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,107,1,0.9998977184295654,False,0.2574852249963442,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,108,1,0.9979154467582703,False,0.12422738398890942,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,109,1,0.1466888040304184,False,0.230375640996499,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,110,1,0.9988595247268677,False,0.18306035800196696,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,111,1,0.9959086179733276,False,0.14988781600550283,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,112,1,0.9984951019287109,False,0.14492432300176006,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,113,1,0.7800010442733765,False,0.15422955999383703,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,114,1,0.9711545705795288,False,0.16558781900675967,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+LoRA 0.5B v2 (regularised),baseline,test,115,1,0.9982351064682007,False,0.12843893199169543,raw/lora_v2_test__qwen2.5-0.5b-lora_v2.csv
+0.5B zero_shot [self-reported],self,val,1,0,1.0,False,1.202,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,15,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,22,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,23,0,1.0,False,0.176,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,37,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,49,0,1.0,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,54,0,1.0,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,55,0,1.0,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,57,0,1.0,False,0.221,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,59,0,1.0,False,0.204,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,60,0,1.0,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,61,0,1.0,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,65,0,1.0,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,69,1,1.0,False,0.212,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,83,0,1.0,False,0.172,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,86,1,1.0,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,89,1,1.0,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,95,0,1.0,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,102,0,1.0,False,0.169,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,104,0,1.0,False,0.173,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,107,0,1.0,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,118,0,1.0,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,121,0,1.0,False,0.261,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,124,1,1.0,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,126,0,1.0,False,0.199,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,127,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,143,1,1.0,False,0.197,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,148,0,1.0,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,161,0,1.0,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,165,0,1.0,False,0.195,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,168,1,1.0,False,0.179,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,184,1,1.0,False,0.226,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,185,0,1.0,False,0.252,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,187,0,1.0,False,0.223,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,197,0,1.0,False,0.235,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,198,0,1.0,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,203,0,1.0,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,206,0,1.0,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,211,0,1.0,False,0.263,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,218,1,1.0,False,0.259,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,228,0,1.0,False,0.218,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,229,0,1.0,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,230,0,1.0,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,231,0,1.0,False,0.245,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,232,0,1.0,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,243,0,1.0,False,0.163,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,247,0,1.0,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,251,0,1.0,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,257,0,1.0,False,0.168,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,261,0,1.0,False,0.176,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,264,0,1.0,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,267,1,1.0,False,0.204,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,269,1,1.0,False,0.189,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,283,1,1.0,False,0.264,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,286,0,1.0,False,0.183,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,287,0,1.0,False,0.19,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,293,0,1.0,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,294,1,1.0,False,0.282,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,296,1,1.0,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,297,0,1.0,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,307,0,1.0,False,0.181,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,308,0,1.0,False,0.185,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,310,1,1.0,False,0.321,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,314,0,1.0,False,0.171,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,315,1,1.0,False,0.319,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,318,1,1.0,False,0.215,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,319,0,1.0,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,325,0,1.0,False,0.172,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,326,0,1.0,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,331,0,1.0,False,0.194,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,332,1,1.0,False,0.211,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,334,1,1.0,False,0.23,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,335,0,1.0,False,0.195,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,338,1,1.0,False,0.499,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,339,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,342,0,1.0,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,358,1,1.0,False,0.31,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,373,0,1.0,False,0.175,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,381,1,1.0,False,0.191,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,391,1,1.0,False,0.223,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,399,1,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,400,1,1.0,False,0.197,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,402,1,1.0,False,0.251,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,412,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,417,0,1.0,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,424,0,1.0,False,0.18,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,426,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,428,1,1.0,False,0.213,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,439,0,1.0,False,0.193,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,450,1,1.0,False,0.258,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,455,0,1.0,False,0.186,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,457,0,1.0,False,0.177,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,467,1,1.0,False,0.184,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,474,0,1.0,False,0.174,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,477,0,1.0,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,481,1,1.0,False,0.192,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,483,1,1.0,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,484,0,1.0,False,0.178,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,485,0,1.0,False,0.182,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,486,1,1.0,False,0.216,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,492,1,1.0,False,0.188,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,494,1,1.0,False,0.206,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,495,1,1.0,False,0.23,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,512,1,1.0,False,0.212,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,515,1,1.0,False,0.293,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,521,1,1.0,False,0.254,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,530,1,1.0,False,0.348,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,533,1,1.0,False,0.54,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,537,1,1.0,False,0.244,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,val,540,1,1.0,False,0.224,raw/zero_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,0,1,1.0,False,0.333,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,1,1,1.0,False,0.174,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,2,0,1.0,False,0.201,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,3,1,1.0,False,0.191,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,4,0,1.0,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,5,0,1.0,False,0.22,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,6,1,1.0,False,0.248,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,7,0,1.0,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,8,1,1.0,False,0.273,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,9,0,1.0,False,0.173,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,10,0,1.0,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,11,0,1.0,False,0.169,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,12,1,1.0,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,13,0,1.0,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,14,0,1.0,False,0.179,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,15,1,1.0,False,0.232,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,16,1,1.0,False,0.221,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,17,0,1.0,False,0.181,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,18,0,1.0,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,19,0,1.0,False,0.161,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,20,1,1.0,False,0.221,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,21,0,1.0,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,22,0,1.0,False,0.165,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,23,0,1.0,False,0.164,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,24,0,1.0,False,0.238,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,25,0,1.0,False,0.179,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,26,0,1.0,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,27,0,1.0,False,0.175,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,28,0,1.0,False,0.174,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,29,1,1.0,False,0.201,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,30,0,1.0,False,0.216,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,31,0,1.0,False,0.163,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,32,0,1.0,False,0.242,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,33,1,1.0,False,0.215,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,34,0,1.0,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,35,0,1.0,False,0.176,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,36,0,1.0,False,0.175,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,37,1,1.0,False,0.301,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,38,1,1.0,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,39,0,1.0,False,0.159,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,40,1,1.0,False,0.19,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,41,0,1.0,False,0.178,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,42,0,1.0,False,0.246,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,43,1,1.0,False,0.262,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,44,0,1.0,False,0.195,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,45,1,1.0,False,0.438,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,46,0,1.0,False,0.165,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,47,0,1.0,False,0.181,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,48,0,1.0,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,49,1,1.0,False,0.262,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,50,0,1.0,False,0.185,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,51,0,1.0,False,0.185,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,52,1,1.0,False,0.273,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,53,1,1.0,False,0.238,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,54,0,1.0,False,0.186,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,55,0,1.0,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,56,0,1.0,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,57,1,1.0,False,0.323,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,58,0,1.0,False,0.168,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,59,0,1.0,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,60,0,1.0,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,61,0,1.0,False,0.277,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,62,0,1.0,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,63,0,1.0,False,0.182,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,64,0,1.0,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,65,0,1.0,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,66,1,1.0,False,0.219,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,67,0,1.0,False,0.263,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,68,0,1.0,False,0.188,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,69,0,1.0,False,0.247,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,70,1,1.0,False,0.204,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,71,0,1.0,False,0.172,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,72,0,1.0,False,0.172,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,73,0,1.0,False,0.212,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,74,1,0.0,False,0.27,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,75,1,1.0,False,0.17,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,76,0,1.0,False,0.16,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,77,0,1.0,False,0.159,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,78,1,1.0,False,0.203,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,79,1,1.0,False,0.19,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,80,1,1.0,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,81,1,1.0,False,0.196,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,82,0,1.0,False,0.192,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,83,1,1.0,False,0.187,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,84,1,1.0,False,0.302,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,85,1,1.0,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,86,1,1.0,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,87,1,1.0,False,0.193,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,88,1,1.0,False,0.24,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,89,1,1.0,False,0.177,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,90,1,1.0,False,0.194,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,91,1,1.0,False,0.227,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,92,1,1.0,False,0.188,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,93,0,1.0,False,0.183,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,94,1,1.0,False,0.191,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,95,1,1.0,False,0.196,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,96,1,1.0,False,0.203,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,97,1,1.0,False,0.177,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,98,1,1.0,False,0.194,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,99,1,1.0,False,0.202,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,100,1,1.0,False,0.184,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,101,1,1.0,False,0.199,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,102,1,1.0,False,0.199,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,103,1,1.0,False,0.222,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,104,1,1.0,False,0.204,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,105,1,1.0,False,0.21,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,106,1,1.0,False,0.227,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,107,1,1.0,False,0.354,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,108,1,1.0,False,0.197,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,109,1,1.0,False,0.303,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,110,1,1.0,False,0.26,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,111,1,1.0,False,0.224,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,112,1,1.0,False,0.222,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,113,1,1.0,False,0.239,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,114,1,1.0,False,0.275,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B zero_shot [self-reported],self,test,115,1,1.0,False,0.242,raw/zero_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,1,0,0.09999999999999998,False,0.703,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,15,0,0.9,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,22,0,0.9,False,0.215,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,23,0,0.9,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,37,0,0.09999999999999998,False,0.201,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,49,0,0.09999999999999998,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,54,0,0.09999999999999998,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,55,0,0.9,False,0.216,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,57,0,0.09999999999999998,False,0.275,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,59,0,0.09999999999999998,False,0.244,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,60,0,0.09999999999999998,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,61,0,0.09999999999999998,False,0.212,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,65,0,0.09999999999999998,False,0.207,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,69,1,0.09999999999999998,False,0.253,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,83,0,0.9,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,86,1,0.9,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,89,1,0.9,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,95,0,0.09999999999999998,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,102,0,0.9,False,0.203,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,104,0,0.9,False,0.197,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,107,0,0.9,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,118,0,0.09999999999999998,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,121,0,0.09999999999999998,False,0.303,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,124,1,0.9,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,126,0,0.09999999999999998,False,0.237,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,127,0,0.09999999999999998,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,143,1,0.09999999999999998,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,148,0,0.09999999999999998,False,0.252,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,161,0,0.09999999999999998,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,165,0,0.09999999999999998,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,168,1,0.9,False,0.217,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,184,1,0.9,False,0.273,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,185,0,0.09999999999999998,False,0.306,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,187,0,0.09999999999999998,False,0.262,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,197,0,0.09999999999999998,False,0.291,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,198,0,0.09999999999999998,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,203,0,0.9,False,0.218,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,206,0,0.9,False,0.232,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,211,0,0.09999999999999998,False,0.318,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,218,1,0.9,False,0.309,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,228,0,0.09999999999999998,False,0.262,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,229,0,0.9,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,230,0,0.09999999999999998,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,231,0,0.09999999999999998,False,0.3,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,232,0,0.09999999999999998,False,0.249,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,243,0,0.9,False,0.219,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,247,0,0.9,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,251,0,0.9,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,257,0,0.09999999999999998,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,261,0,0.09999999999999998,False,0.211,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,264,0,0.9,False,0.239,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,267,1,0.9,False,0.237,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,269,1,0.09999999999999998,False,0.21,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,283,1,0.9,False,0.315,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,286,0,0.09999999999999998,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,287,0,0.9,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,293,0,0.09999999999999998,False,0.221,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,294,1,0.9,False,0.327,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,296,1,0.9,False,0.229,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,297,0,0.9,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,307,0,0.09999999999999998,False,0.218,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,308,0,0.9,False,0.211,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,310,1,0.9,False,0.285,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,314,0,0.09999999999999998,False,0.222,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,315,1,0.09999999999999998,False,0.288,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,318,1,0.9,False,0.251,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,319,0,0.9,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,325,0,0.09999999999999998,False,0.221,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,326,0,0.9,False,0.227,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,331,0,0.09999999999999998,False,0.228,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,332,1,0.09999999999999998,False,0.252,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,334,1,0.09999999999999998,False,0.273,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,335,0,0.09999999999999998,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,338,1,0.9,False,0.567,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,339,0,0.9,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,342,0,0.09999999999999998,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,358,1,0.09999999999999998,False,0.351,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,373,0,0.9,False,0.206,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,381,1,0.9,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,391,1,0.9,False,0.259,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,399,1,0.9,False,0.208,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,400,1,0.9,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,402,1,0.9,False,0.256,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,412,0,0.9,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,417,0,0.9,False,0.215,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,424,0,0.9,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,426,0,0.09999999999999998,False,0.206,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,428,1,0.9,False,0.243,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,439,0,0.9,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,450,1,0.9,False,0.31,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,455,0,0.9,False,0.22,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,457,0,0.9,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,467,1,0.9,False,0.226,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,474,0,0.9,False,0.213,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,477,0,0.9,False,0.214,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,481,1,0.9,False,0.233,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,483,1,0.9,False,0.239,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,484,0,0.9,False,0.209,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,485,0,0.09999999999999998,False,0.201,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,486,1,0.09999999999999998,False,0.256,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,492,1,0.9,False,0.224,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,494,1,0.9,False,0.242,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,495,1,0.9,False,0.27,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,512,1,0.9,False,0.249,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,515,1,0.9,False,0.334,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,521,1,0.09999999999999998,False,0.314,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,530,1,0.9,False,0.319,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,533,1,0.9,False,0.583,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,537,1,0.9,False,0.334,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,val,540,1,0.9,False,0.332,raw/few_shot_val__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,0,1,0.9,False,0.289,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,1,1,0.9,False,0.195,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,2,0,0.09999999999999998,False,0.195,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,3,1,0.09999999999999998,False,0.227,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,4,0,0.09999999999999998,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,5,0,0.09999999999999998,False,0.261,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,6,1,0.9,False,0.298,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,7,0,0.09999999999999998,False,0.222,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,8,1,0.09999999999999998,False,0.397,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,9,0,0.09999999999999998,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,10,0,0.09999999999999998,False,0.207,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,11,0,0.09999999999999998,False,0.226,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,12,1,0.9,False,0.267,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,13,0,0.09999999999999998,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,14,0,0.9,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,15,1,0.09999999999999998,False,0.277,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,16,1,0.9,False,0.268,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,17,0,0.9,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,18,0,0.09999999999999998,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,19,0,0.9,False,0.213,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,20,1,0.9,False,0.326,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,21,0,0.09999999999999998,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,22,0,0.09999999999999998,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,23,0,0.9,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,24,0,0.09999999999999998,False,0.291,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,25,0,0.09999999999999998,False,0.211,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,26,0,0.09999999999999998,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,27,0,0.09999999999999998,False,0.219,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,28,0,0.9,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,29,1,0.9,False,0.245,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,30,0,0.09999999999999998,False,0.301,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,31,0,0.9,False,0.213,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,32,0,0.09999999999999998,False,0.292,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,33,1,0.9,False,0.263,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,34,0,0.09999999999999998,False,0.218,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,35,0,0.09999999999999998,False,0.218,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,36,0,0.09999999999999998,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,37,1,0.9,False,0.468,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,38,1,0.9,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,39,0,0.09999999999999998,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,40,1,0.09999999999999998,False,0.26,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,41,0,0.9,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,42,0,0.09999999999999998,False,0.292,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,43,1,0.9,False,0.304,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,44,0,0.09999999999999998,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,45,1,0.9,False,0.466,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,46,0,0.09999999999999998,False,0.198,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,47,0,0.09999999999999998,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,48,0,0.9,False,0.223,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,49,1,0.9,False,0.322,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,50,0,0.9,False,0.223,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,51,0,0.9,False,0.225,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,52,1,0.9,False,0.263,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,53,1,0.09999999999999998,False,0.281,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,54,0,0.9,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,55,0,0.09999999999999998,False,0.2,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,56,0,0.9,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,57,1,0.9,False,0.296,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,58,0,0.09999999999999998,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,59,0,0.09999999999999998,False,0.237,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,60,0,0.9,False,0.226,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,61,0,0.09999999999999998,False,0.32,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,62,0,0.09999999999999998,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,63,0,0.09999999999999998,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,64,0,0.9,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,65,0,0.9,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,66,1,0.9,False,0.239,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,67,0,0.09999999999999998,False,0.262,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,68,0,0.9,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,69,0,0.09999999999999998,False,0.277,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,70,1,0.9,False,0.294,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,71,0,0.09999999999999998,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,72,0,0.09999999999999998,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,73,0,0.09999999999999998,False,0.251,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,74,1,0.09999999999999998,False,0.312,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,75,1,0.09999999999999998,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,76,0,0.09999999999999998,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,77,0,0.9,False,0.187,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,78,1,0.09999999999999998,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,79,1,0.09999999999999998,False,0.222,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,80,1,0.9,False,0.21,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,81,1,0.09999999999999998,False,0.209,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,82,0,0.9,False,0.23,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,83,1,0.09999999999999998,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,84,1,0.9,False,0.341,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,85,1,0.9,False,0.239,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,86,1,0.09999999999999998,False,0.236,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,87,1,0.09999999999999998,False,0.221,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,88,1,0.9,False,0.236,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,89,1,0.9,False,0.201,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,90,1,0.9,False,0.217,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,91,1,0.9,False,0.237,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,92,1,0.9,False,0.202,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,93,0,0.9,False,0.198,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,94,1,0.9,False,0.225,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,95,1,0.9,False,0.208,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,96,1,0.9,False,0.216,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,97,1,0.9,False,0.191,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,98,1,0.9,False,0.203,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,99,1,0.9,False,0.214,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,100,1,0.9,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,101,1,0.9,False,0.224,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,102,1,0.09999999999999998,False,0.212,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,103,1,0.9,False,0.229,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,104,1,0.9,False,0.231,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,105,1,0.9,False,0.22,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,106,1,0.9,False,0.251,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,107,1,0.09999999999999998,False,0.416,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,108,1,0.9,False,0.252,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,109,1,0.9,False,0.351,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,110,1,0.9,False,0.308,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,111,1,0.9,False,0.256,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,112,1,0.09999999999999998,False,0.234,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,113,1,0.9,False,0.246,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,114,1,0.9,False,0.27,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
+0.5B few_shot [self-reported],self,test,115,1,0.9,False,0.293,raw/few_shot_test__qwen2.5_0.5b-instruct-q4_K_M.csv
 1.5B zero_shot [self-reported],self,val,1,0,0.0,False,0.47,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv
 1.5B zero_shot [self-reported],self,val,15,0,1.0,False,0.425,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv
 1.5B zero_shot [self-reported],self,val,22,0,0.0,False,0.44,raw/zero_shot_val__qwen2.5_1.5b-instruct-q4_K_M.csv

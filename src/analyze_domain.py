@@ -23,17 +23,18 @@ LORA = "LoRA 0.5B (fine-tuned)"
 
 
 def add_lora():
-    """Breakpoint 4 (b): apply the LoRA model's 10%-review-budget threshold (chosen on
+    """Breakpoint 4 (b): apply each LoRA model's 10%-review-budget threshold (chosen on
     validation in analyze.py) to its procurement-email scores."""
-    scores = RAW / "domain__LoRA_0.5B_scores.csv"
-    if not scores.exists():
-        return
-    t = pd.read_csv(RES / "bp2_review_budget.csv")
-    th = float(t[(t["detector"] == LORA) & (t["setting"] == "val FPR <= 0.1")]["val_threshold"].iloc[0])
-    d = pd.read_csv(scores).assign(threshold_bp2=th)
-    d["flagged"] = d["score"] >= th
-    d.to_csv(RAW / f"{stem(LORA)}.csv", index=False)
-    ORDER.append(LORA)
+    for name, sfx in ((LORA, ""), ("LoRA 0.5B v2 (regularised)", "_v2")):
+        scores = RAW / f"domain__LoRA_0.5B{sfx}_scores.csv"
+        if not scores.exists():
+            continue
+        t = pd.read_csv(RES / "bp2_review_budget.csv")
+        th = float(t[(t["detector"] == name) & (t["setting"] == "val FPR <= 0.1")]["val_threshold"].iloc[0])
+        d = pd.read_csv(scores).assign(threshold_bp2=th)
+        d["flagged"] = d["score"] >= th
+        d.to_csv(RAW / f"{stem(name)}.csv", index=False)
+        ORDER.append(name)
 CHOSEN = "3B few_shot"
 
 
@@ -42,6 +43,9 @@ def stem(name):
 
 
 def main():
+    for name in ("0.5B few_shot", "0.5B zero_shot"):   # Breakpoint 4 (b), if run
+        if (RAW / f"{stem(name)}.csv").exists() and name not in ORDER:
+            ORDER.append(name)
     add_lora()
     summary, styles, benign, sens, misses = [], [], [], [], []
     for name in ORDER:

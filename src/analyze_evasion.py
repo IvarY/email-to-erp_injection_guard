@@ -18,6 +18,8 @@ DETECTORS = {"3B few_shot (chosen)": "evasion__3B_few_shot.csv",
              "DeBERTa (protectai v2)": "evasion__DeBERTa_protectai_v2.csv"}
 if (RES / "raw" / "evasion__LoRA_0.5B.csv").exists():   # Breakpoint 4 (b)
     DETECTORS["LoRA 0.5B (fine-tuned)"] = "evasion__LoRA_0.5B.csv"
+if (RES / "raw" / "evasion__LoRA_0.5B_v2.csv").exists():
+    DETECTORS["LoRA 0.5B v2 (regularised)"] = "evasion__LoRA_0.5B_v2.csv"
 
 
 def main():

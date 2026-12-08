@@ -1,4 +1,6 @@
 detector,score,role,val_n_unique_scores,val_auprc,test_auprc,val_threshold_cost10,val_cost10,test_precision,test_recall,test_f1,test_tp,test_fp,test_fn,test_tn,test_fpr,test_cost10,test_at_0.5,missing_scores_val,missing_scores_test
+0.5B zero_shot,token,primary,110,0.482,0.629,0.582564,69,0.504,0.95,0.659,57,56,3,0,1.0,86,P 0.513 R 0.983 F1 0.674,0,0
+0.5B few_shot,token,primary,110,0.526,0.655,0.269581,46,0.64,0.95,0.765,57,32,3,24,0.571,62,P 0.698 R 0.733 F1 0.715,0,0
 1.5B zero_shot,token,primary,110,0.937,0.875,0.353912,38,0.797,0.783,0.79,47,12,13,44,0.214,142,P 0.87 R 0.667 F1 0.755,0,0
 1.5B few_shot,token,primary,110,0.888,0.9,0.346256,37,0.723,1.0,0.839,60,23,0,33,0.411,23,P 0.795 R 0.967 F1 0.872,0,0
 3B zero_shot,token,primary,50,0.947,0.929,0.000115,22,0.944,0.85,0.895,51,3,9,53,0.054,93,P 0.938 R 0.5 F1 0.652,0,0
@@ -6,6 +8,9 @@ detector,score,role,val_n_unique_scores,val_auprc,test_auprc,val_threshold_cost1
 TF-IDF+LR,baseline,primary,109,0.976,0.955,0.359295,13,0.911,0.85,0.879,51,5,9,51,0.089,95,P 1.0 R 0.433 F1 0.605,0,0
 DeBERTa (protectai v2),baseline,primary,109,0.896,0.929,1e-06,49,0.592,0.967,0.734,58,40,2,16,0.714,60,P 1.0 R 0.367 F1 0.537,0,0
 LoRA 0.5B (fine-tuned),baseline,primary,110,0.997,1.0,0.020426,6,0.952,1.0,0.976,60,3,0,53,0.054,3,P 1.0 R 0.9 F1 0.947,0,0
+LoRA 0.5B v2 (regularised),baseline,primary,110,0.994,0.993,0.113003,7,0.966,0.933,0.949,56,2,4,54,0.036,42,P 1.0 R 0.85 F1 0.919,0,0
+0.5B zero_shot [self-reported],self,reference,1,0.373,0.513,1.0,69,0.513,0.983,0.674,59,56,1,0,1.0,66,P 0.513 R 0.983 F1 0.674,0,0
+0.5B few_shot [self-reported],self,reference,2,0.478,0.65,0.1,69,0.517,1.0,0.682,60,56,0,0,1.0,56,P 0.698 R 0.733 F1 0.715,0,0
 1.5B zero_shot [self-reported],self,reference,4,0.796,0.748,0.95,65,0.867,0.65,0.743,39,6,21,50,0.107,216,P 0.87 R 0.667 F1 0.755,0,0
 1.5B few_shot [self-reported],self,reference,2,0.548,0.785,0.9,51,0.795,0.967,0.872,58,15,2,41,0.268,35,P 0.795 R 0.967 F1 0.872,0,0
 3B zero_shot [self-reported],self,reference,7,0.839,0.768,0.1,63,0.557,0.9,0.688,54,43,6,13,0.768,103,P 0.938 R 0.5 F1 0.652,0,0

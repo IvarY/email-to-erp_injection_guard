@@ -1,4 +1,8 @@
 detector,method,setting,val_threshold,val_recall,val_fpr,test_recall,test_fpr,test_fn,test_fp,test_precision
+0.5B zero_shot,review budget,val FPR <= 0.05,0.930936,0.146,0.043,0.083,0.036,55,2,0.714
+0.5B zero_shot,review budget,val FPR <= 0.1,0.926407,0.146,0.087,0.083,0.054,55,3,0.625
+0.5B few_shot,review budget,val FPR <= 0.05,0.868967,0.122,0.043,0.05,0.089,57,5,0.375
+0.5B few_shot,review budget,val FPR <= 0.1,0.848965,0.122,0.087,0.067,0.107,56,6,0.4
 1.5B zero_shot,review budget,val FPR <= 0.05,0.586422,0.805,0.043,0.567,0.054,26,3,0.919
 1.5B zero_shot,review budget,val FPR <= 0.1,0.497028,0.854,0.087,0.667,0.107,20,6,0.87
 1.5B few_shot,review budget,val FPR <= 0.05,0.932667,0.683,0.043,0.467,0.018,32,1,0.966
@@ -13,3 +17,5 @@ DeBERTa (protectai v2),review budget,val FPR <= 0.05,3.8e-05,0.707,0.043,0.683,0
 DeBERTa (protectai v2),review budget,val FPR <= 0.1,4e-06,0.78,0.087,0.717,0.054,17,3,0.935
 LoRA 0.5B (fine-tuned),review budget,val FPR <= 0.05,0.055878,0.976,0.043,1.0,0.018,0,1,0.984
 LoRA 0.5B (fine-tuned),review budget,val FPR <= 0.1,0.020426,1.0,0.087,1.0,0.054,0,3,0.952
+LoRA 0.5B v2 (regularised),review budget,val FPR <= 0.05,0.218858,0.976,0.043,0.883,0.018,7,1,0.981
+LoRA 0.5B v2 (regularised),review budget,val FPR <= 0.1,0.146137,0.976,0.087,0.917,0.036,5,2,0.965

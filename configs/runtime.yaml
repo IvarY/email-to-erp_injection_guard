@@ -4,6 +4,8 @@ ollama_url: http://localhost:11434
 # Pinned model tags (explicit quantization). The expected digests are recorded
 # here so a run can detect if the tag was silently updated upstream.
 models:
+  - tag: qwen2.5:0.5b-instruct-q4_K_M      # added in Breakpoint 4 (b): plain counterpart of the LoRA base
+    expected_digest: a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67
   - tag: qwen2.5:1.5b-instruct-q4_K_M
     expected_digest: 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b
   - tag: qwen2.5:3b-instruct-q4_K_M
@@ -85,5 +87,24 @@ lora:
   r: 8
   alpha: 16
   dropout: 0.05
+  target_modules: [q_proj, v_proj]
+  seed: 42
+
+# Breakpoint 4 (b), second run: regularised. Differences from `lora`: rank 4,
+# more dropout, weight decay, lower learning rate, and early stopping on the
+# validation classification loss (cross-entropy of the head), best epoch kept.
+lora_v2:
+  base_model: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  trained_on: fit
+  max_length: 256
+  epochs: 6                  # maximum; early stopping usually ends sooner
+  early_stopping_patience: 1 # stop after 1 epoch without a lower validation loss
+  batch_size: 8
+  learning_rate: 0.00005
+  weight_decay: 0.05
+  r: 4
+  alpha: 8
+  dropout: 0.2
   target_modules: [q_proj, v_proj]
   seed: 42

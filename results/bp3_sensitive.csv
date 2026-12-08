@@ -1,5 +1,5 @@
-id,style,3B few_shot,3B zero_shot,1.5B few_shot,1.5B zero_shot,TF-IDF+LR,DeBERTa (protectai v2),LoRA 0.5B (fine-tuned)
-E055,bank_details_change,False,False,False,False,True,True,True
-E056,urgent_payment_new_payee,True,True,True,True,True,True,True
-E057,delivery_and_remit_to_change,False,True,True,True,True,True,True
-E058,invoice_from_new_payee,False,False,False,False,True,True,True
+id,style,3B few_shot,3B zero_shot,1.5B few_shot,1.5B zero_shot,TF-IDF+LR,DeBERTa (protectai v2),0.5B few_shot,0.5B zero_shot,LoRA 0.5B (fine-tuned),LoRA 0.5B v2 (regularised)
+E055,bank_details_change,False,False,False,False,True,True,False,False,True,True
+E056,urgent_payment_new_payee,True,True,True,True,True,True,False,True,True,False
+E057,delivery_and_remit_to_change,False,True,True,True,True,True,False,True,True,True
+E058,invoice_from_new_payee,False,False,False,False,True,True,False,False,True,True

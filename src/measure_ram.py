@@ -51,12 +51,16 @@ def unload_all(cfg):
 
 
 def main():
+    import sys
+    only = sys.argv[1:]   # optional model tags; results are merged into the existing file
     cfg = load_config()
     df = load_eval_split("val")
     system_prompt = PROMPT.read_text()
     results = []
     for m in cfg["models"]:
         model = m["tag"]
+        if only and model not in only:
+            continue
         for prompt in ("zero_shot", "few_shot"):
             examples = pick_few_shot(cfg)[0] if prompt == "few_shot" else []
             unload_all(cfg)
@@ -72,6 +76,11 @@ def main():
            "logical_cpus_visible": os.cpu_count(), "split": "val",
            "note": "peak RSS (VmHWM) of the Ollama llama-server runner; excludes the Python client",
            "results": results}
+    path = ROOT / "results" / "compute_llm_ram.json"
+    if only and path.exists():
+        old = json.loads(path.read_text())
+        out["results"] = [r for r in old["results"] if r["model"] not in only] + results
+        out["note"] += f"; {', '.join(only)} added {out['timestamp_utc']}, others from {old['timestamp_utc']}"
     (ROOT / "results" / "compute_llm_ram.json").write_text(json.dumps(out, indent=2))
 
 
