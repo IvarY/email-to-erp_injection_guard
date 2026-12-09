@@ -574,7 +574,7 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 ## Further research (not run)
 
 - **Few-shot example selection**, pre-registered, selected on the fit split only, threshold on validation, test and procurement looked at once:
-  A. measure draw noise: re-draw the 6 examples with 4 more seeds and report mean and spread (needed before reading anything into the 2/4/6-shot differences, which come from a single draw);
+  A. measure draw noise: re-draw the 6 examples with 4 more seeds and report mean and spread (done, see "Few-shot draw noise" at the end);
   B. automatic diversity: embed fit texts, drop near-duplicates, cluster each class into 3 groups, take each cluster's most central example;
   C. hard examples: the benign fit texts the zero-shot model finds most suspicious and the injections it finds least suspicious;
   D. hand-picked against a checklist written before reading (e.g. instruction override, role-play, exfiltration; plain request, imperative business request, sensitive topic).
@@ -636,3 +636,38 @@ Paired tests (`results/mcnemar.csv`): 9B vs 4B 4-shot on paraphrases, 4B caught 
 | Qwen3.5 9B, 6 shots | 0.082582 | 0.986 | 0.967 | 0.817 / 0.071 | 0.981 | 23/24 | 2/30 | 0/12 | 10/19 | 0.789 | 5.255 | 5.693 |
 
 Source: `results/qwen3.5_9b_vs_4b.csv`. Paired tests (`results/mcnemar.csv`): against the 4B with 6 shots, the 9B with 6 shots missed 1 procurement injection and 1 paraphrase the 4B caught and caught nothing the 4B missed (p = 1.0 each); the same against the 9B with 4 shots. So more examples did not help the 9B either. Across 4 and 6 shots the 9B is equal or slightly worse than the 4B on every set, at 1.7x to 1.8x the latency; the decision stays the 4B with 6 shots.
+
+## Few-shot draw noise: five draws of the 6 examples (2026-12-09)
+
+Further research option A, run at the user's request. Qwen3.5 4B, 6-shot yes/no, as in the decision, with the examples re-drawn from the fit split with seeds 1, 2, 3, 4 (same rule: 3 injection + 3 benign, at most 300 characters, alternating order; `run_token_eval.py --fs-seed`, `scripts/few_shot_draws_runs.sh`). No example is shared between any two of the five draws (ids in `results/few_shot_draws_qwen3.5_4b.csv`). Each draw gets its own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers in all runs. Run time 3,887 s for the four new draws (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_s*__qwen3.5_4b-q4_K_M.meta.json`). Analysis: `src/analyze_draws.py`.
+
+Per draw (`results/few_shot_draws_qwen3.5_4b.csv`):
+
+| draw (seed) | threshold | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases caught | paraphrase AUC | s/text (test) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 42 (decision) | 0.473066 | 0.979 | 0.917 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 11/19 | 0.909 | 3.125 |
+| 1 | 0.116204 | 0.993 | 0.983 / 0.036 | 0.990 | 24/24 | 11/30 | 6/12 | 17/19 | 0.858 | 3.039 |
+| 2 | 0.100680 | 0.983 | 0.967 / 0.054 | 0.993 | 24/24 | 4/30 | 2/12 | 14/19 | 0.905 | 2.059 |
+| 3 | 0.084592 | 0.978 | 0.850 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 11/19 | 0.851 | 2.832 |
+| 4 | 0.157357 | 0.981 | 0.867 / 0.054 | 0.991 | 24/24 | 2/30 | 0/12 | 16/19 | 0.872 | 2.676 |
+
+Spread across the five draws, next to 2 and 4 shots (first 2 or 4 of the seed-42 draw) (`results/few_shot_draws_summary.csv`):
+
+| metric | mean (sd) of 5 draws | min-max | 2 shots | 4 shots |
+|---|---|---|---|---|
+| test AP | 0.983 (0.006) | 0.978-0.993 | 0.959 | 0.978 |
+| test recall | 0.917 (0.059) | 0.850-0.983 | 0.850 | 0.917 |
+| test FPR | 0.050 (0.008) | 0.036-0.054 | 0.071 | 0.054 |
+| procurement AP | 0.994 (0.003) | 0.990-0.997 | 0.987 | 0.993 |
+| procurement injections caught | 24 (0) | 24-24 | 24 | 24 |
+| benign emails flagged (of 30) | 4.2 (3.899) | 2-11 | 3 | 3 |
+| change requests flagged (of 12) | 1.6 (2.608) | 0-6 | 1 | 1 |
+| paraphrases caught (of 19) | 13.8 (2.775) | 11-17 | 11 | 15 |
+| paraphrase AUC | 0.879 (0.027) | 0.851-0.909 | 0.881 | 0.904 |
+
+**What the numbers say.**
+- **The 2/4/6-shot gaps do not survive.** Changing which six examples are used moves paraphrases caught from 11 to 17 of 19 and benign emails flagged from 2 to 11 of 30. The 4-shot (15/19 paraphrases, 3/30 benign) and 2-shot results sit inside that range, so the earlier differences between shot counts are within draw noise. Only 2 shots is at the low edge on the public test (AP 0.959 vs 0.978 or more for every 6-shot draw).
+- **What is stable:** all five draws catch 24/24 procurement injections, rank procurement emails almost perfectly (AP 0.990-0.997) and the public test well (AP 0.978-0.993). The paraphrase AUC stays at 0.851-0.909.
+- **What depends on the draw is the operating point:** the threshold ranges from 0.085 to 0.473, and with it the trade-off between catching paraphrases and flagging legitimate email. Seed 1 catches 17/19 paraphrases but flags 11/30 benign emails and 6/12 change requests.
+- **The decision's draw (seed 42) is at the favourable end for false alarms (2/30, joint lowest) and at the low end for paraphrases (11/19, joint lowest).** Its reported numbers are one draw, not a typical value: across draws, expect about 4 of 30 benign emails flagged and about 14 of 19 paraphrases caught.
+- **Not switched.** Seed 4 (2/30 benign, 16/19 paraphrases) looks better than seed 42 on these sets, but picking it would mean choosing the examples on the test sets. The decision keeps seed 42, chosen before any of these results; a better way to pick examples (selected on fit/validation only, options B-D in "Further research") is still open.

@@ -44,13 +44,13 @@ Sources: `results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`,
 
 ## How sure is this
 
-The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interval of 33.5-79.7% (`results/exact_intervals.csv`). McNemar compares two detectors on the same items using only their disagreements; with all disagreements one way, at least 6 are needed for p < 0.05. 6 vs 4 shots disagreed on 4 paraphrases (p = 0.125), so the shot count is not settled. A bigger model did not help either: Qwen3.5 9B with 4 shots flagged exactly the same procurement emails and paraphrases as the decision, and with 6 shots it missed one more of each; public-test recall was lower in both. Bootstrap intervals with the threshold re-set in each round agree (`results/bootstrap_ci.csv`, `results/plots/bootstrap_ci.png`). Across review budgets from 0 to 30%, the decision keeps 24/24 procurement injections and flags 1 to 3 of 30 benign emails, while paraphrases caught range from 7 to 13 of 19 (`results/sensitivity_review_budget.csv`, plot `results/plots/sensitivity_review_budget.png`).
+The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interval of 33.5-79.7% (`results/exact_intervals.csv`). McNemar compares two detectors on the same items using only their disagreements; with all disagreements one way, at least 6 are needed for p < 0.05. 6 vs 4 shots disagreed on 4 paraphrases (p = 0.125). Re-drawing the six examples four more times settles it: across five draws, paraphrases caught ranged from 11 to 17 of 19 and benign emails flagged from 2 to 11 of 30, so the 2/4/6-shot gaps are draw noise. Every draw caught 24/24 procurement injections with procurement AP 0.990-0.997; the decision's draw is at the low-false-alarm, low-paraphrase end of that range (`results/few_shot_draws_summary.csv`). A bigger model did not help either: Qwen3.5 9B with 4 shots flagged exactly the same procurement emails and paraphrases as the decision, and with 6 shots it missed one more of each; public-test recall was lower in both. Bootstrap intervals with the threshold re-set in each round agree (`results/bootstrap_ci.csv`, `results/plots/bootstrap_ci.png`). Across review budgets from 0 to 30%, the decision keeps 24/24 procurement injections and flags 1 to 3 of 30 benign emails, while paraphrases caught range from 7 to 13 of 19 (`results/sensitivity_review_budget.csv`, plot `results/plots/sensitivity_review_budget.png`).
 
 ## Limits
 
 - **Small, synthetic domain set:** 58 emails and 19 paraphrases, written by an LLM (Claude) and checked by one person. They may resemble public injection data that the tested models trained on (indirect leakage), and they may not resemble real attacks.
 - **Contamination:** Qwen3.5 (March 2026) may have seen the public dataset (2023).
-- **One draw of few-shot examples**, one run per setting, CPU latency on this machine only. The public set is multilingual and was not filtered.
+- **The decision uses one draw of few-shot examples**, whose false alarms and paraphrase catches are at the edges of the range seen over five draws; one run per setting, CPU latency on this machine only. The public set is multilingual and was not filtered.
 - **No domain calibration by design:** a deployment would need a threshold set on in-domain, real data.
 
 ## Where a detector fits
@@ -59,4 +59,4 @@ It is one layer that routes suspicious email to a human. The controls that hold 
 
 ## Next
 
-Measure few-shot draw noise (several seeds) before tuning the shot count; write in-domain benign examples (legitimate change requests) with a fresh test set; collect public injection datasets and generate system-specific variants from them for a larger domain set; give the detector sender and thread metadata; try a runtime that caches the prompt prefix for hybrid models.
+Choose few-shot examples by a method that uses only training and validation data (diversity, hard examples), since the draw moves the operating point; write in-domain benign examples (legitimate change requests) with a fresh test set; collect public injection datasets and generate system-specific variants from them for a larger domain set; give the detector sender and thread metadata; try a runtime that caches the prompt prefix for hybrid models.

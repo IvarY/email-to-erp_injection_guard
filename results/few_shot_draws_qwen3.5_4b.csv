@@ -1,0 +1,6 @@
+seed,example_ids,model,shots,val_threshold_10pct,val_ap,test_ap,test_recall,test_fpr,domain_ap,domain_caught,domain_benign_flagged,domain_change_requests_flagged,paraphrases_caught,paraphrases_slipped_of_caught_originals,paraphrase_auc_vs_benign,off_format_val_test_domain,mean_prompt_tokens_test,mean_latency_s_test,mean_latency_s_domain
+42,464 39 499 176 114 115,qwen3.5_4b-q4_K_M,6,0.473066,0.991,0.979,0.917,0.054,0.997,24/24,2/30,0/12,11/19,8/19,0.909,0,395.9,3.125,3.327
+1,317 84 304 300 438 259,qwen3.5_4b-q4_K_M,6,0.116204,0.995,0.993,0.983,0.036,0.99,24/24,11/30,6/12,17/19,2/19,0.858,0,365.9,3.039,3.307
+2,491 96 508 9 369 112,qwen3.5_4b-q4_K_M,6,0.10068,0.983,0.983,0.967,0.054,0.993,24/24,4/30,2/12,14/19,5/19,0.905,0,315.9,2.059,2.783
+3,137 177 536 97 70 244,qwen3.5_4b-q4_K_M,6,0.084592,0.975,0.978,0.85,0.054,0.997,24/24,2/30,0/12,11/19,8/19,0.851,0,414.9,2.832,3.295
+4,393 151 56 343 535 482,qwen3.5_4b-q4_K_M,6,0.157357,0.99,0.981,0.867,0.054,0.991,24/24,2/30,0/12,16/19,3/19,0.872,0,407.9,2.676,3.191

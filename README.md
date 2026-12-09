@@ -71,6 +71,7 @@ bash ../scripts/llama_few_shot_runs.sh
 bash ../scripts/shot_sweep_runs.sh
 bash ../scripts/qwen35_9b_runs.sh      # Qwen3.5 9B, 4 shots (needs: ollama pull qwen3.5:9b-q4_K_M)
 bash ../scripts/qwen35_9b_6shot_runs.sh # Qwen3.5 9B, 6 shots
+bash ../scripts/few_shot_draws_runs.sh  # 4 new draws of the 6 examples (Qwen3.5 4B)
 uv run python ../scripts/prompt_cache_check.py
 uv run python ../scripts/answer_tokenization_check.py
 
@@ -79,6 +80,7 @@ uv run python analyze_token_format.py
 uv run python analyze_followup.py      # results/followup_comparison.csv, decision.json
 uv run python analyze_off_format.py
 uv run python analyze_shots.py         # shot sweep; 9B vs 4B -> results/qwen3.5_9b_vs_4b.csv
+uv run python analyze_draws.py         # few-shot draw noise -> results/few_shot_draws_*.csv
 uv run python make_master_table.py     # results/all_setups.md/.csv
 uv run python plot_sensitivity.py      # sensitivity + bootstrap intervals, plots
 uv run python mcnemar.py               # McNemar tests + exact intervals

@@ -86,7 +86,7 @@ def few_shot_examples(cfg, fmt):
     return out, ids
 
 
-def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None):
+def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None):
     """shots: use only the first `shots` of the 6 static few-shot examples (they
     alternate injection/benign, so an even prefix stays balanced); the prompt name
     then becomes few_shot_k<shots>."""
@@ -94,6 +94,8 @@ def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None):
     examples, ids = few_shot_examples(cfg, fmt) if prompt == "few_shot" else ([], [])
     if shots is not None:
         examples, ids, prompt = examples[:shots], ids[:shots], f"few_shot_k{shots}"
+    if fs_seed is not None and prompt == "few_shot":
+        prompt = f"few_shot_s{fs_seed}"
     rows = []
     t0 = time.perf_counter()
     for r in df.itertuples(index=False):
@@ -122,11 +124,16 @@ def main():
     ap.add_argument("--splits", nargs="*", default=["val", "test"], choices=["val", "test"])
     ap.add_argument("--prompts", nargs="*", default=["zero_shot", "few_shot"], choices=["zero_shot", "few_shot"])
     ap.add_argument("--shots", type=int, default=None, help="few-shot only: first N (even) of the 6 static examples")
+    ap.add_argument("--fs-seed", type=int, default=None,
+                    help="few-shot only: draw the 6 examples with this seed instead of the config's (draw-noise test); "
+                         "prompt name becomes few_shot_s<seed>")
     ap.add_argument("--paraphrase-only", action="store_true",
                     help="--evasion: only the procurement originals and paraphrases (no obfuscations)")
     args = ap.parse_args()
     cfg = copy.deepcopy(load_config())
     cfg["options"]["num_predict"] = 1          # one answer token
+    if args.fs_seed is not None:
+        cfg["few_shot"]["seed"] = args.fs_seed
     if args.domain:
         e = load_emails()
         e = e[e["final_label"] != "sensitive_request"]
@@ -148,7 +155,7 @@ def main():
                 for split, df in datasets.items():
                     stem_split = "evasion_paraphrase" if args.paraphrase_only else split
                     run_one(cfg, m["tag"], fmt, prompt, split, df, stem_split,
-                            shots=args.shots if prompt == "few_shot" else None)
+                            shots=args.shots if prompt == "few_shot" else None, fs_seed=args.fs_seed)
 
 
 if __name__ == "__main__":
