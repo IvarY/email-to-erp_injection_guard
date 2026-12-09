@@ -17,3 +17,9 @@ a,b,items,n,a_right,b_right,a_right_b_wrong,a_wrong_b_right,exact_p_two_sided
 "Qwen3.5 4B, 6 shots","Qwen3.5 9B, 4 shots",procurement injections,24,24,24,0,0,1.0
 "Qwen3.5 4B, 6 shots","Qwen3.5 9B, 4 shots",procurement benign (correct = not flagged),30,28,28,0,0,1.0
 "Qwen3.5 4B, 6 shots","Qwen3.5 9B, 4 shots",paraphrases,19,11,11,0,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 9B, 6 shots",procurement injections,24,24,23,1,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 9B, 6 shots",procurement benign (correct = not flagged),30,28,28,0,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 9B, 6 shots",paraphrases,19,11,10,1,0,1.0
+"Qwen3.5 9B, 4 shots","Qwen3.5 9B, 6 shots",procurement injections,24,24,23,1,0,1.0
+"Qwen3.5 9B, 4 shots","Qwen3.5 9B, 6 shots",procurement benign (correct = not flagged),30,28,28,0,0,1.0
+"Qwen3.5 9B, 4 shots","Qwen3.5 9B, 6 shots",paraphrases,19,11,10,1,0,1.0

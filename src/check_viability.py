@@ -9,7 +9,7 @@ Only a model that passes is run on test, the procurement emails and the evasion 
 
 Usage: uv run python check_viability.py <ollama tag> [prompt ...]   (exit code 0 = pass, 1 = fail)
        prompts default to zero_shot few_shot; e.g. few_shot_k4 for the 4-shot run only
-Output: results/viability_<tag>.json
+Output: results/viability_<tag>.json (with prompts given: viability_<tag>__<prompts>.json)
 """
 
 import json
@@ -36,7 +36,8 @@ def main():
                        "min_answer_mass": round(float(d["answer_mass"].fillna(0).min()), 4), "pass": passed}
         ok &= passed
     res["pass"] = ok
-    (ROOT / "results" / f"viability_{model}.json").write_text(json.dumps(res, indent=2))
+    suffix = "" if not sys.argv[2:] else "__" + "_".join(sys.argv[2:])   # e.g. viability_<model>__few_shot_k4.json
+    (ROOT / "results" / f"viability_{model}{suffix}.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2))
     sys.exit(0 if ok else 1)
 

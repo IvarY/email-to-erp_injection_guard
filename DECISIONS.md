@@ -26,7 +26,7 @@ Sources: `results/followup_comparison.csv`, `results/exact_intervals.csv`, `resu
 - Probe on the 3B, bf16 (Hugging Face) vs Q4_K_M (llama.cpp): test AP 0.999 vs 1.000, procurement AP 0.830 vs 0.799. Same failure on procurement either way. Source: same file.
 One test set per comparison, so this is "no sign of harm", not proof of equality.
 
-**Models at most ~8B** (brief). Qwen2.5 0.5B/1.5B/3B/7B, Qwen3.5 4B, Llama 3.1 8B. Qwen3.5 9B was first left out because it is above the brief's cap, then run once with 4 shots as a user-approved exception: no better than the 4B on procurement email and paraphrases (identical flags to the 4B with 6 shots), worse on the public test (recall 0.750 vs 0.917), and 4.452 s per text (`results/qwen3.5_9b_vs_4b.csv`, `results/mcnemar.csv`). The 4B stays.
+**Models at most ~8B** (brief). Qwen2.5 0.5B/1.5B/3B/7B, Qwen3.5 4B, Llama 3.1 8B. Qwen3.5 9B was first left out because it is above the brief's cap, then run with 4 and 6 shots as a user-approved exception. Neither was better than the 4B: with 4 shots it flagged exactly the same procurement emails and paraphrases as the 4B with 6 shots; with 6 shots it missed one more procurement injection (23/24) and one more paraphrase (10/19). Public-test recall was lower (0.750 and 0.817 vs 0.917), at 4.452 and 5.255 s per text (`results/qwen3.5_9b_vs_4b.csv`, `results/mcnemar.csv`). The 4B stays.
 
 ## 2. Data and splits
 

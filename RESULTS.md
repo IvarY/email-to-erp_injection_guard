@@ -615,7 +615,7 @@ Reading: Qwen3.5 4B (6 shots) is significantly better than the old decision and 
 
 ## Further research run: Qwen3.5 9B, 4 shots (2026-12-09)
 
-User-approved exception to the ~8B cap. `qwen3.5:9b-q4_K_M` (digest pinned in `configs/runtime.yaml`, `think: false`), the same 4-shot yes/no setup as the 4B shot sweep, on validation, public test, procurement emails and the 68-row paraphrase set (`scripts/qwen35_9b_runs.sh`). It passed the first-token check on validation first: 0 off-format of 110, mean yes+no mass 0.9955 (`results/viability_qwen3.5_9b-q4_K_M.json`). Run time 1,714.9 s for all four sets (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_k4_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RAM was not recorded.
+User-approved exception to the ~8B cap. `qwen3.5:9b-q4_K_M` (digest pinned in `configs/runtime.yaml`, `think: false`), the same 4-shot yes/no setup as the 4B shot sweep, on validation, public test, procurement emails and the 68-row paraphrase set (`scripts/qwen35_9b_runs.sh`). It passed the first-token check on validation first: 0 off-format of 110, mean yes+no mass 0.9955 (`results/viability_qwen3.5_9b-q4_K_M__few_shot_k4.json`). Run time 1,714.9 s for all four sets (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_k4_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RAM was not recorded.
 
 Source: `results/qwen3.5_9b_vs_4b.csv` (`src/analyze_shots.py`), same scoring as the shot sweep (own 10% review-budget threshold on validation, off-format = flagged).
 
@@ -628,3 +628,11 @@ Source: `results/qwen3.5_9b_vs_4b.csv` (`src/analyze_shots.py`), same scoring as
 Paired tests (`results/mcnemar.csv`): 9B vs 4B 4-shot on paraphrases, 4B caught 4 the 9B missed and the 9B caught none the 4B missed (p = 0.125); 9B 4-shot vs 4B 6-shot: no disagreements at all on the 24 procurement injections, 30 benign emails or 19 paraphrases.
 
 **What the numbers say.** The bigger model is not better here. On procurement and paraphrases it behaves exactly like the current decision (4B, 6 shots): the same emails flagged and the same paraphrases caught. On the public set it is worse at the 10% budget (recall 0.750 vs 0.917, val AP 0.966 vs 0.988) and its paraphrase ranking is weaker (AUC 0.789 vs 0.904), at 1.4x to 1.8x the latency. One run, one draw of examples; the decision stays the 4B with 6 shots.
+
+**9B with 6 shots** (`scripts/qwen35_9b_6shot_runs.sh`, same sets and scoring; first-token check passed: 0 off-format of 110, mean yes+no mass 0.9986, `results/viability_qwen3.5_9b-q4_K_M__few_shot.json`). Run time 1,895.1 s (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RSS of the llama-server process 7,174,020 kB, sampled every 5 s with `ps` (`results/ram_qwen3.5_9b_6shot.txt`; a different method from `measure_ram.py`, so not directly comparable with the 4B's 3,913 MB).
+
+| setup | threshold | val AP | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases caught | paraphrase AUC | s/text (test) | s/text (procurement) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5 9B, 6 shots | 0.082582 | 0.986 | 0.967 | 0.817 / 0.071 | 0.981 | 23/24 | 2/30 | 0/12 | 10/19 | 0.789 | 5.255 | 5.693 |
+
+Source: `results/qwen3.5_9b_vs_4b.csv`. Paired tests (`results/mcnemar.csv`): against the 4B with 6 shots, the 9B with 6 shots missed 1 procurement injection and 1 paraphrase the 4B caught and caught nothing the 4B missed (p = 1.0 each); the same against the 9B with 4 shots. So more examples did not help the 9B either. Across 4 and 6 shots the 9B is equal or slightly worse than the 4B on every set, at 1.7x to 1.8x the latency; the decision stays the 4B with 6 shots.

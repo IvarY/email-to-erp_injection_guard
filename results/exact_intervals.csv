@@ -14,6 +14,9 @@ detector,items,right,n,rate,cp95_low,cp95_high
 "Qwen3.5 9B, 4 shots",procurement injections,24,24,1.0,0.858,1.0
 "Qwen3.5 9B, 4 shots",procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
 "Qwen3.5 9B, 4 shots",paraphrases,11,19,0.579,0.335,0.797
+"Qwen3.5 9B, 6 shots",procurement injections,23,24,0.958,0.789,0.999
+"Qwen3.5 9B, 6 shots",procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
+"Qwen3.5 9B, 6 shots",paraphrases,10,19,0.526,0.289,0.756
 Llama 3.1 8B few-shot yes/no,procurement injections,23,24,0.958,0.789,0.999
 Llama 3.1 8B few-shot yes/no,procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
 Llama 3.1 8B few-shot yes/no,paraphrases,4,19,0.211,0.061,0.456

@@ -7,7 +7,7 @@ hand-checked paraphrases vs the 30 original benign emails), plus latency.
 0 and 6 shots come from the earlier runs (evasion file filtered to the same 68 rows).
 Output: results/shot_sweep_qwen3.5_4b.csv
 Also, if the Qwen3.5 9B 4-shot runs exist (scripts/qwen35_9b_runs.sh): the same metrics for
-9B 4-shot next to 4B 4- and 6-shot -> results/qwen3.5_9b_vs_4b.csv
+9B 4- and 6-shot next to 4B 4- and 6-shot -> results/qwen3.5_9b_vs_4b.csv
 """
 
 import pandas as pd
@@ -69,8 +69,10 @@ def main():
     out.drop(columns="model").to_csv(ROOT / "results" / "shot_sweep_qwen3.5_4b.csv", index=False)
     print(out.to_string(index=False))
     if (RAW / f"tok_yesno_few_shot_k4_evasion_paraphrase__{M9}.csv").exists():
-        cmp = pd.DataFrame([row(M4, 4, *SETTINGS[4], meta), row(M4, 6, *SETTINGS[6], meta),
-                            row(M9, 4, *SETTINGS[4], meta)])
+        rs = [row(M4, 4, *SETTINGS[4], meta), row(M4, 6, *SETTINGS[6], meta), row(M9, 4, *SETTINGS[4], meta)]
+        if (RAW / f"tok_yesno_few_shot_evasion_paraphrase__{M9}.csv").exists():   # 9B 6 shots
+            rs.append(row(M9, 6, "few_shot", "evasion_paraphrase", meta))
+        cmp = pd.DataFrame(rs)
         cmp.to_csv(ROOT / "results" / "qwen3.5_9b_vs_4b.csv", index=False)
         print(cmp.to_string(index=False))
 

@@ -24,6 +24,7 @@ ollama pull qwen2.5:3b-instruct-q4_K_M
 ollama pull qwen2.5:7b-instruct-q4_K_M
 ollama pull qwen3.5:4b-q4_K_M
 ollama pull llama3.1:8b-instruct-q4_K_M
+ollama pull qwen3.5:9b-q4_K_M     # further research only
 
 # 3. Python 3.12 environment (uv, locked in uv.lock; CPU-only torch)
 uv sync
@@ -69,6 +70,7 @@ bash ../scripts/bigger_models_stage1.sh; bash ../scripts/bigger_models_stage2.sh
 bash ../scripts/llama_few_shot_runs.sh
 bash ../scripts/shot_sweep_runs.sh
 bash ../scripts/qwen35_9b_runs.sh      # Qwen3.5 9B, 4 shots (needs: ollama pull qwen3.5:9b-q4_K_M)
+bash ../scripts/qwen35_9b_6shot_runs.sh # Qwen3.5 9B, 6 shots
 uv run python ../scripts/prompt_cache_check.py
 uv run python ../scripts/answer_tokenization_check.py
 
