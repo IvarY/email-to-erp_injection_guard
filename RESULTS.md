@@ -584,3 +584,11 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 - **Provenance input**: give the detector the email's metadata (sender, thread position, attachment origin), not only the text; needs a design decision on which metadata.
 - **In-domain fine-tuning** of a small model (classification head) on real or carefully generated procurement data: the probes show a small frozen model separates the public set almost perfectly, but what it learns depends on the labels.
 - **Larger and system-specific data**: gather all public prompt-injection datasets and generate system-specific variants from them; the current procurement set is small (54) and LLM-generated, so indirect leakage from public injection data is possible.
+
+## Threshold sensitivity and bootstrap intervals (2026-12-09)
+
+`src/plot_sensitivity.py` (saved outputs only). **Sensitivity**: each detector's threshold re-set on validation for review budgets 0-30%, counts on the fixed sets: `results/plots/sensitivity_review_budget.png`, numbers in `results/sensitivity_review_budget.csv`. **Bootstrap** at the 10% budget, 2000 rounds, seed 42: each round resamples validation (injections and benign separately) and re-sets the threshold, and resamples each evaluation set; the 2.5-97.5 percentiles of the rates are the 95% interval. Rounds are paired across detectors, so differences get intervals too. `results/bootstrap_ci.csv`, `results/bootstrap_diff_ci.csv`, `results/plots/bootstrap_ci.png`. "Paraphrases caught" here counts all 19 paraphrases (not only those whose original was caught).
+
+Key intervals (`results/bootstrap_ci.csv`): decision (Qwen3.5 4B, 6 shots) paraphrases 11/19, 95% interval 36.8-78.9%; 4 shots 15/19, 52.6-94.7%; benign procurement flagged 2/30 (0-16.7%) vs 3/30 (0-23.3%). Paired differences (`results/bootstrap_diff_ci.csv`): 6 vs 4 shots, paraphrases -21.0 points (interval -42.1 to 0.0); 6 shots vs Qwen2.5 3B JSON: paraphrases +47.4 (21.1 to 68.4), procurement injections +20.8 (8.3 to 41.7).
+
+Limits: the paired difference only covers resampling of texts, not a different draw of few-shot examples (further research, option A). When a detector catches all of a set (e.g. 24/24), the bootstrap interval collapses to 100-100%; an exact binomial (Clopper-Pearson) 95% lower bound is 85.8% for 24/24 and 82.4% for 19/19.

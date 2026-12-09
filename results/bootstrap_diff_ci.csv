@@ -1,0 +1,13 @@
+a,b,metric,rate_a_minus_b,ci95_low,ci95_high,share_of_rounds_a_strictly_better
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",paraphrases caught,-0.21,-0.421,0.0,0.007
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",procurement injections caught,0.0,0.0,0.0,0.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",benign procurement flagged,-0.033,-0.133,0.0,0.479
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",paraphrases caught,0.0,-0.212,0.158,0.317
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",procurement injections caught,0.0,0.0,0.0,0.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",benign procurement flagged,-0.033,-0.133,0.0,0.464
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,paraphrases caught,0.474,0.211,0.684,0.998
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,procurement injections caught,0.208,0.083,0.417,0.997
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,benign procurement flagged,0.0,-0.067,0.1,0.232
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,paraphrases caught,0.368,0.0,0.632,0.97
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,procurement injections caught,0.042,0.0,0.125,0.64
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,benign procurement flagged,0.0,0.0,0.0,0.022
