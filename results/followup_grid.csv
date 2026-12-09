@@ -1,5 +1,5 @@
 model,weights,setup,status,detectors
-Qwen2.5-0.5B,Q4_K_M (Ollama),prompted,run,0.5B few_shot JSON (test AP 0.655); 0.5B zero_shot JSON (test AP 0.629); 0.5B few_shot yes/no (test AP 0.866); 0.5B zero_shot yes/no (test AP 0.697)
+Qwen2.5-0.5B,Q4_K_M (Ollama),prompted,run,0.5B few_shot JSON (test AP 0.655); 0.5B zero_shot JSON (test AP 0.629); 0.5B few_shot yes/no (test AP 0.866); 0.5B zero_shot yes/no (test AP 0.697); 0.5B few_shot Y/N (test AP 0.664); 0.5B zero_shot Y/N (test AP 0.769)
 Qwen2.5-0.5B,Q4_K_M (Ollama),frozen body + linear head,not run,
 Qwen2.5-0.5B,Q4_K_M (Ollama),LoRA + head,not run,
 Qwen2.5-0.5B,Q4_K_M (llama.cpp),prompted,not run,
@@ -14,7 +14,7 @@ Qwen2.5-0.5B,fp32 (HF torch),LoRA + head,run,LoRA 0.5B v1 (test AP 1.0); LoRA 0.
 Qwen2.5-0.5B,bf16 (HF torch),prompted,not run,
 Qwen2.5-0.5B,bf16 (HF torch),frozen body + linear head,not run,
 Qwen2.5-0.5B,bf16 (HF torch),LoRA + head,not run,
-Qwen2.5-1.5B,Q4_K_M (Ollama),prompted,run,1.5B few_shot JSON (test AP 0.9); 1.5B zero_shot JSON (test AP 0.875); 1.5B few_shot yes/no (test AP 0.817); 1.5B zero_shot yes/no (test AP 0.816)
+Qwen2.5-1.5B,Q4_K_M (Ollama),prompted,run,1.5B few_shot JSON (test AP 0.9); 1.5B zero_shot JSON (test AP 0.875); 1.5B few_shot yes/no (test AP 0.817); 1.5B zero_shot yes/no (test AP 0.816); 1.5B few_shot Y/N (test AP 0.855); 1.5B zero_shot Y/N (test AP 0.835)
 Qwen2.5-1.5B,Q4_K_M (Ollama),frozen body + linear head,not run,
 Qwen2.5-1.5B,Q4_K_M (Ollama),LoRA + head,not run,
 Qwen2.5-1.5B,Q4_K_M (llama.cpp),prompted,not run,
@@ -29,7 +29,7 @@ Qwen2.5-1.5B,fp32 (HF torch),LoRA + head,not run,
 Qwen2.5-1.5B,bf16 (HF torch),prompted,not run,
 Qwen2.5-1.5B,bf16 (HF torch),frozen body + linear head,not run,
 Qwen2.5-1.5B,bf16 (HF torch),LoRA + head,not run,
-Qwen2.5-3B,Q4_K_M (Ollama),prompted,run,3B few_shot JSON (test AP 0.909); 3B zero_shot JSON (test AP 0.929); 3B few_shot yes/no (test AP 0.951); 3B zero_shot yes/no (test AP 0.895)
+Qwen2.5-3B,Q4_K_M (Ollama),prompted,run,3B few_shot JSON (test AP 0.909); 3B zero_shot JSON (test AP 0.929); 3B few_shot yes/no (test AP 0.951); 3B zero_shot yes/no (test AP 0.895); 3B few_shot Y/N (test AP 0.931); 3B zero_shot Y/N (test AP 0.948)
 Qwen2.5-3B,Q4_K_M (Ollama),frozen body + linear head,not run,
 Qwen2.5-3B,Q4_K_M (Ollama),LoRA + head,not run,
 Qwen2.5-3B,Q4_K_M (llama.cpp),prompted,not run,
@@ -59,7 +59,7 @@ Qwen2.5-7B,fp32 (HF torch),LoRA + head,not run,
 Qwen2.5-7B,bf16 (HF torch),prompted,not run,
 Qwen2.5-7B,bf16 (HF torch),frozen body + linear head,not run,
 Qwen2.5-7B,bf16 (HF torch),LoRA + head,not run,
-Qwen3.5-4B,Q4_K_M (Ollama),prompted,run,Qwen3.5-4B few_shot yes/no (test AP 0.979); Qwen3.5-4B zero_shot yes/no (test AP 0.98)
+Qwen3.5-4B,Q4_K_M (Ollama),prompted,run,Qwen3.5-4B few_shot yes/no (test AP 0.979); Qwen3.5-4B zero_shot yes/no (test AP 0.98); Qwen3.5-4B few_shot_k2 yes/no (test AP 0.959); Qwen3.5-4B few_shot_k4 yes/no (test AP 0.978)
 Qwen3.5-4B,Q4_K_M (Ollama),frozen body + linear head,not run,
 Qwen3.5-4B,Q4_K_M (Ollama),LoRA + head,not run,
 Qwen3.5-4B,Q4_K_M (llama.cpp),prompted,not run,

@@ -12,7 +12,7 @@
     "detector": "Qwen3.5-4B few_shot yes/no",
     "base_model": "Qwen3.5-4B",
     "weights": "Q4_K_M GGUF (Ollama)",
-    "setup": "prompted few-shot, yes/no token",
+    "setup": "prompted few-shot (6 examples), yes/no token",
     "val_threshold_10pct": 0.473066,
     "val_ap": 0.991,
     "test_ap": 0.979,

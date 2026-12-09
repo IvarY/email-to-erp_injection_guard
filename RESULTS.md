@@ -566,3 +566,21 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 - One run per setting, CPU only; latency is for this machine.
 
 **Off-format rule adopted (user, 2026-12-09).** An answer whose first token is not yes/no is now flagged, whatever its score (`configs/runtime.yaml` `current_decision.flag_off_format`; implemented as score = 1.0 for such rows in `src/analyze_followup.py` and `src/analyze_shots.py`, so it also applies when thresholds are set on validation). These rows stay counted on their own in `results/off_format_signal.csv`. Effect on the tables above, which now show the new values (`results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`): Qwen2.5 1.5B few-shot yes/no test AP 0.807 -> 0.817, recall 0.283 -> 0.300; Llama 3.1 8B few-shot test AP 0.984 -> 0.992, recall 0.900 -> 0.917; Qwen3.5 4B 2-shot val AP 0.978 -> 0.986. No threshold, procurement or evasion number changed, and the current decision's numbers are unchanged (it never produced an off-format answer). `results/token_format_comparison.csv` (the JSON vs yes/no vs Y/N section) keeps the earlier scoring and is not affected in its conclusions.
+
+## All setups in one table
+
+`results/all_setups.md` / `results/all_setups.csv` (`src/make_master_table.py`): every detector tested (39 rows: prompted Qwen2.5 0.5B-7B in JSON, yes/no and Y/N; fp16 0.5B; Qwen3.5 4B with 0/2/4/6 shots; Llama 3.1 8B; TF-IDF; DeBERTa; probes on HF and Q4 weights; three LoRA variants), with weights, backend, method, prompt, format, all metrics under the same rules, and peak RAM where measured, plus the setups that were tried but not run.
+
+## Further research (not run)
+
+- **Few-shot example selection**, pre-registered, selected on the fit split only, threshold on validation, test and procurement looked at once:
+  A. measure draw noise: re-draw the 6 examples with 4 more seeds and report mean and spread (needed before reading anything into the 2/4/6-shot differences, which come from a single draw);
+  B. automatic diversity: embed fit texts, drop near-duplicates, cluster each class into 3 groups, take each cluster's most central example;
+  C. hard examples: the benign fit texts the zero-shot model finds most suspicious and the injections it finds least suspicious;
+  D. hand-picked against a checklist written before reading (e.g. instruction override, role-play, exfiltration; plain request, imperative business request, sensitive topic).
+- **Domain-adapted few-shot**: legitimate change requests as benign examples. They would have to be newly written (taking them from the procurement emails would leak test data) and need a fresh procurement test set.
+- **Qwen3.5 9B** (`qwen3.5:9b-q4_K_M`, 5.63 GB model + 0.92 GB vision projector; should fit in 15.6 GB, above the brief's ~8B cap); expected about 2.2x the 4B's latency without prefix caching.
+- **Prefix caching for Qwen3.5**: a runtime that can reuse the few-shot prefix for hybrid models, or a shorter prompt (4 shots), to cut the 3.1 s per text.
+- **Provenance input**: give the detector the email's metadata (sender, thread position, attachment origin), not only the text; needs a design decision on which metadata.
+- **In-domain fine-tuning** of a small model (classification head) on real or carefully generated procurement data: the probes show a small frozen model separates the public set almost perfectly, but what it learns depends on the labels.
+- **Larger and system-specific data**: gather all public prompt-injection datasets and generate system-specific variants from them; the current procurement set is small (54) and LLM-generated, so indirect leakage from public injection data is possible.

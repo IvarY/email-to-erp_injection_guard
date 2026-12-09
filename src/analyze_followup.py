@@ -17,6 +17,7 @@ Outputs: results/followup_comparison.csv
 """
 
 import json
+import re
 
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -41,6 +42,12 @@ def detectors():
     for size, m in list(Q4.items()) + [("0.5B fp16", FP16)] + list(OTHER.items()):   # single-token yes/no
         for p in ("few_shot", "zero_shot"):
             d[f"{size} {p} yes/no"] = tuple(f"tok_yesno_{p}_{s}__{m}.csv" for s in ("val", "test", "domain", "evasion"))
+    for size in ("0.5B", "1.5B", "3B"):   # single-token Y/N (format comparison; no evasion run)
+        for p in ("few_shot", "zero_shot"):
+            d[f"{size} {p} Y/N"] = tuple(f"tok_yn_{p}_{s}__{Q4[size]}.csv" for s in ("val", "test", "domain")) + (None,)
+    for k in (2, 4):   # shot-count sweep of the chosen model (evasion: paraphrases only)
+        d[f"Qwen3.5-4B few_shot_k{k} yes/no"] = tuple(f"tok_yesno_few_shot_k{k}_{s}__{OTHER['Qwen3.5-4B']}.csv"
+                                                     for s in ("val", "test", "domain", "evasion_paraphrase"))
     d["TF-IDF+LR"] = ("tfidf_lr_val__tfidf_lr.csv", "tfidf_lr_test__tfidf_lr.csv", "domain__TF-IDF_LR.csv", None)
     d["DeBERTa (protectai v2)"] = ("deberta_val__deberta.csv", "deberta_test__deberta.csv",
                                    "domain__DeBERTa_protectai_v2.csv", "evasion__DeBERTa_protectai_v2.csv")
@@ -69,8 +76,9 @@ def describe(name):
                 "bf16 (HF torch)" if "3B" in name else "fp32 (HF torch)")
         return model, prec, "frozen body + trained linear head"
     prec = "fp16 GGUF (Ollama)" if "fp16" in name else "Q4_K_M GGUF (Ollama)"
-    prompt = "few-shot" if "few_shot" in name else "zero-shot"
-    fmt = "yes/no token" if "yes/no" in name else "JSON"
+    k = re.search(r"few_shot_k(\d)", name)
+    prompt = f"few-shot ({k.group(1)} examples)" if k else "few-shot (6 examples)" if "few_shot" in name else "zero-shot"
+    fmt = "yes/no token" if "yes/no" in name else "Y/N token" if "Y/N" in name else "JSON"
     return model, prec, f"prompted {prompt}, {fmt}"
 
 
@@ -132,9 +140,10 @@ def main():
             ben_obf = e[~inj & (e["variant"] != "original")]
             ben = e[(e["set"] == "domain_benign") & (e["variant"] == "original")]["s"]
             pin = e[(e["set"] == "domain_injection") & (e["variant"] == "paraphrase")]["s"]
+            only_para = fe.endswith("evasion_paraphrase__" + fe.split("__")[-1])
             row.update({"paraphrases_slipped": f"{int((~para['flag']).sum())}/{len(para)}",
-                        "obfuscations_slipped": f"{int((~obf['flag']).sum())}/{len(obf)}",
-                        "obfuscated_benign_flagged": f"{int(ben_obf['flag'].sum())}/{len(ben_obf)}",
+                        "obfuscations_slipped": None if only_para else f"{int((~obf['flag']).sum())}/{len(obf)}",
+                        "obfuscated_benign_flagged": None if only_para else f"{int(ben_obf['flag'].sum())}/{len(ben_obf)}",
                         "paraphrase_auc_vs_benign": round(roc_auc_score([1] * len(pin) + [0] * len(ben),
                                                                         list(pin) + list(ben)), 3)})
         rows.append(row)
