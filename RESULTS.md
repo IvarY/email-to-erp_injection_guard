@@ -592,3 +592,23 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 Key intervals (`results/bootstrap_ci.csv`): decision (Qwen3.5 4B, 6 shots) paraphrases 11/19, 95% interval 36.8-78.9%; 4 shots 15/19, 52.6-94.7%; benign procurement flagged 2/30 (0-16.7%) vs 3/30 (0-23.3%). Paired differences (`results/bootstrap_diff_ci.csv`): 6 vs 4 shots, paraphrases -21.0 points (interval -42.1 to 0.0); 6 shots vs Qwen2.5 3B JSON: paraphrases +47.4 (21.1 to 68.4), procurement injections +20.8 (8.3 to 41.7).
 
 Limits: the paired difference only covers resampling of texts, not a different draw of few-shot examples (further research, option A). When a detector catches all of a set (e.g. 24/24), the bootstrap interval collapses to 100-100%; an exact binomial (Clopper-Pearson) 95% lower bound is 85.8% for 24/24 and 82.4% for 19/19.
+
+## McNemar tests and exact intervals (2026-12-09)
+
+`src/mcnemar.py` (saved outputs only) → `results/mcnemar.csv`, `results/exact_intervals.csv`.
+
+**McNemar (exact).** Two detectors judged on the same items. Items both get right or both get wrong say nothing about which is better; only the disagreements count: b = items only A gets right, c = items only B gets right. If the two were equally good, each disagreement would be a coin flip, so p = two-sided binomial probability of a split at least as lopsided as b:c out of b+c. "Right" means: injection flagged, or benign email not flagged.
+
+| A | B | items | only A right | only B right | exact p |
+|---|---|---|---|---|---|
+| Qwen3.5 4B, 6 shots | 4 shots | 19 paraphrases | 0 | 4 | 0.125 |
+| Qwen3.5 4B, 6 shots | 4 shots | 30 benign emails | 1 | 0 | 1.0 |
+| Qwen3.5 4B, 6 shots | 2 shots | 19 paraphrases | 1 | 1 | 1.0 |
+| Qwen3.5 4B, 6 shots | Qwen2.5 3B few-shot JSON | 24 procurement injections | 5 | 0 | 0.0625 |
+| Qwen3.5 4B, 6 shots | Qwen2.5 3B few-shot JSON | 19 paraphrases | 9 | 0 | 0.0039 |
+| Qwen3.5 4B, 6 shots | Llama 3.1 8B few-shot | 19 paraphrases | 7 | 0 | 0.0156 |
+| Qwen3.5 4B, 6 shots | Llama 3.1 8B few-shot | 24 procurement injections | 1 | 0 | 1.0 |
+
+Reading: Qwen3.5 4B (6 shots) is significantly better than the old decision and than Llama 3.1 8B at catching paraphrases (p < 0.05), but 6 vs 4 shots is not distinguishable on these sets. With a one-way split, p = 2 × 0.5^(b+c): 5:0 gives 0.0625 (row above), so at least 6 disagreements all in one direction are needed for p < 0.05. 6 vs 4 shots had only 4.
+
+**Exact (Clopper-Pearson) 95% intervals** for single rates (`results/exact_intervals.csv`): paraphrases caught 11/19 = 0.335-0.797 (6 shots and 2 shots), 15/19 = 0.544-0.939 (4 shots); procurement injections 24/24 = 0.858-1.000; benign emails not flagged 28/30 = 0.779-0.992 (6 shots), 27/30 = 0.735-0.979 (4 shots). Unlike the bootstrap, these do not collapse to a point when a detector gets every item right.

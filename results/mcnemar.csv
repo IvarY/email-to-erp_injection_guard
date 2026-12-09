@@ -1,0 +1,13 @@
+a,b,items,n,a_right,b_right,a_right_b_wrong,a_wrong_b_right,exact_p_two_sided
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",procurement injections,24,24,24,0,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",procurement benign (correct = not flagged),30,28,27,1,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 4 shots",paraphrases,19,11,15,0,4,0.125
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",procurement injections,24,24,24,0,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",procurement benign (correct = not flagged),30,28,27,1,0,1.0
+"Qwen3.5 4B, 6 shots","Qwen3.5 4B, 2 shots",paraphrases,19,11,11,1,1,1.0
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,procurement injections,24,24,19,5,0,0.0625
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,procurement benign (correct = not flagged),30,28,28,1,1,1.0
+"Qwen3.5 4B, 6 shots",Qwen2.5 3B few-shot JSON,paraphrases,19,11,2,9,0,0.0039
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,procurement injections,24,24,23,1,0,1.0
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,procurement benign (correct = not flagged),30,28,28,0,0,1.0
+"Qwen3.5 4B, 6 shots",Llama 3.1 8B few-shot yes/no,paraphrases,19,11,4,7,0,0.0156

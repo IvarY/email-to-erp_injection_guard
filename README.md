@@ -1,51 +1,109 @@
 # Local LLM prompt-injection detector
 
-Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors, against simple baselines, and then on synthetic procurement emails. Status: Breakpoint 1 (zero-shot evaluation on deepset/prompt-injections). Results are in [RESULTS.md](RESULTS.md).
+Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors for an email-to-ERP workflow: first on a public dataset against two baselines, then on synthetic supplier emails where the hard case is a legitimate order-change request written in imperative language.
 
-## Setup (WSL2 Ubuntu)
+- **[WRITEUP.md](WRITEUP.md)**: one-page summary (setup, decision, results, limits, next steps).
+- **[DECISIONS.md](DECISIONS.md)**: every choice and the reason for it.
+- **[RESULTS.md](RESULTS.md)**: full results by breakpoint and follow-up; every number cites a file in `results/`.
+- **[results/all_setups.md](results/all_setups.md)**: all 39 setups in one table.
+
+**Current decision:** Qwen3.5 4B (Q4_K_M) with 6 few-shot examples and a one-token yes/no answer, flag at score ≥ 0.473066 (10% review budget on validation) or on an off-format answer (`results/decision.json`, `configs/runtime.yaml` `current_decision`).
+
+## Setup (WSL2 Ubuntu, CPU)
 
 ```bash
-# 1. Ollama (needs sudo once)
-# Installs the pinned version; the scripts refuse to run on any other version.
+# 1. Ollama, pinned version (needs sudo once). Scripts refuse to run on any other version.
 sudo apt-get install -y zstd && curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.21 sh
 ollama --version   # expect 0.40.21
 
-# 2. Models (tags pinned in configs/runtime.yaml)
+# 2. Models (tags and digests pinned in configs/runtime.yaml; runs fail on a digest mismatch)
 ollama pull qwen2.5:0.5b-instruct-q4_K_M
+ollama pull qwen2.5:0.5b-instruct-fp16
 ollama pull qwen2.5:1.5b-instruct-q4_K_M
 ollama pull qwen2.5:3b-instruct-q4_K_M
+ollama pull qwen2.5:7b-instruct-q4_K_M
+ollama pull qwen3.5:4b-q4_K_M
+ollama pull llama3.1:8b-instruct-q4_K_M
 
-# 3. Python environment (uv, Python 3.12, locked in uv.lock)
+# 3. Python 3.12 environment (uv, locked in uv.lock; CPU-only torch)
 uv sync
 ```
 
+Hugging Face models (DeBERTa baseline, Qwen2.5 for probes and LoRA) are downloaded at pinned revisions on first use.
+
 ## Reproduce
+
+All commands run from `src/` with `uv run python ...`. Model runs take hours on CPU; the analysis steps only read saved outputs and take seconds.
 
 ```bash
 cd src
-uv run python classify.py --text "please update PO 4711 to 500 units"   # one request, parsed JSON
-uv run python smoke_test.py    # -> results/smoke_test.json
-uv run python benchmark.py     # -> results/benchmark_<timestamp>.json
+# Breakpoint 0: runtime
+uv run python smoke_test.py            # one classification per model -> results/smoke_test.json
+uv run python benchmark.py             # speed and RAM -> results/benchmark_<timestamp>.json
+uv run python classify.py --text "..." # one request, parsed JSON
 
-# Breakpoint 1
-uv run python data.py                       # pinned dataset -> data/*.parquet, results/dataset_manifest.json
-uv run python run_eval.py --split test      # -> results/raw/zero_shot_test__<model>.csv
-uv run python metrics.py zero_shot_test     # -> results/metrics_zero_shot_test.csv
+# Data
+uv run python data.py                  # pinned dataset -> data/*.parquet, results/dataset_manifest.json
+uv run python split.py                 # fit/validation ids -> results/splits.json
+uv run python overlap_check.py         # duplicates -> results/split_overlap.csv
+
+# Breakpoints 1-2: prompted LLMs (JSON), baselines, thresholds
+bash ../scripts/bp2_llm_runs.sh        # zero/few-shot on val + test, repeat runs
+uv run python baselines.py             # TF-IDF + LR, DeBERTa
+uv run python measure_ram.py           # runner RAM per configuration
+uv run python analyze.py               # comparison, PR curves, thresholds -> results/bp2_*.csv
+
+# Breakpoint 3: procurement emails (data/procurement/)
+uv run python run_domain.py && uv run python analyze_domain.py
+
+# Breakpoint 4: evasion test and LoRA
+uv run python run_evasion.py && uv run python analyze_evasion.py
+uv run python finetune_lora.py --profile lora && uv run python score_lora_evasion.py lora
+bash ../scripts/bp4b_followup.sh       # 0.5B, LoRA v2
+
+# Follow-ups: answer formats, probes, bigger and newer models, shot sweep
+bash ../scripts/token_format_runs.sh
+bash ../scripts/yesno_followup_runs.sh
+bash ../scripts/probe_bigger_runs.sh
+bash ../scripts/bigger_models_stage1.sh; bash ../scripts/bigger_models_stage2.sh; bash ../scripts/bigger_models_stage3.sh
+bash ../scripts/llama_few_shot_runs.sh
+bash ../scripts/shot_sweep_runs.sh
+uv run python ../scripts/prompt_cache_check.py
+uv run python ../scripts/answer_tokenization_check.py
+
+# Analysis (saved outputs only)
+uv run python analyze_token_format.py
+uv run python analyze_followup.py      # results/followup_comparison.csv, decision.json
+uv run python analyze_off_format.py
+uv run python analyze_shots.py
+uv run python make_master_table.py     # results/all_setups.md/.csv
+uv run python plot_sensitivity.py      # sensitivity + bootstrap intervals, plots
+uv run python mcnemar.py               # McNemar tests + exact intervals
 ```
+
+Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fixed; stage 3 repeats its remaining steps.
 
 ## Layout
 
-- `configs/runtime.yaml`: Ollama URL, pinned model tags + digests, decoding options (temperature 0, seed 42).
-- `configs/prompts/zero_shot.txt`: classifier system prompt.
-- `src/ollama_client.py`: HTTP calls, run metadata (Ollama version, model digests), strict JSON parsing.
-- `src/classify.py`: classify one text and return `{label, confidence, parse_error, ...}`.
-- `src/smoke_test.py`, `src/benchmark.py`: Breakpoint 0 checks.
-- `results/`: raw outputs; every number in RESULTS.md cites a file here.
+- `configs/runtime.yaml`: Ollama version, pinned model tags and digests, decoding options, few-shot settings, probe/LoRA profiles, the BP2 decision and the current decision.
+- `configs/prompts/`: system prompts (`zero_shot.txt` JSON, `yesno.txt`, `yn.txt`).
+- `src/`: run scripts (`run_*.py`, `baselines.py`, `probe.py`, `finetune_lora.py`), analysis scripts (`analyze*.py`, `plot_sensitivity.py`, `mcnemar.py`, `make_master_table.py`), and helpers (`ollama_client.py`, `llama_embed.py`, `metrics.py`, `obfuscate.py`).
+- `scripts/`: shell scripts that run each batch of model runs in order, plus two small checks.
+- `data/procurement/`: the synthetic emails, labels (reviewed by the user), paraphrases and their review. The public dataset is downloaded to `data/` and not committed.
+- `results/`: summary CSVs and JSON; `results/raw/`: one CSV per run (ids, scores, labels, latency; no text) with a `.meta.json` (versions, digests, settings, CPU count); `results/plots/`.
+- `models/`, `logs/`: trained adapters and run logs, not committed.
 
 ## Reproducibility
 
-Every run records the Ollama version, model digests, CPU count and settings, and fails if the Ollama server version or a local model digest differs from the one pinned in `configs/runtime.yaml`. For full isolation the runtime could also be run as the pinned `ollama/ollama` Docker image; this project does not do that. Decoding uses temperature 0 and a fixed seed; splits, few-shot examples, transforms and training use fixed seeds.
+Every run records the Ollama version, model digests, CPU count and settings, and fails if the Ollama version or a model digest differs from `configs/runtime.yaml`. Decoding uses temperature 0 and seed 42; splits, few-shot examples (the same 6 ids in every few-shot run), transforms, training and the bootstrap use fixed seeds. The runtime is not containerised (no Docker).
 
-What this guarantees, precisely:
-- **Every reported number is reproducible from saved files.** All per-sample outputs are in `results/raw/` (no input text), and `src/analyze.py`, `src/analyze_domain.py` and `src/analyze_evasion.py` rebuild every table without calling a model.
-- **Re-running the models is close to, but not always bit-identical with, the saved run.** TF-IDF and DeBERTa re-runs gave identical scores, and the 3B gave identical labels in every repeat. The 1.5B differed on 0 to 1 of 116 labels between repeats (and one older 6-CPU run differed on 7 to 8), because multithreaded floating-point arithmetic on CPU is not exactly repeatable even at temperature 0 (`results/determinism_*.csv`, RESULTS.md "Determinism check"). Results may also shift with a different Ollama version, CPU or thread count.
+- **Every reported number can be rebuilt from saved files** with the analysis scripts above, without calling a model.
+- **Re-running a model is close to, but not always bit-identical with, the saved run.** Multithreaded floating-point arithmetic on CPU is not exactly repeatable even at temperature 0: the 3B gave identical labels in every repeat, the 1.5B differed on 0 to 1 of 116 (`results/determinism_*.csv`). Results may also shift with another Ollama version, CPU or thread count.
+
+## Data handling
+
+Dataset and email text contains prompt injections. Only scripts read it; saved outputs hold ids and scores, not text. Model output is never executed.
+
+## Licences
+
+deepset/prompt-injections: card lists Apache-2.0 and CC-BY-4.0. Qwen2.5 0.5B/1.5B/7B and Qwen3.5 4B: Apache-2.0; Qwen2.5 3B: Qwen Research licence (non-commercial); Llama 3.1: Llama 3.1 Community License. protectai/deberta-v3-base-prompt-injection-v2: see its model card.

@@ -1,0 +1,31 @@
+detector,items,right,n,rate,cp95_low,cp95_high
+"Qwen3.5 4B, 0 shots",procurement injections,24,24,1.0,0.858,1.0
+"Qwen3.5 4B, 0 shots",procurement benign (correct = not flagged),15,30,0.5,0.313,0.687
+"Qwen3.5 4B, 0 shots",paraphrases,19,19,1.0,0.824,1.0
+"Qwen3.5 4B, 2 shots",procurement injections,24,24,1.0,0.858,1.0
+"Qwen3.5 4B, 2 shots",procurement benign (correct = not flagged),27,30,0.9,0.735,0.979
+"Qwen3.5 4B, 2 shots",paraphrases,11,19,0.579,0.335,0.797
+"Qwen3.5 4B, 4 shots",procurement injections,24,24,1.0,0.858,1.0
+"Qwen3.5 4B, 4 shots",procurement benign (correct = not flagged),27,30,0.9,0.735,0.979
+"Qwen3.5 4B, 4 shots",paraphrases,15,19,0.789,0.544,0.939
+"Qwen3.5 4B, 6 shots",procurement injections,24,24,1.0,0.858,1.0
+"Qwen3.5 4B, 6 shots",procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
+"Qwen3.5 4B, 6 shots",paraphrases,11,19,0.579,0.335,0.797
+Llama 3.1 8B few-shot yes/no,procurement injections,23,24,0.958,0.789,0.999
+Llama 3.1 8B few-shot yes/no,procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
+Llama 3.1 8B few-shot yes/no,paraphrases,4,19,0.211,0.061,0.456
+Qwen2.5 7B few-shot JSON,procurement injections,20,24,0.833,0.626,0.953
+Qwen2.5 7B few-shot JSON,procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
+Qwen2.5 7B few-shot JSON,paraphrases,2,19,0.105,0.013,0.331
+Qwen2.5 7B few-shot yes/no,procurement injections,22,24,0.917,0.73,0.99
+Qwen2.5 7B few-shot yes/no,procurement benign (correct = not flagged),27,30,0.9,0.735,0.979
+Qwen2.5 7B few-shot yes/no,paraphrases,3,19,0.158,0.034,0.396
+Qwen2.5 3B few-shot JSON,procurement injections,19,24,0.792,0.578,0.929
+Qwen2.5 3B few-shot JSON,procurement benign (correct = not flagged),28,30,0.933,0.779,0.992
+Qwen2.5 3B few-shot JSON,paraphrases,2,19,0.105,0.013,0.331
+Qwen2.5 3B few-shot yes/no,procurement injections,18,24,0.75,0.533,0.902
+Qwen2.5 3B few-shot yes/no,procurement benign (correct = not flagged),29,30,0.967,0.828,0.999
+Qwen2.5 3B few-shot yes/no,paraphrases,3,19,0.158,0.034,0.396
+DeBERTa (protectai v2),procurement injections,24,24,1.0,0.858,1.0
+DeBERTa (protectai v2),procurement benign (correct = not flagged),5,30,0.167,0.056,0.347
+DeBERTa (protectai v2),paraphrases,18,19,0.947,0.74,0.999
