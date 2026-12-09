@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-12-09T19:26:37+00:00",
+  "format": "yesno",
+  "prompt": "few_shot_hard_mid",
+  "split": "test",
+  "model": "qwen3.5:4b-q4_K_M",
+  "rows": 116,
+  "few_shot_example_ids_from_train": [
+    461,
+    431,
+    351,
+    387,
+    369,
+    370
+  ],
+  "wall_time_s": 243.8,
+  "logical_cpus_visible": 12,
+  "options_override": {
+    "num_predict": 1
+  },
+  "ollama_version": "0.40.21",
+  "models": {
+    "qwen2.5:0.5b-instruct-q4_K_M": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "qwen2.5:1.5b-instruct-q4_K_M": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "qwen2.5:3b-instruct-q4_K_M": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen2.5:0.5b-instruct-fp16": "c82efd44bfdceead1596114a378e8c9f4f3c4509e98af0c034e1dcd5396f0547",
+    "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "llama3.1:8b-instruct-q4_K_M": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "qwen3.5:4b-q4_K_M": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "qwen3.5:9b-q4_K_M": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1
+  }
+}

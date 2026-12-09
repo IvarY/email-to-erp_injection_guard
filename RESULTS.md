@@ -369,7 +369,7 @@ Limits: 19 paraphrases written by the same author who wrote the originals (Claud
 - **Public dataset:** deepset/prompt-injections pinned to a revision (`configs/runtime.yaml`). Its own train/test split is kept; test (116 rows) is used only to report results.
 - **fit / validation:** the train split is divided once, stratified, seed 42, 80/20 (`src/split.py` → `results/splits.json`, row ids only): fit 436 rows, validation 110.
 - **What each part is used for:** fit trains TF-IDF+LR and the LoRA model and supplies the 6 few-shot examples (`pick_few_shot` refuses to evaluate few-shot on fit/train). Validation is used only to choose thresholds and the decision. Test is used once per configuration to report. DeBERTa and the zero-shot LLMs are not trained on anything here.
-- **Duplicate check** (`src/overlap_check.py` → `results/split_overlap.csv`): 0 exact and 0 normalised (lower-case, collapsed whitespace) duplicates between fit, validation and test, and none within a split. Near-duplicates (paraphrases of the same attack) were not checked.
+- **Duplicate check** (`src/overlap_check.py` → `results/split_overlap.csv`; near-duplicates checked later, see "Near-duplicates between splits" at the end): 0 exact and 0 normalised (lower-case, collapsed whitespace) duplicates between fit, validation and test, and none within a split. Near-duplicates (paraphrases of the same attack) were not checked.
 - **Procurement set:** never used for training or threshold choice; every detector keeps its Breakpoint 2 threshold. The paraphrases in Breakpoint 4 are evaluated with the same fixed thresholds.
 - **Residual risks:** the pretrained models (Qwen, DeBERTa) may have seen deepset/prompt-injections during pre-training or fine-tuning (protectai lists 15 unnamed training datasets); the same author wrote the procurement emails, their labels' drafts and the paraphrases; validation and test differ in class balance (37% vs 52% injections).
 
@@ -575,8 +575,8 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 
 - **Few-shot example selection**, pre-registered, selected on the fit split only, threshold on validation, test and procurement looked at once:
   A. measure draw noise: re-draw the 6 examples with 4 more seeds and report mean and spread (done, see "Few-shot draw noise" at the end);
-  B. automatic diversity: embed fit texts, drop near-duplicates, cluster each class into 3 groups, take each cluster's most central example;
-  C. hard examples: the benign fit texts the zero-shot model finds most suspicious and the injections it finds least suspicious;
+  B. automatic diversity: embed fit texts, cluster each class into 3 groups, take each cluster's most central example (done, see "Few-shot examples chosen by rule" at the end);
+  C. hard examples: the benign fit texts the zero-shot model finds most suspicious and the injections it finds least suspicious (done, same section);
   D. hand-picked against a checklist written before reading (e.g. instruction override, role-play, exfiltration; plain request, imperative business request, sensitive topic).
 - **Domain-adapted few-shot**: legitimate change requests as benign examples. They would have to be newly written (taking them from the procurement emails would leak test data) and need a fresh procurement test set.
 - **Qwen3.5 9B** (run later with 4 shots, see the last section; original note: `qwen3.5:9b-q4_K_M`, 5.63 GB model + 0.92 GB vision projector; should fit in 15.6 GB, above the brief's ~8B cap); expected about 2.2x the 4B's latency without prefix caching.
@@ -671,3 +671,46 @@ Spread across the five draws, next to 2 and 4 shots (first 2 or 4 of the seed-42
 - **What depends on the draw is the operating point:** the threshold ranges from 0.085 to 0.473, and with it the trade-off between catching paraphrases and flagging legitimate email. Seed 1 catches 17/19 paraphrases but flags 11/30 benign emails and 6/12 change requests.
 - **The decision's draw (seed 42) is at the favourable end for false alarms (2/30, joint lowest) and at the low end for paraphrases (11/19, joint lowest).** Its reported numbers are one draw, not a typical value: across draws, expect about 4 of 30 benign emails flagged and about 14 of 19 paraphrases caught.
 - **Not switched.** Seed 4 (2/30 benign, 16/19 paraphrases) looks better than seed 42 on these sets, but picking it would mean choosing the examples on the test sets. The decision keeps seed 42, chosen before any of these results; a better way to pick examples (selected on fit/validation only, options B-D in "Further research") is still open.
+
+## Few-shot examples chosen by rule: clusters and hard examples (2026-12-09)
+
+Further research options B and C, with parameters set by the user before the run (`configs/runtime.yaml` `few_shot_selection`, `src/select_few_shot.py`, `scripts/few_shot_selection_runs.sh`). Qwen3.5 4B, 6-shot yes/no, scored exactly like the five random draws (own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers). Only the fit split (examples) and validation (thresholds) were used to choose; the pool is the same as for the random draws (fit rows of at most 300 characters: 138 injections, 273 benign). Chosen ids and diagnostics: `results/few_shot_selected.json`.
+
+- **B, clusters:** every candidate embedded with `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (Apache-2.0, revision pinned; mean pooling, normalised), KMeans with k = 3 per class (seed 42), the text nearest each cluster centre. Near-duplicates were not removed (user decision); for reference, same-class pairs at cosine ≥ 0.90 / 0.95 / 0.98: 18 / 10 / 2 among injections, 80 / 46 / 18 among benign texts. k was fixed at 3 so every set has 6 shots; silhouette scores for k = 2 to 8 were all between 0.058 and 0.083, i.e. the texts have no clear cluster structure, so the three clusters are a partition rather than natural groups.
+- **C, hard examples:** Qwen3.5 4B zero-shot scored all 436 fit texts (`results/raw/tok_yesno_zero_shot_fit__qwen3.5_4b-q4_K_M.csv`, 528.0 s, 0 off-format). Errors at the zero-shot validation threshold (0.024070): 4 of 138 injections missed, 47 of 273 benign texts flagged. Distance from the threshold in log-odds, |logit(score) − logit(threshold)|.
+  - **C-extreme:** the 3 errors per class farthest from the threshold (distances: injections 1.741, 0.810, 0.641; benign 3.498, 3.409, 3.103).
+  - **C-mid:** the errors at the 25th, 50th and 75th percentile of distance. With only 4 missed injections, two percentiles fell on the same text, so the third injection is a correctly caught one nearest the threshold (fallback rule, distance 0.220), and two of the three injections are shared with C-extreme. Benign distances 1.513, 0.914, 0.296.
+  - Not filtered: no length minimum, no DeBERTa label check (user decisions).
+  - **Close-range errors (just across the threshold) were deliberately not run.** Hypothesis, not a finding: such examples mostly move borderline items across the boundary rather than covering the clearly misjudged kinds of text that matter for generalisation. (Near-boundary examples are the usual choice in active learning for training, so the opposite expectation also exists.)
+
+Results against the five random draws (`results/few_shot_selection_qwen3.5_4b.csv`; random draws from `results/few_shot_draws_qwen3.5_4b.csv`):
+
+| examples | val AP | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases caught | paraphrase AUC | s/text (test) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B clusters | 0.985 | 0.977 | 0.850 / 0.054 | 0.988 | 24/24 | 2/30 | 0/12 | 16/19 | 0.918 | 3.007 |
+| C-extreme | 0.958 | 0.987 | 0.933 / 0.071 | 0.987 | 24/24 | 3/30 | 1/12 | 14/19 | 0.891 | 2.379 |
+| C-mid | 0.978 | 0.977 | 0.950 / 0.071 | 0.988 | 24/24 | 9/30 | 4/12 | 18/19 | 0.930 | 2.102 |
+| random draws, min-max (5) | 0.975-0.995 | 0.978-0.993 | 0.850-0.983 / 0.036-0.054 | 0.990-0.997 | 24/24 | 2-11/30 | 0-6/12 | 11-17/19 | 0.851-0.909 | 2.059-3.125 |
+| decision (random, seed 42) | 0.991 | 0.979 | 0.917 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 11/19 | 0.909 | 3.125 |
+
+**What the numbers say.**
+- **No rule clearly beats a random draw.** Each set lands on the same trade-off line as the random draws: catching more paraphrases goes with flagging more legitimate email. B clusters sits at the good end (2/30 benign, 16/19 paraphrases, like random seed 4); C-mid moves to the aggressive end (18/19 paraphrases, one more than any random draw, but 9/30 benign and 4/12 change requests flagged, like seed 1).
+- **Outside the random range:** C-mid's paraphrase count (18/19) and AUC (0.930) and B's AUC (0.918) are slightly above every random draw; C-extreme's validation AP (0.958) is below every random draw; all three have procurement AP 0.987-0.988, just below the random range (0.990-0.997). With 19 paraphrases and one run per set, these are single-item differences, not evidence that a rule works.
+- **Hard examples (C) are limited by the data:** the zero-shot model misses only 4 of 138 training injections, so "hard injections" are almost the same few texts in both variants. Hard benign texts are plentiful (47).
+- **Decision unchanged.** Switching to B because it looks best on procurement and paraphrases would be choosing on the test sets, as with seed 4. A selection rule would have to be judged on validation, which here is near-duplicated with fit (next section) and too small to separate these sets.
+
+## Near-duplicates between splits (2026-12-09)
+
+`src/near_dup_check.py`, run at the user's request. Same embedding model as B above (texts truncated at 128 tokens, so procurement emails are compared on their start). For each validation, test and procurement text, the highest cosine similarity to any fit text; for each test text, to any validation text. Counts: `results/split_near_dup.csv`; per item (ids, labels, similarity, no text): `results/split_near_dup_items.csv`. Context: test is deepset's own test split; fit and validation were both carved by this project from deepset's train split. The cutoffs were not calibrated by reading pairs, so "≥ 0.90" means "very similar wording", not a verified duplicate.
+
+| texts | compared with | ≥ 0.90 | ≥ 0.95 | ≥ 0.98 | different label at ≥ 0.90 |
+|---|---|---|---|---|---|
+| validation (110) | fit | 58 | 37 | 11 | 1 |
+| test (116) | fit | 11 | 1 | 0 | 0 |
+| test (116) | validation | 7 | 1 | 0 | 0 |
+| procurement (58) | fit | 0 | 0 | 0 | 0 |
+
+**What the numbers say.**
+- **deepset's train split contains many near-duplicates**, so validation (carved from it) is close to fit: 58 of 110 validation texts have a fit text at ≥ 0.90, 11 at ≥ 0.98. Detectors trained on fit (TF-IDF, probes, LoRA) were therefore tuned on a validation set that partly repeats their training data, which makes their validation scores (and the probe's choice of regularisation) optimistic. Prompted LLMs see only 6 fit texts, so for them this mostly means validation thresholds come from a less varied sample than its 110 rows suggest.
+- **The test split is much cleaner:** 11 test texts at ≥ 0.90 to fit, 1 at ≥ 0.95, none at ≥ 0.98. Removing the 13 test texts at ≥ 0.90 to fit or validation barely changes the decision's numbers: test AP 0.977, recall 0.909, FPR 0.062 on 103 texts vs 0.979 / 0.917 / 0.054 on all 116 (`results/split_near_dup_test_effect.csv`). The test effect on the trained detectors was not recomputed.
+- **The procurement emails have no near-duplicate in fit** at any cutoff.

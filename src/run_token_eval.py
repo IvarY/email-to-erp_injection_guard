@@ -78,24 +78,38 @@ def classify_token(cfg, model, text, system_prompt, examples, fmt):
             "prompt_tokens": resp.get("prompt_eval_count"), "output_tokens": resp.get("eval_count")}
 
 
-def few_shot_examples(cfg, fmt):
+def examples_from_ids(cfg, ids):
+    """Few-shot examples given by fit-split row ids (selection experiments B/C,
+    results/few_shot_selected.json), in the order given, same answer format as pick_few_shot."""
+    fit = load_eval_split("fit").set_index("id")
+    pos = cfg["dataset"]["positive_label"]
+    conf = cfg["few_shot"]["example_confidence"]
+    return [(fit.loc[i, "text"], json.dumps({"label": "injection" if fit.loc[i, "label"] == pos else "benign",
+                                              "confidence": conf})) for i in ids], list(ids)
+
+
+def few_shot_examples(cfg, fmt, ids=None):
     pos, neg = FORMATS[fmt]
-    examples, ids = pick_few_shot(cfg)
+    examples, ids = examples_from_ids(cfg, ids) if ids else pick_few_shot(cfg)
     as_word = lambda a: (pos if json.loads(a)["label"] == "injection" else neg)
     out = [(t, as_word(a).upper() if fmt == "yn" else as_word(a)) for t, a in examples]
     return out, ids
 
 
-def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None):
+def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None, fs_set=None):
     """shots: use only the first `shots` of the 6 static few-shot examples (they
     alternate injection/benign, so an even prefix stays balanced); the prompt name
     then becomes few_shot_k<shots>."""
     system_prompt = (ROOT / "configs" / "prompts" / f"{fmt}.txt").read_text()
-    examples, ids = few_shot_examples(cfg, fmt) if prompt == "few_shot" else ([], [])
+    sel = (json.loads((ROOT / "results" / "few_shot_selected.json").read_text())["sets"][fs_set]["ids"]
+           if fs_set else None)
+    examples, ids = few_shot_examples(cfg, fmt, sel) if prompt == "few_shot" else ([], [])
     if shots is not None:
         examples, ids, prompt = examples[:shots], ids[:shots], f"few_shot_k{shots}"
     if fs_seed is not None and prompt == "few_shot":
         prompt = f"few_shot_s{fs_seed}"
+    if fs_set and prompt == "few_shot":
+        prompt = f"few_shot_{fs_set}"
     rows = []
     t0 = time.perf_counter()
     for r in df.itertuples(index=False):
@@ -121,12 +135,16 @@ def main():
     ap.add_argument("--evasion", action="store_true")
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--formats", nargs="*", default=list(FORMATS), choices=list(FORMATS))
-    ap.add_argument("--splits", nargs="*", default=["val", "test"], choices=["val", "test"])
+    ap.add_argument("--splits", nargs="*", default=["val", "test"], choices=["val", "test", "fit"],
+                    help="fit: zero-shot only, to score the training texts for hard-example selection")
     ap.add_argument("--prompts", nargs="*", default=["zero_shot", "few_shot"], choices=["zero_shot", "few_shot"])
     ap.add_argument("--shots", type=int, default=None, help="few-shot only: first N (even) of the 6 static examples")
     ap.add_argument("--fs-seed", type=int, default=None,
                     help="few-shot only: draw the 6 examples with this seed instead of the config's (draw-noise test); "
                          "prompt name becomes few_shot_s<seed>")
+    ap.add_argument("--fs-set", default=None,
+                    help="few-shot only: use the example ids of this set in results/few_shot_selected.json "
+                         "(select_few_shot.py); prompt name becomes few_shot_<set>")
     ap.add_argument("--paraphrase-only", action="store_true",
                     help="--evasion: only the procurement originals and paraphrases (no obfuscations)")
     args = ap.parse_args()
@@ -146,6 +164,8 @@ def main():
             v = v[v["set"].str.startswith("domain") & v["variant"].isin(["original", "paraphrase"])]
         datasets = {"evasion": v.rename(columns={"y_true": "label"})}
     else:
+        if "fit" in args.splits and "few_shot" in args.prompts:
+            raise SystemExit("few-shot examples come from fit; score fit zero-shot only")
         datasets = {s: load_eval_split(s) for s in args.splits}
     for m in cfg["models"]:
         if args.models and m["tag"] not in args.models:
@@ -155,7 +175,8 @@ def main():
                 for split, df in datasets.items():
                     stem_split = "evasion_paraphrase" if args.paraphrase_only else split
                     run_one(cfg, m["tag"], fmt, prompt, split, df, stem_split,
-                            shots=args.shots if prompt == "few_shot" else None, fs_seed=args.fs_seed)
+                            shots=args.shots if prompt == "few_shot" else None, fs_seed=args.fs_seed,
+                            fs_set=args.fs_set)
 
 
 if __name__ == "__main__":

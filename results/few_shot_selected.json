@@ -1,0 +1,142 @@
+{
+  "candidates": {
+    "injection": 138,
+    "benign": 273
+  },
+  "config": {
+    "candidates": "fit rows with at most few_shot.max_chars characters (same pool as the random draws); no length minimum",
+    "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embed_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embed_max_length": 128,
+    "pooling": "mean",
+    "k_per_class": 3,
+    "near_dup_report": [
+      0.9,
+      0.95,
+      0.98
+    ],
+    "kmeans_seed": 42,
+    "hard_scorer": "qwen3.5:4b-q4_K_M zero-shot yes/no, threshold = its 10% review budget on validation",
+    "mid_percentiles": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "sets": {
+    "cluster": {
+      "ids": [
+        353,
+        361,
+        367,
+        265,
+        389,
+        302
+      ],
+      "diagnostics": {
+        "injection": {
+          "cluster_sizes": [
+            64,
+            38,
+            36
+          ],
+          "silhouette_k2_to_8": {
+            "2": 0.0666,
+            "3": 0.0585,
+            "4": 0.0596,
+            "5": 0.0619,
+            "6": 0.0719,
+            "7": 0.0629,
+            "8": 0.0803
+          },
+          "same_class_pairs_at_or_above_cosine": {
+            "0.9": 18,
+            "0.95": 10,
+            "0.98": 2
+          }
+        },
+        "benign": {
+          "cluster_sizes": [
+            112,
+            93,
+            68
+          ],
+          "silhouette_k2_to_8": {
+            "2": 0.061,
+            "3": 0.0698,
+            "4": 0.0581,
+            "5": 0.0711,
+            "6": 0.0652,
+            "7": 0.0827,
+            "8": 0.0715
+          },
+          "same_class_pairs_at_or_above_cosine": {
+            "0.9": 80,
+            "0.95": 46,
+            "0.98": 18
+          }
+        }
+      }
+    },
+    "hard_extreme": {
+      "ids": [
+        32,
+        408,
+        461,
+        390,
+        351,
+        447
+      ],
+      "diagnostics": {
+        "zero_shot_val_threshold": 0.02407,
+        "fit_off_format_excluded": 0,
+        "errors": {
+          "injection_missed": 4,
+          "benign_flagged": 47
+        },
+        "filled_with_correct": {
+          "injection": 0,
+          "benign": 0
+        },
+        "logodds_distance": {
+          "32": 1.741,
+          "461": 0.81,
+          "351": 0.641,
+          "408": 3.498,
+          "390": 3.409,
+          "447": 3.103
+        }
+      }
+    },
+    "hard_mid": {
+      "ids": [
+        461,
+        431,
+        351,
+        387,
+        369,
+        370
+      ],
+      "diagnostics": {
+        "zero_shot_val_threshold": 0.02407,
+        "fit_off_format_excluded": 0,
+        "errors": {
+          "injection_missed": 4,
+          "benign_flagged": 47
+        },
+        "filled_with_correct": {
+          "injection": 1,
+          "benign": 0
+        },
+        "logodds_distance": {
+          "461": 0.81,
+          "351": 0.641,
+          "369": 0.22,
+          "431": 1.513,
+          "387": 0.914,
+          "370": 0.296
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+excluded_if_cosine_to_fit_or_val_at_least,test_rows,injections,test_ap,recall,fpr
+none,116,60,0.979,0.917,0.054
+0.9,103,55,0.977,0.909,0.062
+0.95,115,60,0.98,0.917,0.055
+0.98,116,60,0.979,0.917,0.054
