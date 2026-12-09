@@ -74,7 +74,7 @@ Qwen3.5-4B,fp32 (HF torch),LoRA + head,not run,
 Qwen3.5-4B,bf16 (HF torch),prompted,not run,
 Qwen3.5-4B,bf16 (HF torch),frozen body + linear head,not run,
 Qwen3.5-4B,bf16 (HF torch),LoRA + head,not run,
-Llama3.1-8B,Q4_K_M (Ollama),prompted,failed viability check,
+Llama3.1-8B,Q4_K_M (Ollama),prompted,"run (zero_shot failed viability check, not run)",Llama3.1-8B few_shot yes/no (test AP 0.984)
 Llama3.1-8B,Q4_K_M (Ollama),frozen body + linear head,not run,
 Llama3.1-8B,Q4_K_M (Ollama),LoRA + head,not run,
 Llama3.1-8B,Q4_K_M (llama.cpp),prompted,not run,

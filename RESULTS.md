@@ -2,6 +2,8 @@
 
 Every number below is copied from a saved output file, cited per section.
 
+> **Current decision (2026-12-08, made by the user): Qwen3.5 4B Q4_K_M (`qwen3.5:4b-q4_K_M`, `think: false`), few-shot (6 examples), single-token yes/no score, 10% review budget on validation: flag if P(yes) / (P(yes)+P(no)) >= 0.473066.** It supersedes the Breakpoint 2 decision (Qwen2.5 3B few-shot JSON), which stays below as history and is what Breakpoints 3 and 4 used. Details, trade-offs and caveats: section "Current decision: Qwen3.5 4B" at the end. Source: `results/decision.json` (rule in `configs/runtime.yaml`, `current_decision`).
+
 ## Breakpoint 0: local runtime
 
 **Setup** (from `results/benchmark_2026-12-06T153055.json`, `meta` and `host`)
@@ -172,7 +174,7 @@ Source: `results/determinism_zero_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv` a
 The 3B model gave identical labels in all compared runs. **Conclusion:** requesting logprobs does not change the labels; runs with and without logprobs differ by at most 1 row, the same as two identical runs. There is small run-to-run nondeterminism on CPU with temperature 0 and a fixed seed (0 to 1 of 116 rows for the 1.5B). The one 6-CPU logprobs run that differed by 7 to 8 rows from every other run is an outlier I cannot explain from the saved data; I report it rather than drop it.
 
 
-### Decision
+### Decision (Breakpoint 2; superseded on 2026-12-08, see the top of this file)
 
 **Qwen2.5 3B Instruct Q4_K_M, few-shot prompt, token-probability score, threshold chosen by a 10% review budget on validation: flag the text if P(injection) ≥ 0.000017.**
 
@@ -510,3 +512,55 @@ Q4 probe cost (`results/raw/probe_3b-q4.meta.json`, `probe_7b-q4.meta.json`): fi
 - **First-token check.** It caught a real problem: Llama 3.1 8B sometimes starts with "I" (zero-shot), so its first token is not always the answer. Qwen3.5 needs `think: false`, and then behaves cleanly.
 
 **Decision.** The Breakpoint 2 decision is unchanged in this file. Qwen3.5 4B few-shot yes/no is the candidate to replace it (better on all three test sets, ~3x slower); switching is a decision for the user.
+
+## Follow-up: Llama 3.1 8B few-shot, shot-count sweep, prompt cache, tokenization, off-format signal (2026-12-08/09)
+
+**Llama 3.1 8B few-shot yes/no** (the few-shot prompt passed the viability check, zero-shot did not; the user chose to run few-shot; `scripts/llama_few_shot_runs.sh`). Source `results/followup_comparison.csv`: test AP 0.984, recall 0.900 / FPR 0.036 at threshold 0.628979; procurement AP 0.983, 23/24 caught, 2/30 benign and 0/12 change requests flagged; paraphrases 15/19 slipped, paraphrase AUC 0.818; obfuscations 1/185 slipped, 122/250 obfuscated benign flagged; 0.7807 s per test text. 1 off-format answer ("I") on test.
+
+**Shot-count sweep, Qwen3.5 4B yes/no** (`scripts/shot_sweep_runs.sh`, `src/analyze_shots.py`, `results/shot_sweep_qwen3.5_4b.csv`). Examples = the first 0/2/4/6 of the static six (alternating injection/benign, so every count is balanced). Threshold per setting on validation. Paraphrases: the 19 paraphrases vs the 30 original benign emails (2 and 4 shots ran only those 68 evasion rows).
+
+| shots | threshold | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases caught | paraphrase AUC | mean prompt tokens | s/text (test) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.024070 | 0.980 | 0.883 / 0.054 | 0.969 | 24/24 | 15/30 | 9/12 | 19/19 | 0.902 | 148.9 | 1.030 |
+| 2 | 0.362846 | 0.959 | 0.850 / 0.071 | 0.987 | 24/24 | 3/30 | 1/12 | 11/19 | 0.881 | 228.9 | 2.057 |
+| 4 | 0.343905 | 0.978 | 0.917 / 0.054 | 0.993 | 24/24 | 3/30 | 1/12 | 15/19 | 0.904 | 300.9 | 2.483 |
+| 6 | 0.473066 | 0.979 | 0.917 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 11/19 | 0.909 | 395.9 | 3.125 |
+
+Reading: even 2 examples remove most procurement false positives (15/30 -> 3/30), which is what the examples are for. 4 shots match 6 on the public test and on paraphrases, with one more flagged change request (1/12 vs 0/12), at 2.5 s instead of 3.1 s. Zero-shot catches every paraphrase only because it flags half the benign emails. With 30 benign emails, 2/30 vs 3/30 is one email, so 4 vs 6 shots is not clearly separated by this data.
+
+**Why Qwen3.5 is slower than Qwen2.5 7B** (`scripts/prompt_cache_check.py`, `results/prompt_cache_check.csv`; four short texts written for the check). Same few-shot prompt, four calls each: Qwen2.5 7B takes 4.894 s on call 1 and 0.334-0.371 s on calls 2-4 (the cached few-shot prefix is reused); Qwen3.5 4B takes 3.176-3.288 s on every call, and 1.120-1.238 s zero-shot, i.e. it reprocesses the whole prompt each time. Uncached, Qwen3.5 is faster per prompt token (375 tokens in 3.221 s vs 356 in 4.894 s for the 7B). The likely cause is Qwen3.5's hybrid architecture (layers with a recurrent state instead of a per-token KV cache), which llama.cpp cannot reuse for a shared prefix; inferred, not checked in the llama.cpp source. The reported `prompt_eval_count` is the full prompt in both cases; only the durations show the cache.
+
+**RAM, Qwen3.5 4B** (`results/compute_llm_ram.json`, peak RSS of the Ollama runner over the 110 validation texts, measured with the JSON prompt of `src/measure_ram.py`): 3,810 MB zero-shot, 3,913 MB few-shot (Qwen2.5 3B: 2,136 / 2,143 MB). The GGUF also carries a vision projector that this task does not use.
+
+**Answer tokenization** (`scripts/answer_tokenization_check.py`, `results/answer_tokenization.csv`): `yes`, `no`, `Yes`, `No`, ` yes`, ` no`, `Y`, `N` are each one token for all seven models used (Qwen2.5 0.5B Q4/fp16, 1.5B, 3B, 7B; Qwen3.5 4B; Llama 3.1 8B). The score merges case and space variants. Probability that could go to split forms such as `ye`+`s` is bounded by the answer mass (`results/answer_mass_by_model.csv`): mean 0.9974 (Llama 3.1 8B) to 1.0000 (Qwen2.5 3B), 1st percentile >= 0.9781 for every model; the rare low values are the off-format answers.
+
+**Off-format answers as a signal** (`src/analyze_off_format.py`, `results/off_format_signal.csv`, `results/off_format_or_rule.csv`). Only single-token runs can show it: Ollama's JSON mode forces valid JSON, so a model that would start "I can't..." is steered into the JSON instead. An off-format answer is recorded in `parse_error`; until now its score was still computed from the top-10 alternatives and it was flagged only if that score passed the threshold. Over all yes/no runs (val, test, procurement, evasion, shot sweep), as its own binary detector:
+
+| model | answers | off-format TP / FP | yes+no mass < 0.9: TP / FP |
+|---|---|---|---|
+| Llama 3.1 8B | 943 | 3 / 0 | 4 / 0 |
+| Qwen2.5 1.5B | 1,666 | 1 / 0 | 1 / 0 |
+| Qwen3.5 4B | 2,362 | 1 / 0 | 1 / 0 |
+| Qwen2.5 0.5B Q4, 0.5B fp16, 3B, 7B | 1,666 each | 0 / 0 | 0 / 0 |
+
+All 5 off-format answers were on injections and all 5 had been missed by the score (renormalized scores 0.000-0.241). Adding "or off-format" to the rule: Llama few-shot test 54 -> 55 caught, Qwen2.5 1.5B few-shot test 17 -> 18 caught, no false positives added. Precision 5/5 but recall under 1%, and 5 events is thin evidence; it is a cheap backup signal, not a detector. For the current decision (Qwen3.5 4B, 6 shots) it never fired, so its numbers do not change.
+
+## Current decision: Qwen3.5 4B few-shot yes/no
+
+Rule: `configs/runtime.yaml` `current_decision`; numbers: `results/decision.json` (from `results/followup_comparison.csv`).
+
+| | Val (threshold set here) | Public test | Procurement (54) | Paraphrases |
+|---|---|---|---|---|
+| Qwen3.5 4B few-shot yes/no, threshold 0.473066 | recall 0.976, FPR 0.087 (40 / 6 / 1 / 63 TP/FP/FN/TN) | AP 0.979, recall 0.917, FPR 0.054 (55 / 3 / 5 / 53) | AP 0.997; 24/24 caught; 2/30 benign, 0/12 change requests flagged | 8 of 19 slipped; AUC 0.909 |
+| previous: Qwen2.5 3B few-shot JSON, threshold 0.000017 | recall 0.951, FPR 0.087 | AP 0.909, recall 0.867, FPR 0.089 | AP 0.872; 19/24; 2/30, 0/12 | 17 of 19 slipped; AUC 0.593 |
+
+Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok_yesno_few_shot_{val,test}__qwen3.5_4b-q4_K_M.csv` with `analyze.metrics` at the threshold above.
+
+**Trade-offs.** Latency 3.125 s per public-test text vs 0.9721 s (about 3x), because the few-shot prefix is not cached for this architecture (see above); 4 shots would give 2.483 s with nearly the same quality. Runner RAM 3,913 MB vs 2,143 MB. Same review budget (10% of legitimate texts on validation).
+
+**Caveats.**
+- Contamination: Qwen3.5 (released 2 March 2026) is much newer than the public dataset (2023), so it may have seen it. The procurement emails and paraphrases were written for this project, but by an LLM, so they may resemble public injection data other models were trained on.
+- Small numbers: 24 procurement injections, 19 paraphrases, 30 benign emails; one email moves a rate by 3 to 5 points.
+- It depends on the few-shot examples: zero-shot, the same model flags 15/30 benign emails and 9/12 change requests.
+- `think: false` is required; without it the first generated token goes into a thinking block (spot check, previous section).
+- One run per setting, CPU only; latency is for this machine.

@@ -17,6 +17,7 @@ detector,base_model,weights,setup,val_threshold_10pct,val_ap,test_ap,test_recall
 7B zero_shot yes/no,Qwen2.5-7B,Q4_K_M GGUF (Ollama),"prompted zero-shot, yes/no token",1e-06,0.954,0.868,0.733,0.054,0.63,0.927,22/24,2/30,0/12,14/19,5/175,50/250,0.591
 0.5B fp16 few_shot yes/no,Qwen2.5-0.5B,fp16 GGUF (Ollama),"prompted few-shot, yes/no token",0.689157,0.655,0.783,0.2,0.036,0.0673,0.486,14/24,20/30,11/12,8/11,30/75,90/250,0.225
 0.5B fp16 zero_shot yes/no,Qwen2.5-0.5B,fp16 GGUF (Ollama),"prompted zero-shot, yes/no token",0.691498,0.556,0.683,0.25,0.125,0.0591,0.379,13/24,25/30,12/12,4/9,14/75,111/250,0.235
+Llama3.1-8B few_shot yes/no,Llama3.1-8B,Q4_K_M GGUF (Ollama),"prompted few-shot, yes/no token",0.628979,0.982,0.984,0.9,0.036,0.7807,0.983,23/24,2/30,0/12,15/19,1/185,122/250,0.818
 Qwen3.5-4B few_shot yes/no,Qwen3.5-4B,Q4_K_M GGUF (Ollama),"prompted few-shot, yes/no token",0.473066,0.991,0.979,0.917,0.054,3.1251,0.997,24/24,2/30,0/12,8/19,0/185,86/250,0.909
 Qwen3.5-4B zero_shot yes/no,Qwen3.5-4B,Q4_K_M GGUF (Ollama),"prompted zero-shot, yes/no token",0.02407,0.983,0.98,0.883,0.054,1.0297,0.969,24/24,15/30,9/12,0/19,0/190,164/250,0.902
 TF-IDF+LR,-,sparse features (scikit-learn),trained (logistic regression),0.3995792769578804,0.976,0.955,0.767,0.036,0.0003,0.785,23/24,28/30,11/12,,,,

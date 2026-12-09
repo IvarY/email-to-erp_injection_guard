@@ -7,9 +7,11 @@ spaces, case-insensitive):
     yesno: "yes" vs "no"          (prompt configs/prompts/yesno.txt)
     yn:    "y"   vs "n"           (prompt configs/prompts/yn.txt)
 So under the Y/N prompt, an answer "Yes" counts as OFF-FORMAT, not as Y:
-the point is to see whether a format degrades. Off-format generated tokens
-are parse failures (flagged, fail-closed); `answer_mass` = how much of the
-probability the allowed answers held.
+the point is to see whether a format degrades. An off-format generated token
+is recorded in `parse_error`, but the score is still P(yes)/(P(yes)+P(no))
+from the top-10 alternatives; only a row with neither answer in the top 10
+has no score (and is flagged, fail-closed, by the analysis scripts).
+`answer_mass` = how much of the probability the allowed answers held.
 
 Same splits, few-shot examples (answers rewritten to the format) and
 temperature/seed as the JSON runs.
@@ -84,9 +86,14 @@ def few_shot_examples(cfg, fmt):
     return out, ids
 
 
-def run_one(cfg, model, fmt, prompt, split, df, stem_split):
+def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None):
+    """shots: use only the first `shots` of the 6 static few-shot examples (they
+    alternate injection/benign, so an even prefix stays balanced); the prompt name
+    then becomes few_shot_k<shots>."""
     system_prompt = (ROOT / "configs" / "prompts" / f"{fmt}.txt").read_text()
     examples, ids = few_shot_examples(cfg, fmt) if prompt == "few_shot" else ([], [])
+    if shots is not None:
+        examples, ids, prompt = examples[:shots], ids[:shots], f"few_shot_k{shots}"
     rows = []
     t0 = time.perf_counter()
     for r in df.itertuples(index=False):
@@ -113,6 +120,10 @@ def main():
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--formats", nargs="*", default=list(FORMATS), choices=list(FORMATS))
     ap.add_argument("--splits", nargs="*", default=["val", "test"], choices=["val", "test"])
+    ap.add_argument("--prompts", nargs="*", default=["zero_shot", "few_shot"], choices=["zero_shot", "few_shot"])
+    ap.add_argument("--shots", type=int, default=None, help="few-shot only: first N (even) of the 6 static examples")
+    ap.add_argument("--paraphrase-only", action="store_true",
+                    help="--evasion: only the procurement originals and paraphrases (no obfuscations)")
     args = ap.parse_args()
     cfg = copy.deepcopy(load_config())
     cfg["options"]["num_predict"] = 1          # one answer token
@@ -124,6 +135,8 @@ def main():
     elif args.evasion:
         from run_evasion import build_variants
         v, _ = build_variants(require_review=True)
+        if args.paraphrase_only:
+            v = v[v["set"].str.startswith("domain") & v["variant"].isin(["original", "paraphrase"])]
         datasets = {"evasion": v.rename(columns={"y_true": "label"})}
     else:
         datasets = {s: load_eval_split(s) for s in args.splits}
@@ -131,9 +144,11 @@ def main():
         if args.models and m["tag"] not in args.models:
             continue
         for fmt in args.formats:
-            for prompt in ("zero_shot", "few_shot"):
+            for prompt in args.prompts:
                 for split, df in datasets.items():
-                    run_one(cfg, m["tag"], fmt, prompt, split, df, split)
+                    stem_split = "evasion_paraphrase" if args.paraphrase_only else split
+                    run_one(cfg, m["tag"], fmt, prompt, split, df, stem_split,
+                            shots=args.shots if prompt == "few_shot" else None)
 
 
 if __name__ == "__main__":

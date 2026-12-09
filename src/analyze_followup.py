@@ -133,6 +133,15 @@ def main():
         rows.append(row)
     out = pd.DataFrame(rows)
     out.to_csv(ROOT / "results" / "followup_comparison.csv", index=False)
+
+    # the current decision (configs/runtime.yaml, current_decision): its row, plus the rule
+    from ollama_client import load_config
+    dec = load_config()["current_decision"]
+    assert dec["method"] == "review budget" and dec["max_val_fpr"] == 0.10, "table above uses the 10% budget"
+    row = out[out["detector"] == dec["detector"]].iloc[0].to_dict()
+    (ROOT / "results" / "decision.json").write_text(json.dumps(
+        {"decision": dec, "threshold": row["val_threshold_10pct"], "results": row,
+         "source": "results/followup_comparison.csv"}, indent=2, default=float))
     pd.set_option("display.width", 300)
     print(out.to_string(index=False))
 
@@ -151,9 +160,13 @@ def main():
     for g in grid:   # a model that was tried but failed the first-token check (check_viability.py)
         tag = {"Llama3.1-8B": "llama3.1_8b-instruct-q4_K_M", "Qwen3.5-4B": "qwen3.5_4b-q4_K_M"}.get(g["model"])
         f = ROOT / "results" / f"viability_{tag}.json"
-        if tag and g["weights"] == "Q4_K_M (Ollama)" and g["setup"] == "prompted" and f.exists() \
-                and not json.loads(f.read_text())["pass"]:
-            g["status"] = "failed viability check"
+        if tag and g["weights"] == "Q4_K_M (Ollama)" and g["setup"] == "prompted" and f.exists():
+            v = json.loads(f.read_text())
+            failed = [p for p in ("zero_shot", "few_shot") if not v[p]["pass"]]
+            if failed and g["status"] == "not run":
+                g["status"] = "failed viability check"
+            elif failed:
+                g["status"] = f"run ({' and '.join(failed)} failed viability check, not run)"
     grid = pd.DataFrame(grid)
     grid.to_csv(ROOT / "results" / "followup_grid.csv", index=False)
     print(grid.drop(columns="detectors").pivot_table(index=["model", "weights"], columns="setup",

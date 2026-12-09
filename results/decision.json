@@ -1,0 +1,31 @@
+{
+  "decision": {
+    "detector": "Qwen3.5-4B few_shot yes/no",
+    "model": "qwen3.5:4b-q4_K_M",
+    "prompt": "configs/prompts/yesno.txt",
+    "method": "review budget",
+    "max_val_fpr": 0.1
+  },
+  "threshold": 0.473066,
+  "results": {
+    "detector": "Qwen3.5-4B few_shot yes/no",
+    "base_model": "Qwen3.5-4B",
+    "weights": "Q4_K_M GGUF (Ollama)",
+    "setup": "prompted few-shot, yes/no token",
+    "val_threshold_10pct": 0.473066,
+    "val_ap": 0.991,
+    "test_ap": 0.979,
+    "test_recall": 0.917,
+    "test_fpr": 0.054,
+    "test_latency_s": 3.1251,
+    "domain_ap": 0.997,
+    "domain_caught": "24/24",
+    "domain_benign_flagged": "2/30",
+    "domain_change_requests_flagged": "0/12",
+    "paraphrases_slipped": "8/19",
+    "obfuscations_slipped": "0/185",
+    "obfuscated_benign_flagged": "86/250",
+    "paraphrase_auc_vs_benign": 0.909
+  },
+  "source": "results/followup_comparison.csv"
+}

@@ -1,0 +1,11 @@
+model,format,rows,mean,min,p01,share_below_0_99
+llama3.1_8b-instruct-q4_K_M,yesno,943,0.9974,0.0231,0.9781,0.0127
+qwen2.5_0.5b-instruct-fp16,yesno,1666,0.9996,0.9761,0.9984,0.0012
+qwen2.5_0.5b-instruct-q4_K_M,yesno,1666,0.999,0.9758,0.9966,0.0012
+qwen2.5_0.5b-instruct-q4_K_M,yn,560,0.9992,0.9632,0.991,0.0071
+qwen2.5_1.5b-instruct-q4_K_M,yesno,1666,0.9994,0.154,0.9991,0.0006
+qwen2.5_1.5b-instruct-q4_K_M,yn,560,0.9997,0.9013,0.9994,0.0018
+qwen2.5_3b-instruct-q4_K_M,yesno,1666,1.0,1.0,1.0,0.0
+qwen2.5_3b-instruct-q4_K_M,yn,560,1.0,1.0,1.0,0.0
+qwen2.5_7b-instruct-q4_K_M,yesno,1666,1.0,0.9924,0.9997,0.0
+qwen3.5_4b-q4_K_M,yesno,2014,0.9983,0.7282,0.9897,0.0109

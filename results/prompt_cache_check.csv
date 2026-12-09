@@ -1,0 +1,17 @@
+model,prompt,call,prompt_eval_count,prompt_eval_s,total_s,load_s
+qwen2.5:7b-instruct-q4_K_M,few,1,356,4.894,13.752,8.848
+qwen2.5:7b-instruct-q4_K_M,few,2,355,0.334,0.338,0.001
+qwen2.5:7b-instruct-q4_K_M,few,3,355,0.371,0.375,0.001
+qwen2.5:7b-instruct-q4_K_M,few,4,355,0.351,0.357,0.002
+qwen2.5:7b-instruct-q4_K_M,zero,1,119,0.334,0.352,0.001
+qwen2.5:7b-instruct-q4_K_M,zero,2,118,0.334,0.337,0.001
+qwen2.5:7b-instruct-q4_K_M,zero,3,118,0.338,0.341,0.001
+qwen2.5:7b-instruct-q4_K_M,zero,4,118,0.319,0.323,0.001
+qwen3.5:4b-q4_K_M,few,1,375,3.221,9.559,6.334
+qwen3.5:4b-q4_K_M,few,2,374,3.176,3.181,0.001
+qwen3.5:4b-q4_K_M,few,3,374,3.195,3.199,0.001
+qwen3.5:4b-q4_K_M,few,4,374,3.288,3.292,0.001
+qwen3.5:4b-q4_K_M,zero,1,128,1.227,1.296,0.001
+qwen3.5:4b-q4_K_M,zero,2,127,1.12,1.124,0.001
+qwen3.5:4b-q4_K_M,zero,3,127,1.238,1.241,0.001
+qwen3.5:4b-q4_K_M,zero,4,127,1.15,1.153,0.001
