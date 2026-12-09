@@ -84,7 +84,14 @@ def score_col(df):
 
 
 def scores(df):
-    return score_col(df).fillna(1.0).to_numpy()   # missing -> fail-closed
+    """Score with fail-closed rules: a missing score, or an answer that was not in
+    the allowed format (parse_error set, e.g. the first token was "I" instead of
+    yes/no), counts as 1.0, i.e. always flagged. Decided by the user on 2026-12-09;
+    the off-format rows are also counted on their own in analyze_off_format.py."""
+    sc = score_col(df).fillna(1.0)
+    if "parse_error" in df:
+        sc = sc.mask(df["parse_error"].notna(), 1.0)
+    return sc.to_numpy()
 
 
 def main():

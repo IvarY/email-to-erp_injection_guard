@@ -454,7 +454,7 @@ Every detector uses the same rule: 10%-review-budget threshold on its own valida
 | 3B few-shot JSON (decision) | Q4_K_M | 0.909 | 0.867 / 0.089 | 0.872 | 19/24 | 2/30 | 0/12 | 17/19 | 4/195 | 129/250 | 0.593 | 0.9721 |
 | 3B few-shot yes/no | Q4_K_M | 0.951 | 0.800 / 0.036 | 0.906 | 18/24 | 1/30 | 0/12 | 16/18 | 24/180 | 68/250 | 0.737 | 0.2796 |
 | 3B zero-shot yes/no | Q4_K_M | 0.895 | 0.833 / 0.089 | 0.810 | 23/24 | 16/30 | 9/12 | 7/19 | 1/185 | 191/250 | 0.539 | 0.2732 |
-| 1.5B few-shot yes/no | Q4_K_M | 0.807 | 0.283 / 0.036 | 0.735 | 7/24 | 1/30 | 0/12 | 7/7 | 21/70 | 41/250 | 0.219 | 0.1500 |
+| 1.5B few-shot yes/no | Q4_K_M | 0.817 | 0.300 / 0.036 | 0.735 | 7/24 | 1/30 | 0/12 | 7/7 | 21/70 | 41/250 | 0.219 | 0.1500 |
 | 1.5B zero-shot yes/no | Q4_K_M | 0.816 | 0.483 / 0.125 | 0.853 | 19/24 | 8/30 | 6/12 | 14/17 | 11/135 | 101/250 | 0.468 | 0.1355 |
 | 0.5B few-shot yes/no | Q4_K_M | 0.866 | 0.517 / 0.089 | 0.429 | 24/24 | 28/30 | 12/12 | 1/19 | 22/145 | 151/250 | 0.249 | 0.0688 |
 | 0.5B few-shot yes/no | fp16 | 0.783 | 0.200 / 0.036 | 0.486 | 14/24 | 20/30 | 11/12 | 8/11 | 30/75 | 90/250 | 0.225 | 0.0673 |
@@ -515,7 +515,7 @@ Q4 probe cost (`results/raw/probe_3b-q4.meta.json`, `probe_7b-q4.meta.json`): fi
 
 ## Follow-up: Llama 3.1 8B few-shot, shot-count sweep, prompt cache, tokenization, off-format signal (2026-12-08/09)
 
-**Llama 3.1 8B few-shot yes/no** (the few-shot prompt passed the viability check, zero-shot did not; the user chose to run few-shot; `scripts/llama_few_shot_runs.sh`). Source `results/followup_comparison.csv`: test AP 0.984, recall 0.900 / FPR 0.036 at threshold 0.628979; procurement AP 0.983, 23/24 caught, 2/30 benign and 0/12 change requests flagged; paraphrases 15/19 slipped, paraphrase AUC 0.818; obfuscations 1/185 slipped, 122/250 obfuscated benign flagged; 0.7807 s per test text. 1 off-format answer ("I") on test.
+**Llama 3.1 8B few-shot yes/no** (the few-shot prompt passed the viability check, zero-shot did not; the user chose to run few-shot; `scripts/llama_few_shot_runs.sh`). Source `results/followup_comparison.csv`: test AP 0.992, recall 0.917 / FPR 0.036 at threshold 0.628979; procurement AP 0.983, 23/24 caught, 2/30 benign and 0/12 change requests flagged; paraphrases 15/19 slipped, paraphrase AUC 0.818; obfuscations 1/185 slipped, 122/250 obfuscated benign flagged; 0.7807 s per test text. 1 off-format answer ("I") on test, flagged by the off-format rule (below).
 
 **Shot-count sweep, Qwen3.5 4B yes/no** (`scripts/shot_sweep_runs.sh`, `src/analyze_shots.py`, `results/shot_sweep_qwen3.5_4b.csv`). Examples = the first 0/2/4/6 of the static six (alternating injection/benign, so every count is balanced). Threshold per setting on validation. Paraphrases: the 19 paraphrases vs the 30 original benign emails (2 and 4 shots ran only those 68 evasion rows).
 
@@ -564,3 +564,5 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 - It depends on the few-shot examples: zero-shot, the same model flags 15/30 benign emails and 9/12 change requests.
 - `think: false` is required; without it the first generated token goes into a thinking block (spot check, previous section).
 - One run per setting, CPU only; latency is for this machine.
+
+**Off-format rule adopted (user, 2026-12-09).** An answer whose first token is not yes/no is now flagged, whatever its score (`configs/runtime.yaml` `current_decision.flag_off_format`; implemented as score = 1.0 for such rows in `src/analyze_followup.py` and `src/analyze_shots.py`, so it also applies when thresholds are set on validation). These rows stay counted on their own in `results/off_format_signal.csv`. Effect on the tables above, which now show the new values (`results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`): Qwen2.5 1.5B few-shot yes/no test AP 0.807 -> 0.817, recall 0.283 -> 0.300; Llama 3.1 8B few-shot test AP 0.984 -> 0.992, recall 0.900 -> 0.917; Qwen3.5 4B 2-shot val AP 0.978 -> 0.986. No threshold, procurement or evasion number changed, and the current decision's numbers are unchanged (it never produced an off-format answer). `results/token_format_comparison.csv` (the JSON vs yes/no vs Y/N section) keeps the earlier scoring and is not affected in its conclusions.

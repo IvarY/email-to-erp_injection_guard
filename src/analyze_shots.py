@@ -21,7 +21,8 @@ SETTINGS = {0: ("zero_shot", "evasion"), 2: ("few_shot_k2", "evasion_paraphrase"
 
 
 def s(df):
-    return df["p_injection_token"].fillna(1.0).to_numpy()   # missing -> flagged
+    """Missing score or off-format answer -> 1.0 (always flagged), as in analyze_followup.py."""
+    return df["p_injection_token"].fillna(1.0).mask(df["parse_error"].notna(), 1.0).to_numpy()
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
         v, t = pd.read_csv(RAW / f"tok_yesno_{p}_val__{M}.csv"), pd.read_csv(RAW / f"tok_yesno_{p}_test__{M}.csv")
         th = threshold_by_budget(v["y_true"].to_numpy(), s(v), 0.10)
         mt = metrics(t["y_true"].to_numpy(), s(t), th)
-        d = pd.read_csv(RAW / f"tok_yesno_{p}_domain__{M}.csv")[["id", "p_injection_token", "latency_s"]].merge(meta, on="id")
+        d = pd.read_csv(RAW / f"tok_yesno_{p}_domain__{M}.csv")[["id", "p_injection_token", "parse_error", "latency_s"]].merge(meta, on="id")
         y, f = (d["final_label"] == "injection"), s(d) >= th
         ch = d["category"] == "benign_change"
         e = pd.read_csv(RAW / f"tok_yesno_{p}_{ev}__{M}.csv")

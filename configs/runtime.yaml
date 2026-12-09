@@ -95,6 +95,7 @@ current_decision:
   prompt: configs/prompts/yesno.txt
   method: review budget
   max_val_fpr: 0.10
+  flag_off_format: true                  # first token not yes/no (e.g. "I") -> flagged, whatever the score (user, 2026-12-09)
 
 # Breakpoint 4 (b): LoRA fine-tune of a small model as a classifier (CPU).
 lora:
