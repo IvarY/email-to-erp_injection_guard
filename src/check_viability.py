@@ -7,7 +7,8 @@ from run_token_eval.py) and passes if, for each prompt:
   - the yes+no answers hold on average at least 95% of the first-token probability.
 Only a model that passes is run on test, the procurement emails and the evasion set.
 
-Usage: uv run python check_viability.py <ollama tag>   (exit code 0 = pass, 1 = fail)
+Usage: uv run python check_viability.py <ollama tag> [prompt ...]   (exit code 0 = pass, 1 = fail)
+       prompts default to zero_shot few_shot; e.g. few_shot_k4 for the 4-shot run only
 Output: results/viability_<tag>.json
 """
 
@@ -26,7 +27,7 @@ def main():
     model = tag.replace(":", "_")
     res = {"model": tag, "criteria": {"max_off_format_per_prompt": MAX_OFF_FORMAT, "min_mean_answer_mass": MIN_MEAN_MASS}}
     ok = True
-    for prompt in ("zero_shot", "few_shot"):
+    for prompt in (sys.argv[2:] or ["zero_shot", "few_shot"]):
         d = pd.read_csv(ROOT / "results" / "raw" / f"tok_yesno_{prompt}_val__{model}.csv")
         off = int(d["parse_error"].notna().sum())
         mean_mass = round(float(d["answer_mass"].fillna(0).mean()), 4)

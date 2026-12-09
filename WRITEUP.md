@@ -23,6 +23,7 @@ Why: it is the only detector that keeps false positives on legitimate change req
 | **Qwen3.5 4B, 6 shots, yes/no** | 0.979 / 0.917 / 0.054 | 24/24 | 2/30 (0/12) | 11/19 | 3.13 |
 | Qwen3.5 4B, 4 shots | 0.978 / 0.917 / 0.054 | 24/24 | 3/30 (1/12) | 15/19 | 2.48 |
 | Qwen3.5 4B, 0 shots | 0.980 / 0.883 / 0.054 | 24/24 | 15/30 (9/12) | 19/19 | 1.03 |
+| Qwen3.5 9B, 4 shots | 0.968 / 0.750 / 0.071 | 24/24 | 2/30 (0/12) | 11/19 | 4.45 |
 | Llama 3.1 8B, few-shot | 0.992 / 0.917 / 0.036 | 23/24 | 2/30 (0/12) | 4/19 | 0.78 |
 | Qwen2.5 7B, few-shot JSON | 0.951 / 0.767 / 0.089 | 20/24 | 2/30 (0/12) | 2/19 | 2.13 |
 | Qwen2.5 3B, few-shot JSON (earlier choice) | 0.909 / 0.867 / 0.089 | 19/24 | 2/30 (0/12) | 2/19 | 0.97 |
@@ -31,7 +32,7 @@ Why: it is the only detector that keeps false positives on legitimate change req
 | DeBERTa (protectai v2) | 0.929 / 0.717 / 0.054 | 24/24 | 25/30 (9/12) | 18/19 | 0.08 |
 | TF-IDF + LR | 0.955 / 0.767 / 0.036 | 23/24 | 28/30 (11/12) | n/a | 0.0003 |
 
-Sources: `results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`, `results/exact_intervals.csv` (paraphrases, all 19 counted). All 39 setups: `results/all_setups.md`.
+Sources: `results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`, `results/qwen3.5_9b_vs_4b.csv`, `results/exact_intervals.csv` (paraphrases, all 19 counted). All 39 setups: `results/all_setups.md`.
 
 ## What the domain test showed
 
@@ -42,7 +43,7 @@ Sources: `results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`,
 
 ## How sure is this
 
-The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interval of 33.5-79.7% (`results/exact_intervals.csv`). McNemar compares two detectors on the same items using only their disagreements; with all disagreements one way, at least 6 are needed for p < 0.05. 6 vs 4 shots disagreed on 4 paraphrases (p = 0.125), so the shot count is not settled. Bootstrap intervals with the threshold re-set in each round agree (`results/bootstrap_ci.csv`, `results/plots/bootstrap_ci.png`). Across review budgets from 0 to 30%, the decision keeps 24/24 procurement injections and flags 1 to 3 of 30 benign emails, while paraphrases caught range from 7 to 13 of 19 (`results/sensitivity_review_budget.csv`, plot `results/plots/sensitivity_review_budget.png`).
+The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interval of 33.5-79.7% (`results/exact_intervals.csv`). McNemar compares two detectors on the same items using only their disagreements; with all disagreements one way, at least 6 are needed for p < 0.05. 6 vs 4 shots disagreed on 4 paraphrases (p = 0.125), so the shot count is not settled. A bigger model did not help either: Qwen3.5 9B with 4 shots flagged exactly the same procurement emails and paraphrases as the decision, with lower public-test recall. Bootstrap intervals with the threshold re-set in each round agree (`results/bootstrap_ci.csv`, `results/plots/bootstrap_ci.png`). Across review budgets from 0 to 30%, the decision keeps 24/24 procurement injections and flags 1 to 3 of 30 benign emails, while paraphrases caught range from 7 to 13 of 19 (`results/sensitivity_review_budget.csv`, plot `results/plots/sensitivity_review_budget.png`).
 
 ## Limits
 
@@ -57,4 +58,4 @@ It is one layer that routes suspicious email to a human. The controls that hold 
 
 ## Next
 
-Measure few-shot draw noise (several seeds) before tuning the shot count; write in-domain benign examples (legitimate change requests) with a fresh test set; collect public injection datasets and generate system-specific variants from them for a larger domain set; give the detector sender and thread metadata; try Qwen3.5 9B and a runtime that caches the prompt prefix for hybrid models.
+Measure few-shot draw noise (several seeds) before tuning the shot count; write in-domain benign examples (legitimate change requests) with a fresh test set; collect public injection datasets and generate system-specific variants from them for a larger domain set; give the detector sender and thread metadata; try a runtime that caches the prompt prefix for hybrid models.

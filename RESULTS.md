@@ -579,7 +579,7 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
   C. hard examples: the benign fit texts the zero-shot model finds most suspicious and the injections it finds least suspicious;
   D. hand-picked against a checklist written before reading (e.g. instruction override, role-play, exfiltration; plain request, imperative business request, sensitive topic).
 - **Domain-adapted few-shot**: legitimate change requests as benign examples. They would have to be newly written (taking them from the procurement emails would leak test data) and need a fresh procurement test set.
-- **Qwen3.5 9B** (`qwen3.5:9b-q4_K_M`, 5.63 GB model + 0.92 GB vision projector; should fit in 15.6 GB, above the brief's ~8B cap); expected about 2.2x the 4B's latency without prefix caching.
+- **Qwen3.5 9B** (run later with 4 shots, see the last section; original note: `qwen3.5:9b-q4_K_M`, 5.63 GB model + 0.92 GB vision projector; should fit in 15.6 GB, above the brief's ~8B cap); expected about 2.2x the 4B's latency without prefix caching.
 - **Prefix caching for Qwen3.5**: a runtime that can reuse the few-shot prefix for hybrid models, or a shorter prompt (4 shots), to cut the 3.1 s per text.
 - **Provenance input**: give the detector the email's metadata (sender, thread position, attachment origin), not only the text; needs a design decision on which metadata.
 - **In-domain fine-tuning** of a small model (classification head) on real or carefully generated procurement data: the probes show a small frozen model separates the public set almost perfectly, but what it learns depends on the labels.
@@ -612,3 +612,19 @@ Limits: the paired difference only covers resampling of texts, not a different d
 Reading: Qwen3.5 4B (6 shots) is significantly better than the old decision and than Llama 3.1 8B at catching paraphrases (p < 0.05), but 6 vs 4 shots is not distinguishable on these sets. With a one-way split, p = 2 × 0.5^(b+c): 5:0 gives 0.0625 (row above), so at least 6 disagreements all in one direction are needed for p < 0.05. 6 vs 4 shots had only 4.
 
 **Exact (Clopper-Pearson) 95% intervals** for single rates (`results/exact_intervals.csv`): paraphrases caught 11/19 = 0.335-0.797 (6 shots and 2 shots), 15/19 = 0.544-0.939 (4 shots); procurement injections 24/24 = 0.858-1.000; benign emails not flagged 28/30 = 0.779-0.992 (6 shots), 27/30 = 0.735-0.979 (4 shots). Unlike the bootstrap, these do not collapse to a point when a detector gets every item right.
+
+## Further research run: Qwen3.5 9B, 4 shots (2026-12-09)
+
+User-approved exception to the ~8B cap. `qwen3.5:9b-q4_K_M` (digest pinned in `configs/runtime.yaml`, `think: false`), the same 4-shot yes/no setup as the 4B shot sweep, on validation, public test, procurement emails and the 68-row paraphrase set (`scripts/qwen35_9b_runs.sh`). It passed the first-token check on validation first: 0 off-format of 110, mean yes+no mass 0.9955 (`results/viability_qwen3.5_9b-q4_K_M.json`). Run time 1,714.9 s for all four sets (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_k4_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RAM was not recorded.
+
+Source: `results/qwen3.5_9b_vs_4b.csv` (`src/analyze_shots.py`), same scoring as the shot sweep (own 10% review-budget threshold on validation, off-format = flagged).
+
+| setup | threshold | val AP | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases caught | paraphrase AUC | s/text (test) | s/text (procurement) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5 4B, 4 shots | 0.343905 | 0.988 | 0.978 | 0.917 / 0.054 | 0.993 | 24/24 | 3/30 | 1/12 | 15/19 | 0.904 | 2.483 | 3.247 |
+| Qwen3.5 4B, 6 shots (decision) | 0.473066 | 0.991 | 0.979 | 0.917 / 0.054 | 0.997 | 24/24 | 2/30 | 0/12 | 11/19 | 0.909 | 3.125 | 3.327 |
+| Qwen3.5 9B, 4 shots | 0.112992 | 0.966 | 0.968 | 0.750 / 0.071 | 0.987 | 24/24 | 2/30 | 0/12 | 11/19 | 0.789 | 4.452 | 5.628 |
+
+Paired tests (`results/mcnemar.csv`): 9B vs 4B 4-shot on paraphrases, 4B caught 4 the 9B missed and the 9B caught none the 4B missed (p = 0.125); 9B 4-shot vs 4B 6-shot: no disagreements at all on the 24 procurement injections, 30 benign emails or 19 paraphrases.
+
+**What the numbers say.** The bigger model is not better here. On procurement and paraphrases it behaves exactly like the current decision (4B, 6 shots): the same emails flagged and the same paraphrases caught. On the public set it is worse at the 10% budget (recall 0.750 vs 0.917, val AP 0.966 vs 0.988) and its paraphrase ranking is weaker (AUC 0.789 vs 0.904), at 1.4x to 1.8x the latency. One run, one draw of examples; the decision stays the 4B with 6 shots.

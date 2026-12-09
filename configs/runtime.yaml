@@ -21,6 +21,9 @@ models:
   - tag: qwen3.5:4b-q4_K_M                 # follow-up, newer family with a thinking mode (Apache-2.0); yes/no only, if viable
     expected_digest: d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
     think: false                           # Ollama `think` field: answer directly, no thinking block
+  - tag: qwen3.5:9b-q4_K_M                 # further research (user-approved exception to the ~8B cap); 4-shot yes/no only
+    expected_digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90
+    think: false
 
 # Deterministic decoding.
 options:

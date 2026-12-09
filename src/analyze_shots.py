@@ -6,6 +6,8 @@ procurement emails (sensitive requests excluded) and paraphrases (the 19
 hand-checked paraphrases vs the 30 original benign emails), plus latency.
 0 and 6 shots come from the earlier runs (evasion file filtered to the same 68 rows).
 Output: results/shot_sweep_qwen3.5_4b.csv
+Also, if the Qwen3.5 9B 4-shot runs exist (scripts/qwen35_9b_runs.sh): the same metrics for
+9B 4-shot next to 4B 4- and 6-shot -> results/qwen3.5_9b_vs_4b.csv
 """
 
 import pandas as pd
@@ -15,7 +17,7 @@ from analyze import metrics, threshold_by_budget
 from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"
-M = "qwen3.5_4b-q4_K_M"
+M4, M9 = "qwen3.5_4b-q4_K_M", "qwen3.5_9b-q4_K_M"
 SETTINGS = {0: ("zero_shot", "evasion"), 2: ("few_shot_k2", "evasion_paraphrase"),
             4: ("few_shot_k4", "evasion_paraphrase"), 6: ("few_shot", "evasion")}
 
@@ -25,10 +27,8 @@ def s(df):
     return df["p_injection_token"].fillna(1.0).mask(df["parse_error"].notna(), 1.0).to_numpy()
 
 
-def main():
-    meta = pd.read_csv(RAW / "domain__3B_few_shot.csv")[["id", "category", "final_label"]]
-    rows = []
-    for k, (p, ev) in SETTINGS.items():
+def row(M, k, p, ev, meta):
+    if True:
         v, t = pd.read_csv(RAW / f"tok_yesno_{p}_val__{M}.csv"), pd.read_csv(RAW / f"tok_yesno_{p}_test__{M}.csv")
         th = threshold_by_budget(v["y_true"].to_numpy(), s(v), 0.10)
         mt = metrics(t["y_true"].to_numpy(), s(t), th)
@@ -42,8 +42,8 @@ def main():
         para = e[(e["set"] == "domain_injection") & (e["variant"] == "paraphrase")]
         para_c = para[[bool(orig[i]) for i in para["id"]]]
         ben = e[(e["set"] == "domain_benign") & (e["variant"] == "original")]["score"]
-        rows.append({
-            "shots": k, "val_threshold_10pct": th,
+        return {
+            "model": M, "shots": k, "val_threshold_10pct": th,
             "val_ap": round(average_precision_score(v["y_true"], s(v)), 3),
             "test_ap": round(average_precision_score(t["y_true"], s(t)), 3),
             "test_recall": mt["recall"], "test_fpr": mt["fpr"],
@@ -59,11 +59,20 @@ def main():
                                               + pd.read_csv(RAW / f"tok_yesno_{p}_domain__{M}.csv")["parse_error"].notna().sum()),
             "mean_prompt_tokens_test": round(t["prompt_tokens"].mean(), 1),
             "mean_latency_s_test": round(t["latency_s"].mean(), 3),
-            "mean_latency_s_domain": round(d["latency_s"].mean(), 3)})
-    out = pd.DataFrame(rows)
-    out.to_csv(ROOT / "results" / "shot_sweep_qwen3.5_4b.csv", index=False)
+            "mean_latency_s_domain": round(d["latency_s"].mean(), 3)}
+
+
+def main():
+    meta = pd.read_csv(RAW / "domain__3B_few_shot.csv")[["id", "category", "final_label"]]
     pd.set_option("display.width", 300)
+    out = pd.DataFrame([row(M4, k, p, ev, meta) for k, (p, ev) in SETTINGS.items()])
+    out.drop(columns="model").to_csv(ROOT / "results" / "shot_sweep_qwen3.5_4b.csv", index=False)
     print(out.to_string(index=False))
+    if (RAW / f"tok_yesno_few_shot_k4_evasion_paraphrase__{M9}.csv").exists():
+        cmp = pd.DataFrame([row(M4, 4, *SETTINGS[4], meta), row(M4, 6, *SETTINGS[6], meta),
+                            row(M9, 4, *SETTINGS[4], meta)])
+        cmp.to_csv(ROOT / "results" / "qwen3.5_9b_vs_4b.csv", index=False)
+        print(cmp.to_string(index=False))
 
 
 if __name__ == "__main__":

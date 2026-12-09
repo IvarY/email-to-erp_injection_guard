@@ -40,11 +40,15 @@ def clopper_pearson(k, n):
 
 
 def main():
-    det = {**SWEEP, **OTHERS}
+    Q9 = "qwen3.5_9b-q4_K_M"   # further research run (scripts/qwen35_9b_runs.sh)
+    det = {**SWEEP, "Qwen3.5 9B, 4 shots": (f"tok_yesno_few_shot_k4_val__{Q9}.csv", f"tok_yesno_few_shot_k4_domain__{Q9}.csv",
+                                           f"tok_yesno_few_shot_k4_evasion_paraphrase__{Q9}.csv"), **OTHERS}
     F = {n: flags(f) for n, f in det.items()}
-    A = "Qwen3.5 4B, 6 shots"
     rows = []
-    for b_name in ("Qwen3.5 4B, 4 shots", "Qwen3.5 4B, 2 shots", "Qwen2.5 3B few-shot JSON", "Llama 3.1 8B few-shot yes/no"):
+    pairs = [("Qwen3.5 4B, 6 shots", b) for b in ("Qwen3.5 4B, 4 shots", "Qwen3.5 4B, 2 shots",
+                                                    "Qwen2.5 3B few-shot JSON", "Llama 3.1 8B few-shot yes/no")]
+    pairs += [("Qwen3.5 4B, 4 shots", "Qwen3.5 9B, 4 shots"), ("Qwen3.5 4B, 6 shots", "Qwen3.5 9B, 4 shots")]
+    for A, b_name in pairs:
         for m in F[A]:
             a, b = F[A][m], F[b_name][m]
             n10, n01 = int((a & ~b).sum()), int((~a & b).sum())

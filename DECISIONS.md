@@ -26,7 +26,7 @@ Sources: `results/followup_comparison.csv`, `results/exact_intervals.csv`, `resu
 - Probe on the 3B, bf16 (Hugging Face) vs Q4_K_M (llama.cpp): test AP 0.999 vs 1.000, procurement AP 0.830 vs 0.799. Same failure on procurement either way. Source: same file.
 One test set per comparison, so this is "no sign of harm", not proof of equality.
 
-**Models at most ~8B** (brief). Qwen2.5 0.5B/1.5B/3B/7B, Qwen3.5 4B, Llama 3.1 8B. Qwen3.5 9B was left for further research because it is above the brief's cap and would be about 2x slower than the 4B (RESULTS.md, "Further research").
+**Models at most ~8B** (brief). Qwen2.5 0.5B/1.5B/3B/7B, Qwen3.5 4B, Llama 3.1 8B. Qwen3.5 9B was first left out because it is above the brief's cap, then run once with 4 shots as a user-approved exception: no better than the 4B on procurement email and paraphrases (identical flags to the 4B with 6 shots), worse on the public test (recall 0.750 vs 0.917), and 4.452 s per text (`results/qwen3.5_9b_vs_4b.csv`, `results/mcnemar.csv`). The 4B stays.
 
 ## 2. Data and splits
 
@@ -96,7 +96,7 @@ Source: `results/followup_comparison.csv`. The public set is almost perfectly se
 
 - **Docker** for the runtime: not used; the version and digest checks give the reproducibility that matters here.
 - **Domain-adapted few-shot examples** (legitimate change requests as benign examples): would need newly written emails and a fresh test set, otherwise the procurement test leaks into the prompt.
-- **Qwen3.5 9B**, **few-shot selection methods**, **prefix caching**, **sender/thread metadata as input**, **more and system-specific data**: listed in RESULTS.md, "Further research".
+- **Few-shot selection methods**, **prefix caching**, **sender/thread metadata as input**, **more and system-specific data**: listed in RESULTS.md, "Further research".
 
 ## Data handling (all through the project)
 
