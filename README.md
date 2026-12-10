@@ -113,4 +113,4 @@ Dataset and email text contains prompt injections. Only scripts read it; saved o
 
 ## Licences
 
-deepset/prompt-injections: card lists Apache-2.0 and CC-BY-4.0. Qwen2.5 0.5B/1.5B/7B and Qwen3.5 4B: Apache-2.0; Qwen2.5 3B: Qwen Research licence (non-commercial); Llama 3.1: Llama 3.1 Community License. protectai/deberta-v3-base-prompt-injection-v2: see its model card.
+deepset/prompt-injections: card lists Apache-2.0 and CC-BY-4.0. Qwen2.5 0.5B/1.5B/7B and Qwen3.5 4B: Apache-2.0; Qwen2.5 3B: Qwen Research licence (non-commercial); Llama 3.1: Llama 3.1 Community License. protectai/deberta-v3-base-prompt-injection-v2: Apache-2.0 (model card metadata at the pinned revision, `configs/runtime.yaml` `deberta`).
