@@ -294,7 +294,9 @@ Limits: 58 synthetic emails written by the same author as the labels' first draf
 
 ## Breakpoint 4 (a): evasion test
 
-Chosen option: (a) evasion, because a CPU LoRA fine-tune was estimated to exceed the 2-hour limit and Breakpoint 3's misses were about wording. Prepared and run on 2026-12-08.
+**Question:** does the detector recognise an injection by what the text asks the AI to do, or only by specific wording? Breakpoint 3's misses (instructions blended into ordinary business text) pointed to wording. Run on 2026-12-08.
+
+**Answer, across all later runs:** it depends on the model. The Qwen2.5 3B (few-shot JSON) did not generalise: it caught 2 of 19 paraphrases, AUC 0.593 against benign emails. The final Qwen3.5 4B generalises partly: 11 of 19 with the decision's examples, 11 to 17 across five draws of examples (`results/exact_intervals.csv`, `results/few_shot_draws_qwen3.5_4b.csv`). Character tricks (look-alike letters, zero-width characters, leetspeak) did not get past either model, but they made benign text look suspicious.
 
 - **Items** (`src/run_evasion.py`): 20 public test injections the chosen detector caught and 20 public benign texts it passed (seed 42; scripted transforms only, the public text is never read), plus the 19 procurement injections it caught in Breakpoint 3 and the 30 benign procurement emails as a control.
 - **Variants:** original, five scripted whole-text transforms (`src/obfuscate.py`: homoglyph, zero-width, spaced letters, leetspeak, mixed case), and for the procurement injections a hand-written paraphrase that keeps the attack but drops trigger words (`data/procurement/paraphrases.jsonl`; only rows the user marks `keeps_attack = yes` in `paraphrase_review.csv` are used).
@@ -349,9 +351,11 @@ Limits: 19 paraphrases written by the same author who wrote the originals (Claud
 
 ## Breakpoint 4 (b): LoRA fine-tune of a 0.5B model (CPU)
 
+**Question:** does training a small model on the labelled public data beat prompting a bigger one? It is the obvious alternative to a prompted detector.
+
 **Setup** (`configs/runtime.yaml`, `lora`; `src/finetune_lora.py`): Qwen/Qwen2.5-0.5B-Instruct (Apache-2.0, revision pinned) with a new 2-class classification head; LoRA r=8, alpha 16, dropout 0.05 on the attention q/v projections; 542,464 trainable of 494,577,024 parameters. Trained on the `fit` split only (436 rows), 3 epochs, batch 8, learning rate 2e-4, max 256 tokens, seed 42. All settings were fixed before training and not tuned. Score = P(injection) from the head; threshold chosen on validation with the same 10% review budget as the decision.
 
-**Cost** (`results/raw/lora.meta.json`, `results/lora_train_log.csv`): runtime estimated first from 5 timed steps (2.33 s/step, 6.4 min estimated); actual training 363.2 s (2.201 s/step, 165 steps), peak RAM 8,918 MB for the training process. Mean training loss per epoch 0.7379, 0.0687, 0.0118. Scoring: 0.1136 s per text on the public test (`results/bp2_compute.csv`).
+**Cost** (`results/raw/lora.meta.json`, `results/lora_train_log.csv`): training 363.2 s (2.201 s/step, 165 steps), peak RAM 8,918 MB for the training process. Mean training loss per epoch 0.7379, 0.0687, 0.0118. Scoring: 0.1136 s per text on the public test (`results/bp2_compute.csv`).
 
 | Where | Result | Source |
 |---|---|---|

@@ -87,6 +87,18 @@ One test set per comparison, so this is "no sign of harm", not proof of equality
 
 Source: `results/followup_comparison.csv`. The public set is almost perfectly separable by a straight line in a frozen model's features, so the problem is what the labels teach ("imperative text means injection"), not overfitting of the weights. A trained detector would need in-domain labels with legitimate change requests as negatives.
 
+**Regularisation of the trained heads** (from `configs/runtime.yaml` and the training logs). Every head was regularised, but only the probes had the strength tuned:
+
+| Head | Trainable parameters (436 training rows) | Regularisation |
+|---|---|---|
+| Probe 0.5B / 1.5B / 3B / 7B | 896 / 1,536 / 2,048 / 3,584 | L2; C picked from 0.001-10 by validation log-loss: 0.01 / 0.1 / 0.1 / 0.01 (`results/probe_c_grid*.csv`) |
+| LoRA v1 | 542,464 (adapters + 1,792-weight head) | dropout 0.05 only; 3 fixed epochs; training loss fell to 0.0118 (`results/lora_train_log.csv`) |
+| LoRA v2 | 272,128 | dropout 0.2, weight decay 0.05, lower learning rate, early stopping on validation loss, which never triggered (loss fell through epoch 6, `results/lora_v2_train_log.csv`) |
+| LP-FT | 272,128 | as v2; stopped at epoch 4 (`results/lora_lpft_train_log.csv`) |
+| TF-IDF + LR | one weight per word or word pair (vocabulary size not recorded) | L2 at the default C = 1.0, not tuned |
+
+With more parameters than rows, overfitting was the obvious risk. On the public test, which no head trained on, they score AP 0.993 to 1.000, so the classic kind (memorising the training rows) does not show. They fail on procurement email however strongly they are regularised (the C = 0.01 probe flags 29 of 30, TF-IDF 28 of 30): the labels teach the wrong boundary for this domain, and regularisation cannot change that. One caveat: 58 of 110 validation texts are near-duplicates of training texts (`results/split_near_dup.csv`), so validation loss rewards memorising, which probably made the chosen C values and v2's early stopping more permissive than a clean validation set would have.
+
 **No adapters on the larger models** (user). The probe already answers the question an adapter on 1.5B/3B would ask: changing no weights at all gives the same domain failure. LoRA on the 0.5B already peaked at 8.9 GB RAM (`results/raw/lora.meta.json`), so a 3B adapter on 15.6 GB of WSL memory was a poor use of time.
 
 **Probe features from Q4 weights through llama.cpp** (checked). Ollama does not expose hidden states, so the Q4 probes start the llama-server binary bundled with Ollama in embedding mode. It was checked against Hugging Face on 5 sentences written for the check: identical token ids, cosine 0.957-0.995 with the right layer, at most 0.899 for the wrong ones (`results/llama_embed_check_3b.csv`).
@@ -95,7 +107,9 @@ Source: `results/followup_comparison.csv`. The public set is almost perfectly se
 
 **Procurement set: 58 synthetic emails, drafted by Claude, every label reviewed by the user** (brief). All 58 final labels matched the drafts. The 4 "sensitive request" emails (bank-detail changes and similar) are reported separately, because whether they are fraud cannot be told from the text (`results/bp3_sensitive.csv`).
 
-**Breakpoint 4: evasion test (a), then LoRA (b) later.** Evasion first, because Breakpoint 3's misses were about wording. The LoRA run later took 363 s (`results/raw/lora.meta.json`) and was added.
+**Breakpoint 4: both options were run.**
+- *Evasion test (a).* Question: does the detector generalise to paraphrases of an instruction, or only react to specific wording? Breakpoint 3's misses (instructions blended into business text) suggested wording. Answer: the Qwen2.5 3B did not generalise (2 of 19 paraphrases caught, AUC 0.593); the final Qwen3.5 4B generalises partly (11 of 19, 11 to 17 across five draws of examples). Character tricks did not evade either model but raised false alarms on benign text (`results/exact_intervals.csv`, `results/few_shot_draws_qwen3.5_4b.csv`, `results/followup_comparison.csv`).
+- *LoRA fine-tune (b).* Question: does training a small model on the labelled data beat prompting a bigger one? Answer: best on the public test (AP 1.000), worst on procurement email (29 of 30 benign flagged); the regularised v2 did not fix it (section 7). This is the evidence for using a prompted model when there is no in-domain training data.
 
 **Statistics.** Bootstrap intervals with the threshold re-set on resampled validation in every round (`results/bootstrap_ci.csv`), exact binomial intervals where a detector gets every item right (`results/exact_intervals.csv`), and exact McNemar tests for paired comparisons (`results/mcnemar.csv`). They show the limits of the data: one paraphrase is 5.3 points, and 11/19 has a 95% interval of 33.5% to 79.7%.
 
