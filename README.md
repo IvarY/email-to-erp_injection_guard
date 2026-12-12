@@ -73,6 +73,7 @@ bash ../scripts/qwen35_9b_runs.sh      # Qwen3.5 9B, 4 shots (needs: ollama pull
 bash ../scripts/qwen35_9b_6shot_runs.sh # Qwen3.5 9B, 6 shots
 bash ../scripts/few_shot_draws_runs.sh  # 4 new draws of the 6 examples (Qwen3.5 4B)
 bash ../scripts/few_shot_selection_runs.sh  # examples chosen by clusters / hard examples
+bash ../scripts/repeatability_runs.sh   # the decision re-run twice -> results/raw/repeats/ (--tag)
 uv run python ../scripts/prompt_cache_check.py
 uv run python ../scripts/answer_tokenization_check.py
 
@@ -86,6 +87,7 @@ uv run python near_dup_check.py        # near-duplicates between splits -> resul
 uv run python make_master_table.py     # results/all_setups.md/.csv
 uv run python plot_sensitivity.py      # sensitivity + bootstrap intervals, plots
 uv run python mcnemar.py               # McNemar tests + exact intervals
+uv run python repeatability.py         # repeats vs original -> results/repeatability_qwen3.5_4b*.csv
 ```
 
 Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fixed; stage 3 repeats its remaining steps.
@@ -97,7 +99,7 @@ Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fix
 - `src/`: run scripts (`run_*.py`, `baselines.py`, `probe.py`, `finetune_lora.py`), analysis scripts (`analyze*.py`, `plot_sensitivity.py`, `mcnemar.py`, `make_master_table.py`), and helpers (`ollama_client.py`, `llama_embed.py`, `metrics.py`, `obfuscate.py`).
 - `scripts/`: shell scripts that run each batch of model runs in order, plus two small checks.
 - `data/procurement/`: the synthetic emails, labels (reviewed by the user), paraphrases and their review. The public dataset is downloaded to `data/` and not committed.
-- `results/`: summary CSVs and JSON; `results/raw/`: one CSV per run (ids, scores, labels, latency; no text) with a `.meta.json` (versions, digests, settings, CPU count); `results/plots/`.
+- `results/`: summary CSVs and JSON; `results/raw/`: one CSV per run (ids, scores, labels, latency; no text) with a `.meta.json` (versions, digests, settings, CPU count); `results/raw/repeats/`: repeats of a run, saved under a tag so the original is never overwritten; `results/plots/`.
 - `models/`, `logs/`: trained adapters and run logs, not committed.
 
 ## Reproducibility
@@ -105,7 +107,7 @@ Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fix
 Every run records the Ollama version, model digests, CPU count and settings, and fails if the Ollama version or a model digest differs from `configs/runtime.yaml`. Decoding uses temperature 0 and seed 42; splits, few-shot examples (the same 6 ids in every few-shot run), transforms, training and the bootstrap use fixed seeds. The runtime is not containerised (no Docker).
 
 - **Every reported number can be rebuilt from saved files** with the analysis scripts above, without calling a model.
-- **Re-running a model is close to, but not always bit-identical with, the saved run.** Multithreaded floating-point arithmetic on CPU is not exactly repeatable even at temperature 0: the 3B gave identical labels in every repeat, the 1.5B differed on 0 to 1 of 116 (`results/determinism_*.csv`). Results may also shift with another Ollama version, CPU or thread count.
+- **Re-running a model is close to, but not always bit-identical with, the saved run**, even at temperature 0 with a fixed seed on the same machine. The decision detector (Qwen3.5 4B, 6-shot yes/no) was re-run twice: one repeat matched the saved validation, test and procurement scores exactly, the other shifted every validation and test score (mean absolute difference 0.013, max 0.149) and moved 2 of 69 benign validation texts above the threshold; no test, procurement or paraphrase flag changed in either repeat (`results/repeatability_qwen3.5_4b.csv`, `results/repeatability_qwen3.5_4b_metrics.csv`). Qwen2.5 zero-shot JSON on test: the 3B gave identical labels in the 2 comparisons made; the 1.5B differed on 0 to 1 of 116 labels in 5 comparisons and on 7 in one 6-CPU run that I cannot explain (`results/determinism_*.csv`). Results may also shift with another Ollama version, CPU or thread count.
 
 ## Data handling
 

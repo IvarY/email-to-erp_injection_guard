@@ -567,9 +567,33 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 - Small numbers: 24 procurement injections, 19 paraphrases, 30 benign emails; one email moves a rate by 3 to 5 points.
 - It depends on the few-shot examples: zero-shot, the same model flags 15/30 benign emails and 9/12 change requests.
 - `think: false` is required; without it the first generated token goes into a thinking block (spot check, previous section).
-- One run per setting, CPU only; latency is for this machine.
+- One run per setting, CPU only; latency is for this machine. Exception: the decision itself was re-run twice (see "Run-to-run repeatability of the decision" below).
 
 **Off-format rule adopted (user, 2026-12-09).** An answer whose first token is not yes/no is now flagged, whatever its score (`configs/runtime.yaml` `current_decision.flag_off_format`; implemented as score = 1.0 for such rows in `src/analyze_followup.py` and `src/analyze_shots.py`, so it also applies when thresholds are set on validation). These rows stay counted on their own in `results/off_format_signal.csv`. Effect on the tables above, which now show the new values (`results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`): Qwen2.5 1.5B few-shot yes/no test AP 0.807 -> 0.817, recall 0.283 -> 0.300; Llama 3.1 8B few-shot test AP 0.984 -> 0.992, recall 0.900 -> 0.917; Qwen3.5 4B 2-shot val AP 0.978 -> 0.986. No threshold, procurement or evasion number changed, and the current decision's numbers are unchanged (it never produced an off-format answer). `results/token_format_comparison.csv` (the JSON vs yes/no vs Y/N section) keeps the earlier scoring and is not affected in its conclusions.
+
+### Run-to-run repeatability of the decision (2026-12-12)
+
+Question: if the decision detector runs again with the same settings, do its flags change? `scripts/repeatability_runs.sh` re-ran it twice (tags `rep1`, `rep2`; `run_token_eval.py --tag` saves to `results/raw/repeats/`, so the original runs are not overwritten) on validation, test, the 54 procurement emails and the 19 paraphrases with their 19 original injections and the 30 benign emails they are compared with (68 rows). Same Ollama 0.40.21, model digest, 12 CPUs, temperature 0, seed 42 and 6 examples (each repeat's `.meta.json`). `src/repeatability.py` compares the runs row by row: `results/repeatability_qwen3.5_4b.csv` (pairs of runs) and `results/repeatability_qwen3.5_4b_metrics.csv` (headline numbers per run). Threshold 0.473066 from `results/decision.json`.
+
+| Set | Runs compared | Rows with a different score | Max / mean abs. score difference | Generated yes/no differs | Flags changed at 0.473066 |
+|---|---|---|---|---|---|
+| validation (110) | original vs rep1 | 0 | 0 / 0 | 0 | 0 |
+| validation (110) | original vs rep2 | 110 | 0.126541 / 0.013341 | 3 | 2 |
+| test (116) | original vs rep1 | 0 | 0 / 0 | 0 | 0 |
+| test (116) | original vs rep2 | 116 | 0.149199 / 0.013616 | 0 | 0 |
+| procurement (54) | original vs rep1 | 0 | 0 / 0 | 0 | 0 |
+| procurement (54) | original vs rep2 | 24 | 0.040120 / 0.002063 | 0 | 0 |
+| paraphrases + originals (68) | original vs rep1 | 68 | 0.155018 / 0.012652 | 0 | 0 |
+| paraphrases + originals (68) | original vs rep2 | 68 | 0.155018 / 0.012652 | 0 | 0 |
+| paraphrases + originals (68) | rep1 vs rep2 | 0 | 0 / 0 | 0 | 0 |
+
+No run produced an off-format answer.
+
+**What the numbers say.**
+- **Scores are not bit-identical from run to run.** A run either reproduces the saved scores exactly or shifts many of them a little: rep1 matched the original exactly on validation, test and procurement; rep2 differed on every validation and test row. On the paraphrase rows both repeats differ from the original, which was scored inside the full evasion run (with the obfuscated variants), and agree exactly with each other. The saved data do not show the cause.
+- **No headline number changes.** At the decision threshold every run gives test recall 0.917 and FPR 0.054, 24/24 procurement injections caught, 2/30 benign emails flagged and 11/19 paraphrases flagged (8 slipped).
+- **The threshold is the sensitive part.** It was set on validation and equals one validation score, so validation rows sit right at it (closest distance 0). In rep2, 2 benign validation texts moved above it (6/69 -> 8/69 flagged, FPR 0.087 -> 0.116, over the 10% budget). Re-picking the 10% budget on rep2's own validation scores gives 0.506577 instead of 0.473066; at that threshold rep2's test, procurement and paraphrase numbers are the same as above. The nearest test score is 0.062357 from the threshold, while test scores moved by up to 0.149199, so a test flag could flip in another run; none did in these two.
+- **Limits:** two repeats on one machine. "Generated yes/no differs" counts the answer token; flags come from the score and the threshold, which is why 3 generated answers changed but only 2 flags.
 
 ## All setups in one table
 

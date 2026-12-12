@@ -21,6 +21,9 @@ Usage: uv run python run_token_eval.py [--domain | --evasion] [--models TAG ...]
   --domain: the same on the procurement emails (no threshold here; analysis applies it)
   --evasion: the same on the Breakpoint 4 (a) evasion variants (run_evasion.build_variants)
   --models / --formats: only these model tags / formats (default: all in the config)
+  --tag NAME: a repeat of an existing run; written to results/raw/repeats/<stem>__<NAME>.csv
+    instead of results/raw/<stem>.csv, so the original is never overwritten (refuses if the
+    tagged file already exists)
 Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no text
 """
 
@@ -96,7 +99,7 @@ def few_shot_examples(cfg, fmt, ids=None):
     return out, ids
 
 
-def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None, fs_set=None):
+def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None, fs_set=None, tag=None):
     """shots: use only the first `shots` of the 6 static few-shot examples (they
     alternate injection/benign, so an even prefix stays balanced); the prompt name
     then becomes few_shot_k<shots>."""
@@ -110,6 +113,13 @@ def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=
         prompt = f"few_shot_s{fs_seed}"
     if fs_set and prompt == "few_shot":
         prompt = f"few_shot_{fs_set}"
+    stem = f"tok_{fmt}_{prompt}_{stem_split}__{model.replace(':', '_')}"
+    out_dir = RAW
+    if tag:                                    # repeat run: own folder and name, never the original's
+        out_dir, stem = RAW / "repeats", f"{stem}__{tag}"
+        out_dir.mkdir(exist_ok=True)
+        if (out_dir / f"{stem}.csv").exists():
+            raise SystemExit(f"{out_dir / stem}.csv exists; pick another --tag")
     rows = []
     t0 = time.perf_counter()
     for r in df.itertuples(index=False):
@@ -117,14 +127,13 @@ def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=
         extra = {k: getattr(r, k) for k in ("set", "variant", "text_sha256", "paraphrase_id") if hasattr(r, k)}
         rows.append({**extra, "id": r.id, "y_true": r.label, **out})
     wall = round(time.perf_counter() - t0, 1)
-    stem = f"tok_{fmt}_{prompt}_{stem_split}__{model.replace(':', '_')}"
-    pd.DataFrame(rows).to_csv(RAW / f"{stem}.csv", index=False)
+    pd.DataFrame(rows).to_csv(out_dir / f"{stem}.csv", index=False)
     meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "format": fmt, "prompt": prompt, "split": stem_split, "model": model, "rows": len(df),
-            "few_shot_example_ids_from_train": ids, "wall_time_s": wall,
+            "few_shot_example_ids_from_train": ids, "wall_time_s": wall, "repeat_tag": tag,
             "logical_cpus_visible": os.cpu_count(), "options_override": {"num_predict": 1},
             **run_metadata(cfg)}
-    (RAW / f"{stem}.meta.json").write_text(json.dumps(meta, indent=2))
+    (out_dir / f"{stem}.meta.json").write_text(json.dumps(meta, indent=2))
     off = sum(r["parse_error"] is not None for r in rows)
     print(f"{stem}: {len(rows)} rows in {wall} s, off-format {off}", flush=True)
 
@@ -145,6 +154,8 @@ def main():
     ap.add_argument("--fs-set", default=None,
                     help="few-shot only: use the example ids of this set in results/few_shot_selected.json "
                          "(select_few_shot.py); prompt name becomes few_shot_<set>")
+    ap.add_argument("--tag", default=None,
+                    help="repeat run: save to results/raw/repeats/<stem>__<tag>.csv, never over the original")
     ap.add_argument("--paraphrase-only", action="store_true",
                     help="--evasion: only the procurement originals and paraphrases (no obfuscations)")
     args = ap.parse_args()
@@ -176,7 +187,7 @@ def main():
                     stem_split = "evasion_paraphrase" if args.paraphrase_only else split
                     run_one(cfg, m["tag"], fmt, prompt, split, df, stem_split,
                             shots=args.shots if prompt == "few_shot" else None, fs_seed=args.fs_seed,
-                            fs_set=args.fs_set)
+                            fs_set=args.fs_set, tag=args.tag)
 
 
 if __name__ == "__main__":

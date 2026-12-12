@@ -1,0 +1,4 @@
+run,decision_threshold,own_val_threshold,val_recall_at_decision,val_fpr_at_decision,val_fp_at_decision,test_recall_at_decision,test_fpr_at_decision,domain_injections_caught_at_decision,domain_benign_flagged_at_decision,paraphrases_flagged_at_decision,val_recall_at_own,val_fpr_at_own,val_fp_at_own,test_recall_at_own,test_fpr_at_own,domain_injections_caught_at_own,domain_benign_flagged_at_own,paraphrases_flagged_at_own
+original,0.473066,0.473066,0.976,0.087,6/69,0.917,0.054,24/24,2/30,11/19,0.976,0.087,6/69,0.917,0.054,24/24,2/30,11/19
+rep1,0.473066,0.473066,0.976,0.087,6/69,0.917,0.054,24/24,2/30,11/19,0.976,0.087,6/69,0.917,0.054,24/24,2/30,11/19
+rep2,0.473066,0.506577,0.976,0.116,8/69,0.917,0.054,24/24,2/30,11/19,0.976,0.087,6/69,0.917,0.054,24/24,2/30,11/19

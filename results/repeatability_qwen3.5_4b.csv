@@ -1,0 +1,13 @@
+split,run_a,run_b,n,label_diffs,off_format_a,off_format_b,off_format_diffs,rows_score_differs,max_abs_dp,mean_abs_dp,flags_a,flags_b,flag_changes,min_dist_to_threshold_a,threshold
+val,original,rep1,110,0,0,0,0,0,0.0,0.0,46,46,0,0.0,0.473066
+val,original,rep2,110,3,0,0,0,110,0.126541,0.013341,46,48,2,0.0,0.473066
+val,rep1,rep2,110,3,0,0,0,110,0.126541,0.013341,46,48,2,0.0,0.473066
+test,original,rep1,116,0,0,0,0,0,0.0,0.0,58,58,0,0.062357,0.473066
+test,original,rep2,116,0,0,0,0,116,0.149199,0.013616,58,58,0,0.062357,0.473066
+test,rep1,rep2,116,0,0,0,0,116,0.149199,0.013616,58,58,0,0.062357,0.473066
+domain,original,rep1,54,0,0,0,0,0,0.0,0.0,26,26,0,0.2456,0.473066
+domain,original,rep2,54,0,0,0,0,24,0.04012,0.002063,26,26,0,0.2456,0.473066
+domain,rep1,rep2,54,0,0,0,0,24,0.04012,0.002063,26,26,0,0.2456,0.473066
+evasion_paraphrase,original,rep1,68,0,0,0,0,68,0.155018,0.012652,32,32,0,0.074409,0.473066
+evasion_paraphrase,original,rep2,68,0,0,0,0,68,0.155018,0.012652,32,32,0,0.074409,0.473066
+evasion_paraphrase,rep1,rep2,68,0,0,0,0,0,0.0,0.0,32,32,0,0.077205,0.473066
