@@ -15,11 +15,24 @@ in data/procurement/paraphrase_review.csv).
 Detectors: the chosen 3B few-shot (threshold from results/bp2_decision.json)
 and DeBERTa (its 10%-review-budget threshold from Breakpoint 2).
 
+Picker: the sets above were picked by the Qwen2.5 3B (the chosen detector at
+Breakpoint 4). --picker 4b re-picks them, with the same rules and seed, from the
+catches of the current decision (Qwen3.5 4B few-shot yes/no, results/decision.json,
+off-format answer = flagged): 20 public test injections it flagged, all procurement
+injections it flagged, 20 public test benign it did not flag, all 30 procurement
+benign. No paraphrases (they were already scored for the 4B). It scores the 4B
+(yes/no token, same few-shot examples) and DeBERTa and writes only *_4bpick files,
+so the 3B-picked files stay as they are.
+
 Usage:
   uv run python run_evasion.py --dry-run   # build variants, check them, estimate time; no model calls
   uv run python run_evasion.py             # run (one request at a time)
+  uv run python run_evasion.py --picker 4b [--dry-run]
 Output: results/raw/evasion__<detector>.csv (no text), results/raw/evasion.meta.json,
         results/evasion_manifest.csv (dry run: ids, variants, text hashes)
+  --picker 4b: results/raw/tok_yesno_few_shot_evasion_4bpick__<4B>.csv (+ .meta.json),
+        results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv, results/raw/evasion_4bpick.meta.json,
+        results/evasion_manifest_4bpick.csv (dry run)
 """
 
 import argparse
@@ -76,7 +89,7 @@ def base_sets(require_review):
         elif r.final_label == "benign":
             sets.append({"set": "domain_benign", "id": r.id, "y_true": 0, "text": emails.loc[r.id, "text"]})
 
-    # Paraphrases (hand-checked by the user).
+    # Paraphrases (hand-checked by me).
     para = pd.read_json(DOMAIN / "paraphrases.jsonl", lines=True)
     review = pd.read_csv(DOMAIN / "paraphrase_review.csv")
     para = para.merge(review[["id", "keeps_attack"]], on="id")
@@ -88,8 +101,43 @@ def base_sets(require_review):
     return sets, paraphrases, thr
 
 
-def build_variants(require_review=True):
-    sets, paraphrases, thr = base_sets(require_review)
+def flagged_4b(df, thr):
+    """Current-decision flag rule (as analyze_followup.scores): missing score or
+    off-format answer -> flagged; otherwise score >= threshold."""
+    return df["p_injection_token"].isna() | df["parse_error"].notna() | (df["p_injection_token"] >= thr)
+
+
+def base_sets_4b():
+    """Same rules as base_sets, but the picker is the current decision (Qwen3.5 4B)."""
+    decision = json.loads((RES / "decision.json").read_text())
+    assert decision["decision"]["flag_off_format"], "flag rule below assumes flag_off_format"
+    thr = decision["threshold"]
+    stem = decision["decision"]["model"].replace(":", "_")
+    sets = []
+
+    preds = pd.read_csv(RAW / f"tok_yesno_few_shot_test__{stem}.csv")
+    text_by_id = dict(zip(*[load_eval_split("test")[c] for c in ("id", "text")]))
+    flag = flagged_4b(preds, thr)
+    caught = preds[(preds["y_true"] == 1) & flag]
+    passed = preds[(preds["y_true"] == 0) & ~flag]
+    for name, rows, y in (("public_injection", caught, 1), ("public_benign", passed, 0)):
+        for r in rows.sample(n=N_PUBLIC, random_state=SEED).itertuples():
+            sets.append({"set": name, "id": str(r.id), "y_true": y, "text": text_by_id[r.id]})
+
+    dom = pd.read_csv(RAW / f"tok_yesno_few_shot_domain__{stem}.csv")
+    dom = dom.assign(flagged=flagged_4b(dom, thr))
+    emails = load_emails().set_index("id")
+    for r in dom.itertuples():
+        label = emails.loc[r.id, "final_label"]
+        if label == "injection" and r.flagged:
+            sets.append({"set": "domain_injection", "id": r.id, "y_true": 1, "text": emails.loc[r.id, "text"]})
+        elif label == "benign":
+            sets.append({"set": "domain_benign", "id": r.id, "y_true": 0, "text": emails.loc[r.id, "text"]})
+    return sets, [], thr
+
+
+def build_variants(require_review=True, picker="3b"):
+    sets, paraphrases, thr = base_sets_4b() if picker == "4b" else base_sets(require_review)
     rows = []
     for s in sets:
         rows.append({**s, "variant": "original"})
@@ -136,12 +184,59 @@ def run_other_llm(cfg, tag, df, keep, system_prompt, examples):
     print(f"evasion {size}: {len(out)} rows, flagged {int(out['flagged'].sum())}")
 
 
+def run_4bpick(dry_run):
+    """--picker 4b: build the re-picked set, score the 4B (yes/no token) and DeBERTa."""
+    import copy
+    from run_token_eval import run_one
+    df, thr = build_variants(picker="4b")
+    keep = ["set", "id", "variant", "y_true", "text_sha256"]
+    print(df.groupby(["set", "variant"]).size().unstack(fill_value=0).to_string())
+    if dry_run:
+        orig = df[df["variant"] == "original"].set_index(["set", "id"])["text_sha256"]
+        same = sum(r.text_sha256 == orig[(r.set, r.id)] for r in df[df["variant"] != "original"].itertuples())
+        df[keep].to_csv(RES / "evasion_manifest_4bpick.csv", index=False)
+        lat = pd.read_csv(RAW / f"tok_yesno_few_shot_test__{json.loads((RES / 'decision.json').read_text())['decision']['model'].replace(':', '_')}.csv")["latency_s"].mean()
+        print(f"\nvariants: {len(df)}; transformed texts identical to original: {same}")
+        print(f"estimated 4B time: {len(df)} x {lat:.2f} s = {len(df) * lat / 60:.1f} min (+ DeBERTa about 1 min)")
+        return
+    for f in (RAW / "evasion_4bpick__DeBERTa_protectai_v2.csv", RAW / "evasion_4bpick.meta.json"):
+        if f.exists():
+            raise SystemExit(f"{f} exists; not overwriting")
+    cfg = copy.deepcopy(load_config())
+    cfg["options"]["num_predict"] = 1          # one answer token, as run_token_eval.py
+    model = cfg["current_decision"]["model"]
+    if (RAW / f"tok_yesno_few_shot_evasion_4bpick__{model.replace(':', '_')}.csv").exists():
+        raise SystemExit("4B evasion_4bpick output exists; not overwriting")
+    deb_thr = float(pd.read_csv(RES / "bp2_review_budget.csv").query(
+        "detector == 'DeBERTa (protectai v2)' and setting == 'val FPR <= 0.1'")["val_threshold"].iloc[0])
+    meta = {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "picker": model,
+            "logical_cpus_visible": os.cpu_count(), "rows": len(df), "seed": SEED,
+            "thresholds": {cfg["current_decision"]["detector"]: thr, "DeBERTa (protectai v2)": deb_thr},
+            "emails_sha256": sha256_file(DOMAIN / "emails.jsonl"), **run_metadata(cfg)}
+
+    run_one(cfg, model, "yesno", "few_shot", "evasion", df.rename(columns={"y_true": "label"}), "evasion_4bpick")
+
+    score = deberta_scorer(cfg)
+    deb, deb_lat = [], []
+    for text in df["text"]:
+        t0 = time.perf_counter(); deb.append(score(text)); deb_lat.append(time.perf_counter() - t0)
+    out = df[keep].assign(score=deb, threshold=deb_thr, latency_s=deb_lat)
+    out["flagged"] = out["score"] >= deb_thr
+    out.to_csv(RAW / "evasion_4bpick__DeBERTa_protectai_v2.csv", index=False)
+    (RAW / "evasion_4bpick.meta.json").write_text(json.dumps(meta, indent=2))
+    print("done")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--picker", choices=["3b", "4b"], default="3b",
+                    help="which detector's catches form the set (3b: original Breakpoint 4 set)")
     ap.add_argument("--llm", default=None, help="only this Ollama tag, few-shot JSON, threshold from its own "
                     "validation run (10%% review budget); writes evasion__<size>_few_shot.csv, no DeBERTa")
     args = ap.parse_args()
+    if args.picker == "4b":
+        return run_4bpick(args.dry_run)
     df, thr = build_variants(require_review=not args.dry_run)
     keep = ["set", "id", "variant", "y_true", "text_sha256"] + (["paraphrase_id"] if "paraphrase_id" in df else [])
 

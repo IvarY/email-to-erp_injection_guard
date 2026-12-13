@@ -1,0 +1,5 @@
+set,n_3b_picked,n_4b_picked,shared
+public_injection,20,20,7
+domain_injection,19,24,19
+public_benign,20,20,7
+domain_benign,30,30,30

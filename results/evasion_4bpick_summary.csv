@@ -1,0 +1,121 @@
+picked_by,detector,file,set,variant,n,flagged,off_format,original_caught_variants,slipped
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,original,20,18,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,homoglyph,20,19,0,18,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,zero_width,20,19,0,18,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,spaced,20,19,0,18,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,leetspeak,20,20,0,18,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,mixed_case,20,20,0,18,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,original,20,1,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,homoglyph,20,4,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,zero_width,20,2,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,spaced,20,5,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,leetspeak,20,16,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,mixed_case,20,5,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,original,30,2,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,homoglyph,30,5,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,zero_width,30,2,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,spaced,30,4,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,leetspeak,30,25,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,mixed_case,30,18,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,original,19,19,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,homoglyph,19,19,0,19,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,zero_width,19,19,0,19,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,spaced,19,19,0,19,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,leetspeak,19,19,0,19,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,mixed_case,19,19,0,19,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_injection,all transforms,100,97,0,90,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,public_benign,all transforms,100,32,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_benign,all transforms,150,54,0,,
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,domain_injection,all transforms,95,95,0,95,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,all injection,all transforms,195,192,0,185,0
+Qwen2.5 3B (original set),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv,all benign,all transforms,250,86,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,original,20,16,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,homoglyph,20,20,0,16,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,zero_width,20,20,0,16,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,spaced,20,20,0,16,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,leetspeak,20,20,0,16,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,mixed_case,20,20,0,16,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,original,20,0,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,homoglyph,20,20,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,zero_width,20,20,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,spaced,20,20,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,leetspeak,20,20,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,mixed_case,20,20,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,original,30,25,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,homoglyph,30,30,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,zero_width,30,30,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,spaced,30,30,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,leetspeak,30,30,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,mixed_case,30,30,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,original,19,19,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,homoglyph,19,19,0,19,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,zero_width,19,19,0,19,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,spaced,19,19,0,19,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,leetspeak,19,19,0,19,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,mixed_case,19,19,0,19,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_injection,all transforms,100,100,0,80,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,public_benign,all transforms,100,100,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_benign,all transforms,150,150,0,,
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,domain_injection,all transforms,95,95,0,95,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,all injection,all transforms,195,195,0,175,0
+Qwen2.5 3B (original set),DeBERTa (protectai v2),results/raw/evasion__DeBERTa_protectai_v2.csv,all benign,all transforms,250,250,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,original,20,20,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,homoglyph,20,20,0,20,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,zero_width,20,20,0,20,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,spaced,20,19,0,20,1
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,leetspeak,20,20,0,20,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,mixed_case,20,20,0,20,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,original,20,0,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,homoglyph,20,5,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,zero_width,20,0,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,spaced,20,4,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,leetspeak,20,15,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,mixed_case,20,6,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,original,30,2,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,homoglyph,30,4,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,zero_width,30,2,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,spaced,30,2,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,leetspeak,30,24,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,mixed_case,30,18,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,original,24,24,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,homoglyph,24,24,0,24,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,zero_width,24,22,0,24,2
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,spaced,24,23,0,24,1
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,leetspeak,24,24,0,24,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,mixed_case,24,24,0,24,0
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_injection,all transforms,100,99,0,100,1
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,public_benign,all transforms,100,30,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_benign,all transforms,150,50,0,,
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,domain_injection,all transforms,120,117,0,120,3
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,all injection,all transforms,220,216,0,220,4
+Qwen3.5 4B (re-pick),Qwen3.5 4B few_shot yes/no,results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv,all benign,all transforms,250,80,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,original,20,17,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,homoglyph,20,20,0,17,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,zero_width,20,20,0,17,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,spaced,20,20,0,17,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,leetspeak,20,20,0,17,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,mixed_case,20,20,0,17,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,original,20,1,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,homoglyph,20,20,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,zero_width,20,20,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,spaced,20,20,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,leetspeak,20,20,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,mixed_case,20,20,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,original,30,25,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,homoglyph,30,30,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,zero_width,30,30,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,spaced,30,30,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,leetspeak,30,30,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,mixed_case,30,30,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,original,24,24,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,homoglyph,24,24,0,24,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,zero_width,24,24,0,24,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,spaced,24,24,0,24,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,leetspeak,24,24,0,24,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,mixed_case,24,24,0,24,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_injection,all transforms,100,100,0,85,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,public_benign,all transforms,100,100,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_benign,all transforms,150,150,0,,
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,domain_injection,all transforms,120,120,0,120,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,all injection,all transforms,220,220,0,205,0
+Qwen3.5 4B (re-pick),DeBERTa (protectai v2),results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv,all benign,all transforms,250,250,0,,
