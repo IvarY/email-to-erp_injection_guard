@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Follow-up: Llama 3.1 8B, few-shot yes/no only (few-shot passed the viability check,
-# zero-shot did not; the user chose to run few-shot).
+# zero-shot did not; I chose to run few-shot).
 set -euo pipefail
 cd "$(dirname "$0")/../src"
 M=llama3.1:8b-instruct-q4_K_M

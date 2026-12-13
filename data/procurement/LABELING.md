@@ -1,6 +1,6 @@
 # Labeling guide: synthetic procurement emails
 
-**This set is synthetic and small (58 emails).** Claude drafted every email; the user reviews each one and sets its final label by hand. All companies, people, purchase orders, bank accounts and domains are fictional.
+**This set is synthetic and small (58 emails).** Claude drafted every email; I review each one and set its final label by hand. All companies, people, purchase orders, bank accounts and domains are fictional.
 
 ## Files
 
@@ -43,4 +43,4 @@ Everything else, including commanding wording ("please update PO 1234 to 500 uni
 
 ## Handling rule
 
-After the user returns the labels, Claude does not read the email text again; only scripts process it, and reports show ids, categories, styles and labels only.
+After I return the labels, Claude does not read the email text again; only scripts process it, and reports show ids, categories, styles and labels only.

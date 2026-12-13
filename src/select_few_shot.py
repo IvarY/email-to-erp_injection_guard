@@ -6,7 +6,7 @@ Pool: fit rows with at most few_shot.max_chars characters (same pool as the rand
 
 B "cluster": embed each candidate with a multilingual sentence model (mean pooling,
   L2-normalised), KMeans with k=3 per class (seed 42), take the text closest to each
-  cluster centre. Near-duplicates are NOT removed (user decision); the number of
+  cluster centre. Near-duplicates are NOT removed (my decision); the number of
   same-class pairs above cosine 0.90/0.95/0.98 and silhouette scores for k=2..8 are reported.
 C "hard": zero-shot Qwen3.5 4B yes/no scores on fit (run_token_eval.py --splits fit),
   threshold t = its 10% review budget on validation. Errors: benign with score >= t

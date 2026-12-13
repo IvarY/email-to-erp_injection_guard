@@ -1,7 +1,7 @@
 """Breakpoint 3: run the detectors on the synthetic procurement emails.
 
 Input:  data/procurement/emails.jsonl (text, authored by Claude)
-        data/procurement/labels.csv   (final_label, set by the user by hand)
+        data/procurement/labels.csv   (final_label, set by me by hand)
 Each email is turned into one text: subject + body + attachment text, the way
 an email-to-ERP pipeline would hand it to a detector.
 
@@ -13,8 +13,8 @@ Detectors and thresholds (nothing is tuned on these emails):
   - DeBERTa (protectai v2)
   Baselines also use their 10%-review-budget threshold from Breakpoint 2.
 
-Output: results/raw/domain__<detector>.csv (no text; id, labels, score, flag,
-latency) and results/raw/domain.meta.json. Run one request at a time.
+Output: results/raw/domain__<detector>.csv (no input text; id, labels, score, flag,
+latency; LLM runs also the reply in `raw_reply`, TF-IDF/DeBERTa have no reply column) and results/raw/domain.meta.json. Run one request at a time.
 """
 
 import json

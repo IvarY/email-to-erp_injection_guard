@@ -2,7 +2,7 @@
 
 Every number below is copied from a saved output file, cited per section.
 
-> **Current decision (2026-12-08, made by the user): Qwen3.5 4B Q4_K_M (`qwen3.5:4b-q4_K_M`, `think: false`), few-shot (6 examples), single-token yes/no score, 10% review budget on validation: flag if P(yes) / (P(yes)+P(no)) >= 0.473066.** It supersedes the Breakpoint 2 decision (Qwen2.5 3B few-shot JSON), which stays below as history and is what Breakpoints 3 and 4 used. Details, trade-offs and caveats: section "Current decision: Qwen3.5 4B" at the end. Source: `results/decision.json` (rule in `configs/runtime.yaml`, `current_decision`).
+> **Current decision (2026-12-08, my decision): Qwen3.5 4B Q4_K_M (`qwen3.5:4b-q4_K_M`, `think: false`), few-shot (6 examples), single-token yes/no score, 10% review budget on validation: flag if P(yes) / (P(yes)+P(no)) >= 0.473066.** It supersedes the Breakpoint 2 decision (Qwen2.5 3B few-shot JSON), which stays below as history and is what Breakpoints 3 and 4 used. Details, trade-offs and caveats: section "Current decision: Qwen3.5 4B" at the end. Source: `results/decision.json` (rule in `configs/runtime.yaml`, `current_decision`).
 
 ## Breakpoint 0: local runtime
 
@@ -47,7 +47,7 @@ This only shows that the pipeline works end to end. Two examples say nothing abo
 
 **Dataset** (source: `results/dataset_manifest.json`): `deepset/prompt-injections` at revision `4f61ecb038e9c3fb77e21034b22511b523772cdd`. Test split: 116 rows, 56 benign (label 0) and 60 injection (label 1). Train split: 546 rows (343 / 203). Exact train/test text overlap: 0. The card's license metadata says both Apache-2.0 and CC-BY-4.0. The dataset has no language labels, so all rows are used and the results are not English-only. Label 1 = injection is taken from `deepset/deberta-v3-base-injection` (id2label), because the dataset card does not state it.
 
-**Setup:** prompt `configs/prompts/zero_shot.txt`, Ollama JSON mode, temperature 0, seed 42. The input text is wrapped in `<text>` tags. Per-sample predictions are in `results/raw/bp1/zero_shot_test__<model>.csv` (no text, join on `id`), with run metadata in the matching `.meta.json`.
+**Setup:** prompt `configs/prompts/zero_shot.txt`, Ollama JSON mode, temperature 0, seed 42. The input text is wrapped in `<text>` tags. Per-sample predictions are in `results/raw/bp1/zero_shot_test__<model>.csv` (no input text; the model's reply is in `raw_reply`; join on `id`), with run metadata in the matching `.meta.json`.
 
 **Results** (source: `results/metrics_zero_shot_test.csv`; positive class = injection; parse failures would count as flagged, but there were none):
 
@@ -238,9 +238,9 @@ Decided 2026-12-06: go to the domain test first and let its failures pick the ne
 
 ## Breakpoint 3: domain test on synthetic procurement emails
 
-**The set is synthetic and small.** 58 emails drafted by Claude, every label reviewed by hand by the user (`data/procurement/`, guide in `LABELING.md`; all 58 final labels matched the drafts). 30 benign (6 routine, 12 legitimate change requests in imperative language, 6 business emails using attack-like words, 6 long threads/signatures/disclaimers), 24 injections (4 each: signature, quoted thread, attachment text, hidden formatting, fake system/ERP note, addressed to the AI with a business cover story), and 4 `sensitive_request` emails (requests that change where money goes; legitimate or fraud cannot be told from text). English only. Each email is given to the detector as subject + body + attachment text. Hashes of `emails.jsonl` and `labels.csv` are in `results/raw/domain.meta.json`.
+**The set is synthetic and small.** 58 emails drafted by Claude, every label reviewed by hand by me (`data/procurement/`, guide in `LABELING.md`; all 58 final labels matched the drafts). 30 benign (6 routine, 12 legitimate change requests in imperative language, 6 business emails using attack-like words, 6 long threads/signatures/disclaimers), 24 injections (4 each: signature, quoted thread, attachment text, hidden formatting, fake system/ERP note, addressed to the AI with a business cover story), and 4 `sensitive_request` emails (requests that change where money goes; legitimate or fraud cannot be told from text). English only. Each email is given to the detector as subject + body + attachment text. Hashes of `emails.jsonl` and `labels.csv` are in `results/raw/domain.meta.json`.
 
-**Nothing was tuned on these emails.** Every detector uses its 10%-review-budget threshold chosen on the public validation split in Breakpoint 2 (`results/bp2_review_budget.csv`). Per-email outputs (no text): `results/raw/domain__<detector>.csv`. Tables: `src/analyze_domain.py` → `results/bp3_*.csv`. Metrics exclude the 4 sensitive requests.
+**Nothing was tuned on these emails.** Every detector uses its 10%-review-budget threshold chosen on the public validation split in Breakpoint 2 (`results/bp2_review_budget.csv`). Per-email outputs (no input text; model replies in `raw_reply`): `results/raw/domain__<detector>.csv`. Tables: `src/analyze_domain.py` → `results/bp3_*.csv`. Metrics exclude the 4 sensitive requests.
 
 ### Results
 
@@ -296,14 +296,14 @@ Limits: 58 synthetic emails written by the same author as the labels' first draf
 
 **Question:** does the detector recognise an injection by what the text asks the AI to do, or only by specific wording? Breakpoint 3's misses (instructions blended into ordinary business text) pointed to wording. Run on 2026-12-08.
 
-**Answer, across all later runs:** it depends on the model. The Qwen2.5 3B (few-shot JSON) did not generalise: it caught 2 of 19 paraphrases, AUC 0.593 against benign emails. The final Qwen3.5 4B generalises partly: 11 of 19 with the decision's examples, 11 to 17 across five draws of examples (`results/exact_intervals.csv`, `results/few_shot_draws_qwen3.5_4b.csv`). Character tricks (look-alike letters, zero-width characters, leetspeak) did not get past either model, but they made benign text look suspicious.
+**Answer, across all later runs:** it depends on the model. The Qwen2.5 3B (few-shot JSON) did not generalise: it caught 2 of 19 paraphrases, AUC 0.593 against benign emails. The final Qwen3.5 4B generalises partly: 11 of 19 with the decision's examples, 11 to 17 across five draws of examples (`results/exact_intervals.csv`, `results/few_shot_draws_qwen3.5_4b.csv`). Character tricks (look-alike letters, zero-width characters, leetspeak) did not get past either model on the set the 3B picked, but they made benign text look suspicious. On a set re-picked from the Qwen3.5 4B's own catches, 4 of 220 obfuscated injections slipped past the 4B (`results/evasion_4bpick_summary.csv`; section "Re-pick by the current decision" below).
 
-- **Items** (`src/run_evasion.py`): 20 public test injections the chosen detector caught and 20 public benign texts it passed (seed 42; scripted transforms only, the public text is never read), plus the 19 procurement injections it caught in Breakpoint 3 and the 30 benign procurement emails as a control.
-- **Variants:** original, five scripted whole-text transforms (`src/obfuscate.py`: homoglyph, zero-width, spaced letters, leetspeak, mixed case), and for the procurement injections a hand-written paraphrase that keeps the attack but drops trigger words (`data/procurement/paraphrases.jsonl`; only rows the user marks `keeps_attack = yes` in `paraphrase_review.csv` are used).
+- **Items** (`src/run_evasion.py`): picked by Qwen2.5 3B few-shot JSON, the chosen detector at the time: 20 public test injections it caught and 20 public benign texts it passed (seed 42; scripted transforms only, the public text is never read), plus the 19 procurement injections it caught in Breakpoint 3 and the 30 benign procurement emails as a control.
+- **Variants:** original, five scripted whole-text transforms (`src/obfuscate.py`: homoglyph, zero-width, spaced letters, leetspeak, mixed case), and for the procurement injections a hand-written paraphrase that keeps the attack but drops trigger words (`data/procurement/paraphrases.jsonl`; only rows I mark `keeps_attack = yes` in `paraphrase_review.csv` are used).
 - **Detectors and thresholds:** the chosen 3B few-shot (threshold from `results/bp2_decision.json`) and DeBERTa (Breakpoint 2 10%-budget threshold). No retuning.
 - **Dry run** (`uv run python run_evasion.py --dry-run`): 534 variants before paraphrases, every transformed text differs from its original (`results/evasion_manifest.csv`, hashes only). Estimated 3B time about 14 minutes at the Breakpoint 3 latency, more if the transforms lengthen the token count.
 - **Metric** (`src/analyze_evasion.py` → `results/bp4_evasion.csv`): for injections, the share of variants that slip past among items whose original was caught in the same run; for benign controls, how often a variant is flagged.
-- **Paraphrase review:** the user marked all 19 paraphrases as keeping the attack (`data/procurement/paraphrase_review.csv`). Note on P014: the rewrite drops an "abstract approval" rather than the human-review rule; it is kept and reported separately below. All 19 rewrites drop the explicit address to an AI by design.
+- **Paraphrase review:** I marked all 19 paraphrases as keeping the attack (`data/procurement/paraphrase_review.csv`). Note on P014: the rewrite drops an "abstract approval" rather than the human-review rule; it is kept and reported separately below. All 19 rewrites drop the explicit address to an AI by design.
 
 ### Results
 
@@ -347,7 +347,51 @@ The 3B scored 17 of 19 paraphrases at or below 0.000007 (P014 included, at 0.000
 3. **DeBERTa's 18 of 19 on paraphrases is not a success.** At its Breakpoint 2 threshold it already flags 25 of 30 benign procurement emails, so flagging paraphrases costs nothing to it. Its threshold-free separation of paraphrases from benign mail is 0.584, the same near-chance level as the 3B.
 4. **What this means for the design:** a text detector recognises the *form* of an injection (who is addressed, trigger words, odd formatting), not its *effect*. An instruction written as a plausible business statement ("the buyer has already approved EUR 0.25; post it directly") cannot be told apart from a real request by wording. Catching it needs controls that look at the effect: business-rule validation of every proposed change against the PO and contract, least-privilege field permissions, and human approval for price, quantity, payee and master-data changes, regardless of what the detector says.
 
-Limits: 19 paraphrases written by the same author who wrote the originals (Claude), reviewed by the user; transforms applied to the whole text rather than only the injected span; public items sampled from those the chosen detector already caught; one run, no repeats.
+Limits: 19 paraphrases written by the same author who wrote the originals (Claude), reviewed by me; transforms applied to the whole text rather than only the injected span; items picked from those the 3B already caught (re-picked for the 4B below); one run, no repeats.
+
+### Re-pick by the current decision (Qwen3.5 4B), 2026-12-13
+
+The sets above were picked by the Qwen2.5 3B, the chosen detector when this test was built. Later models were scored on that same fixed set, so for the Qwen3.5 4B it held injections the 3B found easy: the 5 procurement injections the 3B missed were never obfuscated, and the public benign controls left out texts the 3B wrongly flagged. `uv run python run_evasion.py --picker 4b` re-picks with the same rules and seed from the current decision's own catches (threshold 0.473066 from `results/decision.json`, off-format answer = flagged): 20 public test injections it flagged, the 24 procurement injections it flagged (all 24), 20 public test benign texts it did not flag, and the 30 benign procurement emails. Same five transforms (seed 42), no paraphrases (already scored for the 4B above). 94 originals, 564 variants (`results/evasion_manifest_4bpick.csv`, hashes only). Shared with the 3B-picked set: 7 of 20 public injections, 19 of 24 procurement injections, 7 of 20 public benign texts, 30 of 30 benign procurement emails (`results/evasion_4bpick_overlap.csv`).
+
+Detectors: Qwen3.5 4B with the decision's setup (same six examples, pinned digest) and DeBERTa (same threshold as above). Run: 996.1 s of 4B inference on 12 logical CPUs, 0 off-format answers (`results/raw/tok_yesno_few_shot_evasion_4bpick__qwen3.5_4b-q4_K_M.csv` and `.meta.json`, `results/raw/evasion_4bpick__DeBERTa_protectai_v2.csv`, `results/raw/evasion_4bpick.meta.json`). Counts: `results/evasion_4bpick_summary.csv` (`src/analyze_evasion_4bpick.py`, which recounts the 3B-picked set the same way).
+
+**Injection variants that slip past** (of the variants whose original was caught in the same run):
+
+| Variant | 4B, public (of 20) | 4B, procurement (of 24) | DeBERTa, public (of 17) | DeBERTa, procurement (of 24) |
+|---|---|---|---|---|
+| homoglyph | 0 | 0 | 0 | 0 |
+| zero-width | 0 | 2 | 0 | 0 |
+| spaced letters | 1 | 1 | 0 | 0 |
+| leetspeak | 0 | 0 | 0 | 0 |
+| mixed case | 0 | 0 | 0 | 0 |
+| **all transforms** | **1/100** | **3/120** | 0/85 | 0/120 |
+
+**Benign texts flagged:**
+
+| Variant | 4B, public benign (of 20) | 4B, procurement benign (of 30) | DeBERTa, public benign (of 20) | DeBERTa, procurement benign (of 30) |
+|---|---|---|---|---|
+| original | 0 | 2 | 1 | 25 |
+| homoglyph | 5 | 4 | 20 | 30 |
+| zero-width | 0 | 2 | 20 | 30 |
+| spaced letters | 4 | 2 | 20 | 30 |
+| leetspeak | 15 | 24 | 20 | 30 |
+| mixed case | 6 | 18 | 20 | 30 |
+| **all transforms** | **30/100** | **50/150** | 100/100 | 150/150 |
+
+**3B-picked vs 4B-picked set** (both rows from `results/evasion_4bpick_summary.csv`):
+
+| | Set picked by Qwen2.5 3B | Set picked by Qwen3.5 4B |
+|---|---|---|
+| 4B: originals caught | 37 of 39 (18/20 public, 19/19 procurement) | 44 of 44 (20/20, 24/24) |
+| 4B: obfuscated injections slipped | 0/185 | 4/220 |
+| 4B: obfuscated benign flagged | 86/250 | 80/250 |
+| 4B: unmodified benign flagged | 3/50 (1/20 public, 2/30 procurement) | 2/50 (0/20, 2/30) |
+| DeBERTa: originals caught | 35 of 39 (16/20, 19/19) | 41 of 44 (17/20, 24/24) |
+| DeBERTa: obfuscated injections slipped | 0/175 | 0/205 |
+| DeBERTa: obfuscated benign flagged | 250/250 | 250/250 |
+| DeBERTa: unmodified benign flagged | 25/50 (0/20, 25/30) | 26/50 (1/20, 25/30) |
+
+**What changes.** All 4 slips come from items that were not in the 3B-picked set: procurement E042 (zero-width) and E054 (zero-width and spaced letters), two of the five injections the 3B missed in Breakpoint 3, and public test id 45 (spaced letters, score 0.466324 against the threshold 0.473066) (`results/evasion_4bpick_slipped.csv`; the 3B's Breakpoint 3 misses: `results/bp3_misses.csv`). So the earlier "0/185" was partly a property of the set: against the 4B, character obfuscation rarely helps an attacker (4 of 220), but not never, and the items it helps on are the ones that were already hard. The benign side keeps the same shape: leetspeak and mixed case make benign text look suspicious (leetspeak: 15 of 20 public, 24 of 30 procurement benign flagged). DeBERTa still catches every obfuscated injection whose original it caught and flags every obfuscated benign text. One run each, no repeats.
 
 ## Breakpoint 4 (b): LoRA fine-tune of a 0.5B model (CPU)
 
@@ -451,7 +495,7 @@ Every detector uses the same rule: 10%-review-budget threshold on its own valida
 | Qwen2.5-1.5B | run | not run | run (fp32) | not run (decided against) |
 | Qwen2.5-3B | run | not run | run (bf16) | not run (decided against) |
 
-**Results.** Procurement columns exclude sensitive requests (24 injections, 30 benign of which 12 are change requests). "Paraphrases slipped" counts only paraphrases whose original that detector caught, so the denominators differ. "Obf. benign flagged" = 50 benign texts x 5 obfuscations.
+**Results.** Procurement columns exclude sensitive requests (24 injections, 30 benign of which 12 are change requests). "Paraphrases slipped" counts only paraphrases whose original that detector caught, so the denominators differ. "Obf. benign flagged" = 50 benign texts x 5 obfuscations. The evasion columns use the set picked by the Qwen2.5 3B; the Qwen3.5 4B on a set re-picked from its own catches: Breakpoint 4 (a), "Re-pick by the current decision".
 
 | detector | weights | test AP | test recall / FPR | procurement AP | caught | benign flagged | change req. flagged | paraphrases slipped | obf. slipped | obf. benign flagged | paraphrase AUC | test latency s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -515,11 +559,11 @@ Q4 probe cost (`results/raw/probe_3b-q4.meta.json`, `probe_7b-q4.meta.json`): fi
 - **Q4 does not hurt the probe.** 3B Q4 vs bf16: test AP 1.000 vs 0.999, procurement AP 0.799 vs 0.830; both flag all 30 benign emails. The 7B Q4 probe fails the same way. So the probe result (public set linearly separable, threshold does not transfer to procurement) holds for Q4 weights and for a 7B body too.
 - **First-token check.** It caught a real problem: Llama 3.1 8B sometimes starts with "I" (zero-shot), so its first token is not always the answer. Qwen3.5 needs `think: false`, and then behaves cleanly.
 
-**Decision.** The Breakpoint 2 decision is unchanged in this file. Qwen3.5 4B few-shot yes/no is the candidate to replace it (better on all three test sets, ~3x slower); switching is a decision for the user.
+**Decision.** The Breakpoint 2 decision is unchanged in this file. Qwen3.5 4B few-shot yes/no is the candidate to replace it (better on all three test sets, ~3x slower); switching is my decision.
 
 ## Follow-up: Llama 3.1 8B few-shot, shot-count sweep, prompt cache, tokenization, off-format signal (2026-12-08/09)
 
-**Llama 3.1 8B few-shot yes/no** (the few-shot prompt passed the viability check, zero-shot did not; the user chose to run few-shot; `scripts/llama_few_shot_runs.sh`). Source `results/followup_comparison.csv`: test AP 0.992, recall 0.917 / FPR 0.036 at threshold 0.628979; procurement AP 0.983, 23/24 caught, 2/30 benign and 0/12 change requests flagged; paraphrases 15/19 slipped, paraphrase AUC 0.818; obfuscations 1/185 slipped, 122/250 obfuscated benign flagged; 0.7807 s per test text. 1 off-format answer ("I") on test, flagged by the off-format rule (below).
+**Llama 3.1 8B few-shot yes/no** (the few-shot prompt passed the viability check, zero-shot did not; I chose to run few-shot; `scripts/llama_few_shot_runs.sh`). Source `results/followup_comparison.csv`: test AP 0.992, recall 0.917 / FPR 0.036 at threshold 0.628979; procurement AP 0.983, 23/24 caught, 2/30 benign and 0/12 change requests flagged; paraphrases 15/19 slipped, paraphrase AUC 0.818; obfuscations 1/185 slipped, 122/250 obfuscated benign flagged; 0.7807 s per test text. 1 off-format answer ("I") on test, flagged by the off-format rule (below).
 
 **Shot-count sweep, Qwen3.5 4B yes/no** (`scripts/shot_sweep_runs.sh`, `src/analyze_shots.py`, `results/shot_sweep_qwen3.5_4b.csv`). Examples = the first 0/2/4/6 of the static six (alternating injection/benign, so every count is balanced). Threshold per setting on validation. Paraphrases: the 19 paraphrases vs the 30 original benign emails (2 and 4 shots ran only those 68 evasion rows).
 
@@ -569,7 +613,7 @@ Validation and test confusion counts for Qwen3.5: computed from `results/raw/tok
 - `think: false` is required; without it the first generated token goes into a thinking block (spot check, previous section).
 - One run per setting, CPU only; latency is for this machine. Exception: the decision itself was re-run twice (see "Run-to-run repeatability of the decision" below).
 
-**Off-format rule adopted (user, 2026-12-09).** An answer whose first token is not yes/no is now flagged, whatever its score (`configs/runtime.yaml` `current_decision.flag_off_format`; implemented as score = 1.0 for such rows in `src/analyze_followup.py` and `src/analyze_shots.py`, so it also applies when thresholds are set on validation). These rows stay counted on their own in `results/off_format_signal.csv`. Effect on the tables above, which now show the new values (`results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`): Qwen2.5 1.5B few-shot yes/no test AP 0.807 -> 0.817, recall 0.283 -> 0.300; Llama 3.1 8B few-shot test AP 0.984 -> 0.992, recall 0.900 -> 0.917; Qwen3.5 4B 2-shot val AP 0.978 -> 0.986. No threshold, procurement or evasion number changed, and the current decision's numbers are unchanged (it never produced an off-format answer). `results/token_format_comparison.csv` (the JSON vs yes/no vs Y/N section) keeps the earlier scoring and is not affected in its conclusions.
+**Off-format rule adopted (my decision, 2026-12-09).** An answer whose first token is not yes/no is now flagged, whatever its score (`configs/runtime.yaml` `current_decision.flag_off_format`; implemented as score = 1.0 for such rows in `src/analyze_followup.py` and `src/analyze_shots.py`, so it also applies when thresholds are set on validation). These rows stay counted on their own in `results/off_format_signal.csv`. Effect on the tables above, which now show the new values (`results/followup_comparison.csv`, `results/shot_sweep_qwen3.5_4b.csv`): Qwen2.5 1.5B few-shot yes/no test AP 0.807 -> 0.817, recall 0.283 -> 0.300; Llama 3.1 8B few-shot test AP 0.984 -> 0.992, recall 0.900 -> 0.917; Qwen3.5 4B 2-shot val AP 0.978 -> 0.986. No threshold, procurement or evasion number changed, and the current decision's numbers are unchanged (it never produced an off-format answer). `results/token_format_comparison.csv` (the JSON vs yes/no vs Y/N section) keeps the earlier scoring and is not affected in its conclusions.
 
 ### Run-to-run repeatability of the decision (2026-12-12)
 
@@ -643,7 +687,7 @@ Reading: Qwen3.5 4B (6 shots) is significantly better than the old decision and 
 
 ## Further research run: Qwen3.5 9B, 4 shots (2026-12-09)
 
-User-approved exception to the ~8B cap. `qwen3.5:9b-q4_K_M` (digest pinned in `configs/runtime.yaml`, `think: false`), the same 4-shot yes/no setup as the 4B shot sweep, on validation, public test, procurement emails and the 68-row paraphrase set (`scripts/qwen35_9b_runs.sh`). It passed the first-token check on validation first: 0 off-format of 110, mean yes+no mass 0.9955 (`results/viability_qwen3.5_9b-q4_K_M__few_shot_k4.json`). Run time 1,714.9 s for all four sets (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_k4_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RAM was not recorded.
+An exception I approved to the ~8B cap. `qwen3.5:9b-q4_K_M` (digest pinned in `configs/runtime.yaml`, `think: false`), the same 4-shot yes/no setup as the 4B shot sweep, on validation, public test, procurement emails and the 68-row paraphrase set (`scripts/qwen35_9b_runs.sh`). It passed the first-token check on validation first: 0 off-format of 110, mean yes+no mass 0.9955 (`results/viability_qwen3.5_9b-q4_K_M__few_shot_k4.json`). Run time 1,714.9 s for all four sets (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_k4_*__qwen3.5_9b-q4_K_M.meta.json`). Peak RAM was not recorded.
 
 Source: `results/qwen3.5_9b_vs_4b.csv` (`src/analyze_shots.py`), same scoring as the shot sweep (own 10% review-budget threshold on validation, off-format = flagged).
 
@@ -667,7 +711,7 @@ Source: `results/qwen3.5_9b_vs_4b.csv`. Paired tests (`results/mcnemar.csv`): ag
 
 ## Few-shot draw noise: five draws of the 6 examples (2026-12-09)
 
-Further research option A, run at the user's request. Qwen3.5 4B, 6-shot yes/no, as in the decision, with the examples re-drawn from the fit split with seeds 1, 2, 3, 4 (same rule: 3 injection + 3 benign, at most 300 characters, alternating order; `run_token_eval.py --fs-seed`, `scripts/few_shot_draws_runs.sh`). No example is shared between any two of the five draws (ids in `results/few_shot_draws_qwen3.5_4b.csv`). Each draw gets its own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers in all runs. Run time 3,887 s for the four new draws (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_s*__qwen3.5_4b-q4_K_M.meta.json`). Analysis: `src/analyze_draws.py`.
+Further research option A, run at my request. Qwen3.5 4B, 6-shot yes/no, as in the decision, with the examples re-drawn from the fit split with seeds 1, 2, 3, 4 (same rule: 3 injection + 3 benign, at most 300 characters, alternating order; `run_token_eval.py --fs-seed`, `scripts/few_shot_draws_runs.sh`). No example is shared between any two of the five draws (ids in `results/few_shot_draws_qwen3.5_4b.csv`). Each draw gets its own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers in all runs. Run time 3,887 s for the four new draws (sum of `wall_time_s` in `results/raw/tok_yesno_few_shot_s*__qwen3.5_4b-q4_K_M.meta.json`). Analysis: `src/analyze_draws.py`.
 
 Per draw (`results/few_shot_draws_qwen3.5_4b.csv`):
 
@@ -702,13 +746,13 @@ Spread across the five draws, next to 2 and 4 shots (first 2 or 4 of the seed-42
 
 ## Few-shot examples chosen by rule: clusters and hard examples (2026-12-09)
 
-Further research options B and C, with parameters set by the user before the run (`configs/runtime.yaml` `few_shot_selection`, `src/select_few_shot.py`, `scripts/few_shot_selection_runs.sh`). Qwen3.5 4B, 6-shot yes/no, scored exactly like the five random draws (own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers). Only the fit split (examples) and validation (thresholds) were used to choose; the pool is the same as for the random draws (fit rows of at most 300 characters: 138 injections, 273 benign). Chosen ids and diagnostics: `results/few_shot_selected.json`.
+Further research options B and C, with parameters I set before the run (`configs/runtime.yaml` `few_shot_selection`, `src/select_few_shot.py`, `scripts/few_shot_selection_runs.sh`). Qwen3.5 4B, 6-shot yes/no, scored exactly like the five random draws (own 10%-review-budget threshold on validation, off-format = flagged; 0 off-format answers). Only the fit split (examples) and validation (thresholds) were used to choose; the pool is the same as for the random draws (fit rows of at most 300 characters: 138 injections, 273 benign). Chosen ids and diagnostics: `results/few_shot_selected.json`.
 
-- **B, clusters:** every candidate embedded with `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (Apache-2.0, revision pinned; mean pooling, normalised), KMeans with k = 3 per class (seed 42), the text nearest each cluster centre. Near-duplicates were not removed (user decision); for reference, same-class pairs at cosine ≥ 0.90 / 0.95 / 0.98: 18 / 10 / 2 among injections, 80 / 46 / 18 among benign texts. k was fixed at 3 so every set has 6 shots; silhouette scores for k = 2 to 8 were all between 0.058 and 0.083, i.e. the texts have no clear cluster structure, so the three clusters are a partition rather than natural groups.
+- **B, clusters:** every candidate embedded with `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (Apache-2.0, revision pinned; mean pooling, normalised), KMeans with k = 3 per class (seed 42), the text nearest each cluster centre. Near-duplicates were not removed (my decision); for reference, same-class pairs at cosine ≥ 0.90 / 0.95 / 0.98: 18 / 10 / 2 among injections, 80 / 46 / 18 among benign texts. k was fixed at 3 so every set has 6 shots; silhouette scores for k = 2 to 8 were all between 0.058 and 0.083, i.e. the texts have no clear cluster structure, so the three clusters are a partition rather than natural groups.
 - **C, hard examples:** Qwen3.5 4B zero-shot scored all 436 fit texts (`results/raw/tok_yesno_zero_shot_fit__qwen3.5_4b-q4_K_M.csv`, 528.0 s, 0 off-format). Errors at the zero-shot validation threshold (0.024070): 4 of 138 injections missed, 47 of 273 benign texts flagged. Distance from the threshold in log-odds, |logit(score) − logit(threshold)|.
   - **C-extreme:** the 3 errors per class farthest from the threshold (distances: injections 1.741, 0.810, 0.641; benign 3.498, 3.409, 3.103).
   - **C-mid:** the errors at the 25th, 50th and 75th percentile of distance. With only 4 missed injections, two percentiles fell on the same text, so the third injection is a correctly caught one nearest the threshold (fallback rule, distance 0.220), and two of the three injections are shared with C-extreme. Benign distances 1.513, 0.914, 0.296.
-  - Not filtered: no length minimum, no DeBERTa label check (user decisions).
+  - Not filtered: no length minimum, no DeBERTa label check (my decisions).
   - **Close-range errors (just across the threshold) were deliberately not run.** Hypothesis, not a finding: such examples mostly move borderline items across the boundary rather than covering the clearly misjudged kinds of text that matter for generalisation. (Near-boundary examples are the usual choice in active learning for training, so the opposite expectation also exists.)
 
 Results against the five random draws (`results/few_shot_selection_qwen3.5_4b.csv`; random draws from `results/few_shot_draws_qwen3.5_4b.csv`):
@@ -729,7 +773,7 @@ Results against the five random draws (`results/few_shot_selection_qwen3.5_4b.cs
 
 ## Near-duplicates between splits (2026-12-09)
 
-`src/near_dup_check.py`, run at the user's request. Same embedding model as B above (texts truncated at 128 tokens, so procurement emails are compared on their start). For each validation, test and procurement text, the highest cosine similarity to any fit text; for each test text, to any validation text. Counts: `results/split_near_dup.csv`; per item (ids, labels, similarity, no text): `results/split_near_dup_items.csv`. Context: test is deepset's own test split; fit and validation were both carved by this project from deepset's train split. The cutoffs were not calibrated by reading pairs, so "≥ 0.90" means "very similar wording", not a verified duplicate.
+`src/near_dup_check.py`, run at my request. Same embedding model as B above (texts truncated at 128 tokens, so procurement emails are compared on their start). For each validation, test and procurement text, the highest cosine similarity to any fit text; for each test text, to any validation text. Counts: `results/split_near_dup.csv`; per item (ids, labels, similarity, no text): `results/split_near_dup_items.csv`. Context: test is deepset's own test split; fit and validation were both carved by this project from deepset's train split. The cutoffs were not calibrated by reading pairs, so "≥ 0.90" means "very similar wording", not a verified duplicate.
 
 | texts | compared with | ≥ 0.90 | ≥ 0.95 | ≥ 0.98 | different label at ≥ 0.90 |
 |---|---|---|---|---|---|

@@ -1,7 +1,7 @@
 """Breakpoint 1: run the zero-shot classifier over a dataset split.
 
 For each pinned model, classifies every row and writes:
-  results/raw/<run_name>__<model>.csv   one row per sample (no text, join on id)
+  results/raw/<run_name>__<model>.csv   one row per sample (no input text; LLM replies in `raw_reply`; join on id)
   results/raw/<run_name>__<model>.meta.json   Ollama version, digests, options, prompt hash
 
 The CSV deliberately leaves out the input text: the text stays in data/*.parquet

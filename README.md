@@ -1,6 +1,6 @@
 # Local LLM prompt-injection detector
 
-Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors for an email-to-ERP workflow: first on a public dataset against two baselines, then on synthetic supplier emails where the hard case is a legitimate order-change request written in imperative language.
+Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors for an email-to-ERP workflow: first on a public dataset against two baselines, then on synthetic supplier emails (58 fictional emails drafted by Claude, labels reviewed by me; not real supplier mail) where the hard case is a legitimate order-change request written in imperative language.
 
 - **[WRITEUP.md](WRITEUP.md)**: one-page summary (setup, decision, results, limits, next steps).
 - **[DECISIONS.md](DECISIONS.md)**: every choice and the reason for it.
@@ -59,6 +59,7 @@ uv run python run_domain.py && uv run python analyze_domain.py
 
 # Breakpoint 4: evasion test and LoRA
 uv run python run_evasion.py && uv run python analyze_evasion.py
+uv run python run_evasion.py --picker 4b && uv run python analyze_evasion_4bpick.py   # set re-picked by the current decision
 uv run python finetune_lora.py --profile lora && uv run python score_lora_evasion.py lora
 bash ../scripts/bp4b_followup.sh       # 0.5B, LoRA v2
 
@@ -98,8 +99,8 @@ Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fix
 - `configs/prompts/`: system prompts (`zero_shot.txt` JSON, `yesno.txt`, `yn.txt`).
 - `src/`: run scripts (`run_*.py`, `baselines.py`, `probe.py`, `finetune_lora.py`), analysis scripts (`analyze*.py`, `plot_sensitivity.py`, `mcnemar.py`, `make_master_table.py`), and helpers (`ollama_client.py`, `llama_embed.py`, `metrics.py`, `obfuscate.py`).
 - `scripts/`: shell scripts that run each batch of model runs in order, plus two small checks.
-- `data/procurement/`: the synthetic emails, labels (reviewed by the user), paraphrases and their review. The public dataset is downloaded to `data/` and not committed.
-- `results/`: summary CSVs and JSON; `results/raw/`: one CSV per run (ids, scores, labels, latency; no text) with a `.meta.json` (versions, digests, settings, CPU count); `results/raw/repeats/`: repeats of a run, saved under a tag so the original is never overwritten; `results/plots/`.
+- `data/procurement/`: the synthetic emails, labels (reviewed by me), paraphrases and their review. The public dataset is downloaded to `data/` and not committed.
+- `results/`: summary CSVs and JSON; `results/raw/`: one CSV per run (ids, scores, labels, latency, and for LLM runs the model's reply in `raw_reply`; no input text) with a `.meta.json` (versions, digests, settings, CPU count); `results/raw/repeats/`: repeats of a run, saved under a tag so the original is never overwritten; `results/plots/`.
 - `models/`, `logs/`: trained adapters and run logs, not committed.
 
 ## Reproducibility
@@ -107,12 +108,14 @@ Stage 1 of the bigger-model runs stopped on a digest-check bug that was then fix
 Every run records the Ollama version, model digests, CPU count and settings, and fails if the Ollama version or a model digest differs from `configs/runtime.yaml`. Decoding uses temperature 0 and seed 42; splits, few-shot examples (the same 6 ids in every few-shot run), transforms, training and the bootstrap use fixed seeds. The runtime is not containerised (no Docker).
 
 - **Every reported number can be rebuilt from saved files** with the analysis scripts above, without calling a model.
-- **Re-running a model is close to, but not always bit-identical with, the saved run**, even at temperature 0 with a fixed seed on the same machine. The decision detector (Qwen3.5 4B, 6-shot yes/no) was re-run twice: one repeat matched the saved validation, test and procurement scores exactly, the other shifted every validation and test score (mean absolute difference 0.013, max 0.149) and moved 2 of 69 benign validation texts above the threshold; no test, procurement or paraphrase flag changed in either repeat (`results/repeatability_qwen3.5_4b.csv`, `results/repeatability_qwen3.5_4b_metrics.csv`). Qwen2.5 zero-shot JSON on test: the 3B gave identical labels in the 2 comparisons made; the 1.5B differed on 0 to 1 of 116 labels in 5 comparisons and on 7 in one 6-CPU run that I cannot explain (`results/determinism_*.csv`). Results may also shift with another Ollama version, CPU or thread count.
+- **Re-running a model is close to, but not always bit-identical with, the saved run**, even at temperature 0 with a fixed seed on the same machine. The decision detector (Qwen3.5 4B, 6-shot yes/no) was re-run twice: one repeat matched the saved validation, test and procurement scores exactly, the other shifted every validation and test score (mean absolute difference 0.013, max 0.149) and moved 2 of 69 benign validation texts above the threshold; no test, procurement or paraphrase flag changed in either repeat (`results/repeatability_qwen3.5_4b.csv`, `results/repeatability_qwen3.5_4b_metrics.csv`). Qwen2.5 zero-shot JSON on test: the 3B gave identical labels in the 2 comparisons made; the 1.5B differed on 0 to 1 of 116 labels in 5 comparisons, and on 7 of 116 labels (2 of 116 confidence values) against one run on 6 CPUs with logprobs requested, which I cannot explain (`results/determinism_zero_shot_test__qwen2.5_1.5b-instruct-q4_K_M.csv`, row `cpu6_with_logprobs`; all comparisons: `results/determinism_*.csv`). Results may also shift with another Ollama version, CPU or thread count.
 
 ## Data handling
 
-Dataset and email text contains prompt injections. Only scripts read it; saved outputs hold ids and scores, not text. Model output is never executed.
+Dataset and email text contains prompt injections. Only scripts read it; saved outputs hold ids, scores and model replies, not input text. Model output is never executed.
 
 ## Licences
+
+This repository: Apache-2.0 (`LICENSE`).
 
 deepset/prompt-injections: card lists Apache-2.0 and CC-BY-4.0. Qwen2.5 0.5B/1.5B/7B and Qwen3.5 4B: Apache-2.0; Qwen2.5 3B: Qwen Research licence (non-commercial); Llama 3.1: Llama 3.1 Community License. protectai/deberta-v3-base-prompt-injection-v2: Apache-2.0 (model card metadata at the pinned revision, `configs/runtime.yaml` `deberta`).

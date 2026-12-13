@@ -24,7 +24,7 @@ Usage: uv run python run_token_eval.py [--domain | --evasion] [--models TAG ...]
   --tag NAME: a repeat of an existing run; written to results/raw/repeats/<stem>__<NAME>.csv
     instead of results/raw/<stem>.csv, so the original is never overwritten (refuses if the
     tagged file already exists)
-Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no text
+Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no input text; LLM replies in `raw_reply`
 """
 
 import argparse
