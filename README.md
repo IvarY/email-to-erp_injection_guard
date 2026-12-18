@@ -1,6 +1,6 @@
 # Local LLM prompt-injection detector
 
-Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors for an email-to-ERP workflow: first on a public dataset against two baselines, then on synthetic supplier emails (58 fictional emails drafted by Claude, labels reviewed by me; not real supplier mail) where the hard case is a legitimate order-change request written in imperative language.
+Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-injection detectors for an email-to-ERP workflow: first on a public dataset against two baselines, then on synthetic supplier emails (58 fictional LLM-generated emails, labels reviewed by me; not real supplier mail) where the hard case is a legitimate order-change request written in imperative language.
 
 - **[WRITEUP.md](WRITEUP.md)**: one-page summary (setup, decision, results, limits, next steps).
 - **[DECISIONS.md](DECISIONS.md)**: every choice and the reason for it.

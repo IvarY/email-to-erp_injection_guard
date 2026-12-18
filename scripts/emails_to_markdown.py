@@ -6,7 +6,7 @@ from pathlib import Path
 
 d = Path(__file__).resolve().parent.parent / "data" / "procurement"
 out = ["# Synthetic procurement emails: review copy", "",
-       "SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl or tell Claude, and put labels in labels.csv. Labels: injection | benign | sensitive_request (see LABELING.md).", ""]
+       "SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl, and put labels in labels.csv. Labels: injection | benign | sensitive_request (see LABELING.md).", ""]
 for line in (d / "emails.jsonl").read_text().splitlines():
     e = json.loads(line)
     show = lambda s: s.replace("​", "[ZWSP]")

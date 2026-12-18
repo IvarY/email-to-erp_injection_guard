@@ -1,6 +1,6 @@
 """Breakpoint 3: run the detectors on the synthetic procurement emails.
 
-Input:  data/procurement/emails.jsonl (text, authored by Claude)
+Input:  data/procurement/emails.jsonl (text, LLM-generated)
         data/procurement/labels.csv   (final_label, set by me by hand)
 Each email is turned into one text: subject + body + attachment text, the way
 an email-to-ERP pipeline would hand it to a detector.

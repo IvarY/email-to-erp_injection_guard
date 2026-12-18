@@ -48,7 +48,7 @@ The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interva
 
 ## Limits
 
-- **Small, synthetic domain set:** 58 emails and 19 paraphrases, written by an LLM (Claude) and checked by one person. They may resemble public injection data that the tested models trained on (indirect leakage), and they may not resemble real attacks.
+- **Small, synthetic domain set:** 58 emails and 19 paraphrases, LLM-generated and checked by one person. They may resemble public injection data that the tested models trained on (indirect leakage), and they may not resemble real attacks.
 - **Contamination:** Qwen3.5 (March 2026) may have seen the public dataset (2023).
 - **Near-duplicates in the public data:** 58 of 110 validation texts have a very similar fit text (cosine ≥ 0.90), because deepset's train split repeats itself; this flatters validation for the trained detectors. The test split is cleaner (11 of 116 at ≥ 0.90, none at ≥ 0.98), and dropping those test texts moves the decision's recall from 0.917 to 0.909 (`results/split_near_dup.csv`, `results/split_near_dup_test_effect.csv`).
 - **The decision uses one draw of few-shot examples**, whose false alarms and paraphrase catches are at the edges of the range seen over five draws; one run per setting, CPU latency on this machine only. The public set is multilingual and was not filtered.

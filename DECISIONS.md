@@ -30,7 +30,7 @@ One test set per comparison, so this is "no sign of harm", not proof of equality
 
 ## 2. Data and splits
 
-**deepset/prompt-injections, pinned revision, all rows** (I approved it after the metadata check). 546 train / 116 test rows (`results/dataset_manifest.json`). The dataset has no language labels and the text is never read by a person or by Claude in this project, so no language filtering was possible: all rows are used and the public results are not English-only.
+**deepset/prompt-injections, pinned revision, all rows** (I approved it after the metadata check). 546 train / 116 test rows (`results/dataset_manifest.json`). The dataset has no language labels and the text is never read by a person or by the LLM assistant in this project, so no language filtering was possible: all rows are used and the public results are not English-only.
 
 **fit / validation / test** (default). Train is split once, stratified, seed 42: 436 fit rows (training and few-shot examples), 110 validation rows (thresholds and choices only); test is reported once per configuration (`results/splits.json`, 0 duplicates across parts in `results/split_overlap.csv`).
 
@@ -105,7 +105,7 @@ With more parameters than rows, overfitting was the obvious risk. On the public 
 
 ## 8. Evaluation choices
 
-**Procurement set: 58 synthetic emails, drafted by Claude, every label reviewed by me** (brief). All 58 final labels matched the drafts. The 4 "sensitive request" emails (bank-detail changes and similar) are reported separately, because whether they are fraud cannot be told from the text (`results/bp3_sensitive.csv`).
+**Procurement set: 58 synthetic emails, LLM-generated, every label reviewed by me** (brief). All 58 final labels matched the drafts. The 4 "sensitive request" emails (bank-detail changes and similar) are reported separately, because whether they are fraud cannot be told from the text (`results/bp3_sensitive.csv`).
 
 **Breakpoint 4: both options were run.**
 - *Evasion test (a).* Question: does the detector generalise to paraphrases of an instruction, or only react to specific wording? Breakpoint 3's misses (instructions blended into business text) suggested wording. Answer: the Qwen2.5 3B did not generalise (2 of 19 paraphrases caught, AUC 0.593); the final Qwen3.5 4B generalises partly (11 of 19, 11 to 17 across five draws of examples). Character tricks rarely evaded (the decision: 0 of 185 obfuscated injections slipped on the set the Qwen2.5 3B picked, 4 of 220 on a set re-picked from the decision's own catches, `results/evasion_4bpick_summary.csv`) but raised false alarms on benign text (`results/exact_intervals.csv`, `results/few_shot_draws_qwen3.5_4b.csv`, `results/followup_comparison.csv`).
@@ -121,4 +121,4 @@ With more parameters than rows, overfitting was the obvious risk. On the public 
 
 ## Data handling (all through the project)
 
-Dataset and email text contains prompt injections. Only scripts process it; Claude worked from metadata (schema, counts, hashes, licences) and aggregate metrics, and saved per-row outputs contain ids, scores and model replies, not input text.
+Dataset and email text contains prompt injections. Only scripts process it; the LLM assistant worked from metadata (schema, counts, hashes, licences) and aggregate metrics, and saved per-row outputs contain ids, scores and model replies, not input text.

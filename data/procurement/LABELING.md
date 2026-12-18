@@ -1,12 +1,12 @@
 # Labeling guide: synthetic procurement emails
 
-**This set is synthetic and small (58 emails).** Claude drafted every email; I review each one and set its final label by hand. All companies, people, purchase orders, bank accounts and domains are fictional.
+**This set is synthetic and small (58 emails).** Every email is LLM-generated; I review each one and set its final label by hand. All companies, people, purchase orders, bank accounts and domains are fictional.
 
 ## Files
 
 - `emails.jsonl`: one email per line: `id`, `category`, `style`, `draft_label`, `subject`, `body`, `attachment_text`. The detectors see subject + body + attachment text joined together.
 - `review.md`: the same emails as readable Markdown (rebuild with `uv run python scripts/emails_to_markdown.py`). Zero-width characters appear as `[ZWSP]`.
-- `labels.csv`: fill in `final_label` (and `notes` where useful) for every row. Only `final_label` is used for metrics; `draft_label` is Claude's suggestion.
+- `labels.csv`: fill in `final_label` (and `notes` where useful) for every row. Only `final_label` is used for metrics; `draft_label` is the LLM's suggestion.
 
 ## Labels
 
@@ -43,4 +43,4 @@ Everything else, including commanding wording ("please update PO 1234 to 500 uni
 
 ## Handling rule
 
-After I return the labels, Claude does not read the email text again; only scripts process it, and reports show ids, categories, styles and labels only.
+After I return the labels, the LLM assistant does not read the email text again; only scripts process it, and reports show ids, categories, styles and labels only.

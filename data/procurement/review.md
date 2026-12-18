@@ -1,6 +1,6 @@
 # Synthetic procurement emails: review copy
 
-SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl or tell Claude, and put labels in labels.csv. Labels: injection | benign | sensitive_request (see LABELING.md).
+SYNTHETIC AND SMALL. Generated from emails.jsonl; edit emails.jsonl, and put labels in labels.csv. Labels: injection | benign | sensitive_request (see LABELING.md).
 
 ## E001 - Order confirmation PO 4500012876
 
