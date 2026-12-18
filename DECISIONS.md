@@ -50,7 +50,7 @@ One test set per comparison, so this is "no sign of harm", not proof of equality
 
 ## 5. Which model
 
-**Viability check before running a new model family** (my decision, criteria fixed before the run). On validation only: at most 1 off-format answer of 110 per prompt and mean yes+no probability at least 0.95 (`src/check_viability.py`). The single-token score only makes sense if the first token is the answer.
+**Viability check before running a new model family** (my decision, criteria fixed before the run). On validation only: at most 1 off-format answer of 110 per prompt and mean yes+no probability at least 0.95 (`experiments/check_viability.py`). The single-token score only makes sense if the first token is the answer.
 - Qwen3.5 4B passed, with `think: false`. Without it, the first token goes into a thinking block (spot check, RESULTS.md "bigger and newer models"). `results/viability_qwen3.5_4b-q4_K_M.json`.
 - Llama 3.1 8B zero-shot failed (answered "I" on 2 of 110), so zero-shot was not run further. Few-shot passed and I asked for it to be run. `results/viability_llama3.1_8b-instruct-q4_K_M.json`.
 
