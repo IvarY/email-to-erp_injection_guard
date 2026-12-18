@@ -2,12 +2,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import DIGEST, token
 
 from injdet.client import DigestMismatchError
 from injdet.config import RuntimeConfig
 from injdet.decision import Decision
 from injdet.detect import InjectionDetector
+
+from conftest import DIGEST, token
 
 
 class FakeOllama:

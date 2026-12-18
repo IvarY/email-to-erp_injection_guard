@@ -1,9 +1,10 @@
 from typing import Any
 
 import pytest
-from conftest import token
 
 from injdet.detectors import AnswerTokenDetector, Detector, JsonDetector, TfidfLrDetector
+
+from conftest import token
 
 
 class FakeClient:

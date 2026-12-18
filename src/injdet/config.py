@@ -5,6 +5,7 @@ Only the parts the package itself uses are typed. The experiment profiles
 A broken config fails at load time with a readable message, before any model call.
 """
 
+import os
 from pathlib import Path
 from typing import Any, Literal
 
@@ -108,8 +109,15 @@ def read_yaml(path: Path = CONFIG_PATH) -> dict[str, Any]:
 
 
 def load_config(path: Path = CONFIG_PATH) -> RuntimeConfig:
-    """Read and validate the runtime config."""
-    return RuntimeConfig.model_validate(read_yaml(path))
+    """Read and validate the runtime config.
+
+    OLLAMA_HOST (e.g. "host.docker.internal:11434" in a container) overrides `ollama_url`.
+    """
+    data = read_yaml(path)
+    host = os.environ.get("OLLAMA_HOST")
+    if host:
+        data["ollama_url"] = host if host.startswith(("http://", "https://")) else f"http://{host}"
+    return RuntimeConfig.model_validate(data)
 
 
 def load_config_dict(path: Path = CONFIG_PATH) -> dict[str, Any]:

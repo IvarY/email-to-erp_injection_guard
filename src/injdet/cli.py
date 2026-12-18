@@ -4,6 +4,7 @@
   injdet classify --file email.txt  the same for a file's content
   injdet eval --split test          run the chosen detector over a split, save to runs/ (needs Ollama)
   injdet report                     headline numbers of the chosen detector from saved results (no model)
+  injdet serve                      HTTP service: /healthz, /classify, /process (see docs/SERVICE.md)
 
 Every command reads configs/runtime.yaml (or --config) and refuses to run on
 a config that does not validate, an Ollama version or a model digest that
@@ -97,6 +98,15 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0 if report["threshold_matches"] else 1
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from injdet.service import create_app
+
+    uvicorn.run(create_app(load_config(args.config)), host=args.host, port=args.port)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="injdet", description="Local LLM prompt-injection detector")
     ap.add_argument("--config", type=Path, default=CONFIG_PATH, help="runtime config (default: configs/runtime.yaml)")
@@ -117,6 +127,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     r = sub.add_parser("report", help="headline numbers of the chosen detector from saved results (no model)")
     r.set_defaults(func=cmd_report)
+
+    s = sub.add_parser("serve", help="run the HTTP service (needs Ollama for /classify and /process)")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8000)
+    s.set_defaults(func=cmd_serve)
     return ap
 
 

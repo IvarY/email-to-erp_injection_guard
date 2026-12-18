@@ -1,5 +1,4 @@
 import pytest
-from conftest import token
 
 from injdet.scoring import (
     answer_label,
@@ -9,6 +8,8 @@ from injdet.scoring import (
     parse_json_label,
     wrap,
 )
+
+from conftest import token
 
 
 def test_wrap_delimits_untrusted_text() -> None:

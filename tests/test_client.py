@@ -6,10 +6,11 @@ from typing import Any
 import pytest
 import requests
 import responses
-from conftest import DIGEST
 
 from injdet.client import DigestMismatchError, OllamaClient, OllamaError, VersionMismatchError
 from injdet.config import ModelPin
+
+from conftest import DIGEST
 
 URL = "http://ollama.test:11434"
 TAG = "qwen3.5:4b-q4_K_M"

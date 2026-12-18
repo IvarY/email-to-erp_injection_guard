@@ -75,6 +75,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # Cyrillic look-alikes and quotes are i
 
 [tool.ruff.lint.isort]
 known-first-party = ["injdet"]
+known-local-folder = ["conftest"]
 
 [tool.ruff.format]
 exclude = ["experiments/*", "scripts/*"]
