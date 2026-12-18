@@ -36,6 +36,7 @@ STEPS: list[tuple[str, ...]] = [
     ("plot_sensitivity.py",),
     ("mcnemar.py",),
     ("repeatability.py",),
+    ("pipeline_domain.py",),
 ]
 
 

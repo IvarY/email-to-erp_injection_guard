@@ -41,6 +41,8 @@ EXPECTED_OUTPUTS = {
     "schema_check.csv",
     "off_format_signal.csv",
     "off_format_or_rule.csv",
+    "pipeline_domain.csv",
+    "pipeline_domain.meta.json",
     "repeatability_qwen3.5_4b.csv",
     "evasion_4bpick_summary.csv",
 }

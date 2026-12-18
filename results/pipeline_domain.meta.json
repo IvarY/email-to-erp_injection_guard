@@ -1,0 +1,17 @@
+{
+  "script": "experiments/pipeline_domain.py",
+  "sources": [
+    "results/followup_comparison.csv (thresholds)",
+    "results/raw/domain__3B_few_shot.csv (labels)",
+    "results/raw/tok_yesno_few_shot_domain__qwen3.5_4b-q4_K_M.csv",
+    "results/raw/tok_yesno_few_shot_evasion__qwen3.5_4b-q4_K_M.csv",
+    "results/raw/domain__3B_few_shot.csv",
+    "results/raw/evasion__3B_few_shot.csv",
+    "results/raw/domain__DeBERTa_protectai_v2.csv",
+    "results/raw/evasion__DeBERTa_protectai_v2.csv"
+  ],
+  "flag_rule": "fail-closed scores (injdet.decision.fail_closed_scores) >= the detector's 10% review-budget threshold",
+  "auto_applied_to_erp": "0 by construction: injdet.pipeline never holds an approval token",
+  "not_measured": "which passing emails the business rules would reject (no structured fields, no extraction run)",
+  "model_calls": 0
+}
