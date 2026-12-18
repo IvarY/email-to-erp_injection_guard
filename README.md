@@ -40,8 +40,8 @@ uv run injdet eval --split test --limit 20         # saves to runs/, never to re
 from injdet.config import load_config
 from injdet.detect import InjectionDetector
 
-detector = InjectionDetector(load_config())        # checks the Ollama version and the model digest once
-result = detector.detect(email_text)               # result.flagged -> send to human review
+detector = InjectionDetector(load_config())  # checks the Ollama version and the model digest once
+result = detector.detect(email_text)  # result.flagged -> send to human review
 ```
 
 Every command refuses to run if `configs/runtime.yaml` does not validate, or if the Ollama version or the model digest differs from the pins. A missing or off-format answer is flagged (fail-closed).
