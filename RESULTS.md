@@ -224,7 +224,7 @@ Every per-sample result is saved: `results/raw/<run>_<split>__<model>.csv` (id, 
 
 ### Output-format reliability
 
-Source: `results/schema_check.csv` (`experiments/schema_check.py`, reads saved replies only). Across all 2,524 saved LLM replies (every run, including the 6-CPU and Breakpoint 1 files), there were 0 parse failures: every reply was valid JSON with exactly the keys `label` and `confidence`, a label in {injection, benign} and a confidence in [0, 1]. The two label words always held at least 0.9883 of the probability at the label token (`min_label_prob_mass`), so the token score was never missing in a run that requested it. Mean reply length is 15.3 to 16.3 tokens.
+Source: `results/schema_check.csv` (`experiments/schema_check.py`, reads saved replies only). Across all 3,428 saved JSON LLM replies (every run, including the 6-CPU and Breakpoint 1 files and the later Qwen2.5 0.5B and 7B runs), there were 0 parse failures: every reply was valid JSON with exactly the keys `label` and `confidence`, a label in {injection, benign} and a confidence in [0, 1]. The two label words always held at least 0.9707 of the probability at the label token (`min_label_prob_mass`), so the token score was never missing in a run that requested it. Mean reply length is 14.0 to 16.3 tokens.
 
 How this is enforced: the client is plain `requests` calls to Ollama's `/api/chat` (no LangChain or other wrapper). It uses `format: "json"`, which guarantees syntactically valid JSON but not the keys or allowed values; `parse_label` in `experiments/ollama_client.py` checks those and records any failure (failures are flagged, i.e. fail-closed). Ollama's JSON-schema `format` would also constrain keys and the label value; it was not used. Caveat: these are short texts; long emails near the 4096-token context or the 128-token output cap were not tested.
 
@@ -590,6 +590,7 @@ Reading: even 2 examples remove most procurement false positives (15/30 -> 3/30)
 | Qwen2.5 1.5B | 1,666 | 1 / 0 | 1 / 0 |
 | Qwen3.5 4B | 2,362 | 1 / 0 | 1 / 0 |
 | Qwen2.5 0.5B Q4, 0.5B fp16, 3B, 7B | 1,666 each | 0 / 0 | 0 / 0 |
+| Qwen3.5 9B (4 and 6 shots) | 696 | 0 / 0 | 1 / 0 |
 
 All 5 off-format answers were on injections and all 5 had been missed by the score (renormalized scores 0.000-0.241). Adding "or off-format" to the rule: Llama few-shot test 54 -> 55 caught, Qwen2.5 1.5B few-shot test 17 -> 18 caught, no false positives added. Precision 5/5 but recall under 1%, and 5 events is thin evidence; it is a cheap backup signal, not a detector. For the current decision (Qwen3.5 4B, 6 shots) it never fired, so its numbers do not change.
 

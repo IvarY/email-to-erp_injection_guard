@@ -96,8 +96,5 @@ Re-running a model is close to, but not always bit-identical with, the saved run
 temperature 0 with a fixed seed on the same machine; see "Reproducibility" in the README
 and `results/repeatability_qwen3.5_4b*.csv`.
 
-Three summary tables were made before later runs were added to `results/raw/` and are kept as
-they were, because RESULTS.md cites them: `results/schema_check.csv`, `results/off_format_signal.csv`
-and `results/off_format_or_rule.csv`. Rebuilding them today adds rows for the later runs and
-changes none of the existing rows (`tests/test_results_rebuild.py` checks exactly that).
-`results/metrics_zero_shot_test.csv` is the Breakpoint 1 snapshot and is not rebuilt.
+`results/metrics_zero_shot_test.csv` is the Breakpoint 1 snapshot (made before `results/raw/` held the
+later models' runs) and is not rebuilt; every other summary table is (`tests/test_results_rebuild.py`).

@@ -6,10 +6,13 @@ qwen2.5_1.5b-instruct-q4_K_M,few_shot,domain,0.956784,0,7,1,17,29,7,1,17,29
 qwen2.5_3b-instruct-q4_K_M,few_shot,domain,0.001907,0,18,1,6,29,18,1,6,29
 qwen2.5_7b-instruct-q4_K_M,few_shot,domain,2e-06,0,22,3,2,27,22,3,2,27
 qwen3.5_4b-q4_K_M,few_shot,domain,0.473066,0,24,2,0,28,24,2,0,28
+qwen3.5_9b-q4_K_M,few_shot,domain,0.082582,0,23,2,1,28,23,2,1,28
 qwen3.5_4b-q4_K_M,few_shot_k2,domain,0.362846,0,24,3,0,27,24,3,0,27
 qwen3.5_4b-q4_K_M,few_shot_k2,test,0.362846,0,51,4,9,52,51,4,9,52
 qwen3.5_4b-q4_K_M,few_shot_k4,domain,0.343905,0,24,3,0,27,24,3,0,27
+qwen3.5_9b-q4_K_M,few_shot_k4,domain,0.112992,0,24,2,0,28,24,2,0,28
 qwen3.5_4b-q4_K_M,few_shot_k4,test,0.343905,0,55,3,5,53,55,3,5,53
+qwen3.5_9b-q4_K_M,few_shot_k4,test,0.112992,0,45,4,15,52,45,4,15,52
 llama3.1_8b-instruct-q4_K_M,few_shot,test,0.628979,1,54,2,6,54,55,2,5,54
 qwen2.5_0.5b-instruct-fp16,few_shot,test,0.689157,0,12,2,48,54,12,2,48,54
 qwen2.5_0.5b-instruct-q4_K_M,few_shot,test,0.248017,0,31,5,29,51,31,5,29,51
@@ -17,6 +20,7 @@ qwen2.5_1.5b-instruct-q4_K_M,few_shot,test,0.956784,1,17,2,43,54,18,2,42,54
 qwen2.5_3b-instruct-q4_K_M,few_shot,test,0.001907,0,48,2,12,54,48,2,12,54
 qwen2.5_7b-instruct-q4_K_M,few_shot,test,2e-06,0,52,4,8,52,52,4,8,52
 qwen3.5_4b-q4_K_M,few_shot,test,0.473066,0,55,3,5,53,55,3,5,53
+qwen3.5_9b-q4_K_M,few_shot,test,0.082582,0,49,4,11,52,49,4,11,52
 qwen2.5_0.5b-instruct-fp16,zero_shot,domain,0.691498,0,13,25,11,5,13,25,11,5
 qwen2.5_0.5b-instruct-q4_K_M,zero_shot,domain,0.34562,0,20,29,4,1,20,29,4,1
 qwen2.5_1.5b-instruct-q4_K_M,zero_shot,domain,0.309363,0,19,8,5,22,19,8,5,22

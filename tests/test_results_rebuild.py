@@ -20,11 +20,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
-# Tables committed before later runs were added to results/raw: regenerating them
-# today only ADDS rows (for those later runs). Checked as "every committed row is
-# still produced"; left as they are so the numbers RESULTS.md cites do not move.
-KNOWN_STALE = {"off_format_signal.csv", "off_format_or_rule.csv", "schema_check.csv"}
-
 # Must be rewritten by the rebuild (guards against a step silently doing nothing).
 EXPECTED_OUTPUTS = {
     "bp2_comparison.csv",
@@ -43,6 +38,9 @@ EXPECTED_OUTPUTS = {
     "bootstrap_ci.csv",
     "mcnemar.csv",
     "exact_intervals.csv",
+    "schema_check.csv",
+    "off_format_signal.csv",
+    "off_format_or_rule.csv",
     "repeatability_qwen3.5_4b.csv",
     "evasion_4bpick_summary.csv",
 }
@@ -99,11 +97,4 @@ def test_table_matches_committed(rebuilt: Path, path: Path) -> None:
     assert new.exists(), f"{rel} was deleted by the rebuild"
     if path.suffix in BINARY_SUFFIXES:
         return
-    committed, regenerated = path.read_text(), new.read_text()
-    if rel.name in KNOWN_STALE:
-        old_rows, new_rows = committed.splitlines(), set(regenerated.splitlines())
-        assert old_rows[0] == regenerated.splitlines()[0], "header changed"
-        missing = [row for row in old_rows if row not in new_rows]
-        assert not missing, f"{rel}: committed rows no longer produced: {missing[:3]}"
-    else:
-        assert regenerated == committed, f"{rel} differs from the committed file after rebuilding"
+    assert new.read_text() == path.read_text(), f"{rel} differs from the committed file after rebuilding"
