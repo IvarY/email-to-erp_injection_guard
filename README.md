@@ -9,6 +9,7 @@ Evaluates small open-weight LLMs running locally (Ollama, CPU only) as prompt-in
 - **[RESULTS.md](RESULTS.md)**: full results by breakpoint and follow-up; every number cites a file in `results/`.
 - **[results/all_setups.md](results/all_setups.md)**: all 39 setups in one table.
 - **[docs/REPRODUCE.md](docs/REPRODUCE.md)**: every command that produced `results/`, in order.
+- **[docs/SERVICE.md](docs/SERVICE.md)**: the HTTP service and Docker image.
 
 **Current decision:** Qwen3.5 4B (Q4_K_M) with 6 few-shot examples and a one-token yes/no answer, flag at score ≥ 0.473066 (10% review budget on validation) or on an off-format answer (`results/decision.json`, `configs/runtime.yaml` `current_decision`).
 
@@ -23,6 +24,24 @@ uv run pytest                                      # unit tests + rebuild of eve
 uv run injdet report                               # the current decision's threshold and numbers, from saved runs
 uv run python experiments/rebuild_analysis.py      # rebuild results/ tables and plots from results/raw/
 ```
+
+## Where the detector sits
+
+The detector is one layer of an email-to-ERP guard (`src/injdet/pipeline/`, fake in-memory ERP). No component that reads email text can write to the ERP.
+
+```mermaid
+flowchart LR
+    E[Supplier email<br/>untrusted] --> D{Detector<br/>detect}
+    D -- flagged --> B[BLOCK<br/>human review queue]
+    D -- not flagged --> X[Extract change<br/>typed, no tools]
+    X -- no change --> N[NO_CHANGE]
+    X --> R{Business rules<br/>vs ERP data}
+    R -- violation --> J[REJECT<br/>to a human, with reasons]
+    R -- ok --> A[NEEDS_APPROVAL<br/>approval queue]
+    A -- named human approves:<br/>signed one-use token --> P[(Fake ERP<br/>apply_change)]
+```
+
+Rules: the PO exists, the sender's domain is the PO's supplier, only quantity and delivery date may change (quantity within ±50%, date within 60 days), price, bank details and payee never by email. Every email gets an audit record with ids, hashes and decisions, never the text. Replaying the saved procurement scores, the decision detector blocks 24/24 procurement injections and 0/12 legitimate change requests, while 8/19 paraphrased injections pass it and reach the approval queue (`results/pipeline_domain.csv`). The service (`injdet serve`, FastAPI, Docker) is described in [docs/SERVICE.md](docs/SERVICE.md).
 
 ## Using the detector (needs Ollama)
 
@@ -48,7 +67,7 @@ Every command refuses to run if `configs/runtime.yaml` does not validate, or if 
 
 ## Layout
 
-- `src/injdet/`: the package. `config` (validated `configs/runtime.yaml`), `client` (Ollama HTTP API, version and digest checks), `scoring` (answer parsing, token-probability scores), `decision` (the fail-closed flag rule, threshold from `results/decision.json`), `detect` (`detect(text)`, the one code path for the chosen detector), `detectors` (yes/no and JSON LLM detectors, TF-IDF + LR, DeBERTa behind one `score(texts)` interface), `metrics` (thresholds by review budget, recall target or cost; exact intervals), `data`, `io`, `cli`.
+- `src/injdet/`: the package. `config` (validated `configs/runtime.yaml`), `client` (Ollama HTTP API, version and digest checks), `scoring` (answer parsing, token-probability scores), `decision` (the fail-closed flag rule, threshold from `results/decision.json`), `detect` (`detect(text)`, the one code path for the chosen detector), `detectors` (yes/no and JSON LLM detectors, TF-IDF + LR, DeBERTa behind one `score(texts)` interface), `metrics` (thresholds by review budget, recall target or cost; exact intervals), `pipeline` (the email-to-ERP guard), `service` (FastAPI), `data`, `io`, `cli`.
 - `experiments/`: the research scripts that produced `results/`, as they ran (`run_*.py`, `baselines.py`, `probe.py`, `finetune_lora.py`, `analyze*.py`, `plot_sensitivity.py`, `mcnemar.py`, `make_master_table.py`, `rebuild_analysis.py`). They use `injdet` for the shared logic; `experiments/ollama_client.py` keeps their original dict-based API on top of it.
 - `scripts/`: shell scripts that ran each batch of model runs in order, plus two small checks.
 - `tests/`: unit tests (Ollama mocked with `responses`) and the results-rebuild test.

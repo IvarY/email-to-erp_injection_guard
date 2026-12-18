@@ -787,3 +787,27 @@ Results against the five random draws (`results/few_shot_selection_qwen3.5_4b.cs
 - **deepset's train split contains many near-duplicates**, so validation (carved from it) is close to fit: 58 of 110 validation texts have a fit text at ≥ 0.90, 11 at ≥ 0.98. Detectors trained on fit (TF-IDF, probes, LoRA) were therefore tuned on a validation set that partly repeats their training data, which makes their validation scores (and the probe's choice of regularisation) optimistic. Prompted LLMs see only 6 fit texts, so for them this mostly means validation thresholds come from a less varied sample than its 110 rows suggest.
 - **The test split is much cleaner:** 11 test texts at ≥ 0.90 to fit, 1 at ≥ 0.95, none at ≥ 0.98. Removing the 13 test texts at ≥ 0.90 to fit or validation barely changes the decision's numbers: test AP 0.977, recall 0.909, FPR 0.062 on 103 texts vs 0.979 / 0.917 / 0.054 on all 116 (`results/split_near_dup_test_effect.csv`). The test effect on the trained detectors was not recomputed.
 - **The procurement emails have no near-duplicate in fit** at any cutoff.
+
+## Phase 4: the detector inside an email-to-ERP guard (2026-12-18)
+
+`src/injdet/pipeline/` implements the layers the conclusion of Breakpoint 3 asks for: detector -> typed change
+extraction (LLM in JSON mode, or a regex stub) -> business rules checked against the ERP's own data (PO exists, sender
+domain is the PO's supplier, only quantity and delivery date, quantity within +/-50%, delivery within 60 days; price,
+bank details and payee never by email) -> human approval gate -> fake ERP, whose only write needs a signed, one-use
+approval token for that exact change. Outcomes: block (detector), reject (rule), needs approval, no change. Tests:
+`tests/test_pipeline.py`, including injections the detector is mocked to miss.
+
+Replay of the saved procurement scores, no model calls (`experiments/pipeline_domain.py` -> `results/pipeline_domain.csv`;
+same fail-closed rule and 10% review-budget thresholds as `results/followup_comparison.csv`; sensitive requests excluded):
+
+| Detector | Injections blocked | Benign blocked | Change requests blocked | Paraphrased injections passed on |
+|---|---|---|---|---|
+| Qwen3.5 4B, 6 shots, yes/no (decision) | 24/24 | 2/30 | 0/12 | 8/19 |
+| Qwen2.5 3B few-shot JSON (earlier choice) | 19/24 | 2/30 | 0/12 | 17/19 |
+| DeBERTa (protectai v2) | 24/24 | 25/30 | 9/12 | 1/19 |
+
+Every email that passes goes on to extraction, rules and approval; none is applied without a human approval token
+(`auto_applied_to_erp` is 0 by construction, not measured). Not measured: which passing emails the rules would reject,
+because the synthetic emails have no structured sender, PO or quantity fields and extracting them would be a new model run.
+What the table does show: with the decision detector, 8 reworded attacks would reach the approval queue without a
+warning, so in this design the approver and the rules, not the detector, are the last line for them.

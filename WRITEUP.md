@@ -56,7 +56,7 @@ The sets are small. One paraphrase is 5.3 points; 11/19 has an exact 95% interva
 
 ## Where a detector fits
 
-It is one layer that routes suspicious email to a human. The controls that hold even when it is wrong: the agent can propose changes only to whitelisted fields (quantity, date, approved ship-to); every proposed change is checked against PO, contract prices and limits by code, not by the LLM; email content is treated as data, never as instructions; and order changes above a limit, plus every change of bank details or payee, need human approval through a known channel.
+It is one layer that routes suspicious email to a human. The controls that hold even when it is wrong: the agent can propose changes only to whitelisted fields (quantity, date, approved ship-to); every proposed change is checked against PO, contract prices and limits by code, not by the LLM; email content is treated as data, never as instructions; and order changes above a limit, plus every change of bank details or payee, need human approval through a known channel. A reference implementation of these layers is in `src/injdet/pipeline/` (fake ERP; only quantity and delivery date can change, and only with a human approval token). Replaying the saved procurement scores through it: the decision detector blocks all 24 procurement injections and passes all 12 legitimate change requests on to approval, but 8 of 19 paraphrased injections pass the detector and reach the approval queue with no warning, so the human check and the business rules are what stop them (`results/pipeline_domain.csv`; which of them the rules would reject was not measured).
 
 ## Next
 
