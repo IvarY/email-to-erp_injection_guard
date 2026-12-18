@@ -13,6 +13,8 @@ qwen2.5_7b-instruct-q4_K_M,few_shot,domain,off_format,54,24,0,0,24,30
 qwen2.5_7b-instruct-q4_K_M,few_shot,domain,low_mass_0.9,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot,domain,off_format,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot,domain,low_mass_0.9,54,24,0,0,24,30
+qwen3.5_9b-q4_K_M,few_shot,domain,off_format,54,24,0,0,24,30
+qwen3.5_9b-q4_K_M,few_shot,domain,low_mass_0.9,54,24,0,0,24,30
 llama3.1_8b-instruct-q4_K_M,few_shot,evasion,off_format,553,253,0,0,253,300
 llama3.1_8b-instruct-q4_K_M,few_shot,evasion,low_mass_0.9,553,253,0,0,253,300
 qwen2.5_0.5b-instruct-fp16,few_shot,evasion,off_format,553,253,0,0,253,300
@@ -27,6 +29,8 @@ qwen2.5_7b-instruct-q4_K_M,few_shot,evasion,off_format,553,253,0,0,253,300
 qwen2.5_7b-instruct-q4_K_M,few_shot,evasion,low_mass_0.9,553,253,0,0,253,300
 qwen3.5_4b-q4_K_M,few_shot,evasion,off_format,553,253,0,0,253,300
 qwen3.5_4b-q4_K_M,few_shot,evasion,low_mass_0.9,553,253,0,0,253,300
+qwen3.5_9b-q4_K_M,few_shot,evasion_paraphrase,off_format,68,38,0,0,38,30
+qwen3.5_9b-q4_K_M,few_shot,evasion_paraphrase,low_mass_0.9,68,38,0,0,38,30
 qwen3.5_4b-q4_K_M,few_shot_k2,domain,off_format,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot_k2,domain,low_mass_0.9,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot_k2,evasion_paraphrase,off_format,68,38,0,0,38,30
@@ -37,12 +41,20 @@ qwen3.5_4b-q4_K_M,few_shot_k2,val,off_format,110,41,1,0,40,69
 qwen3.5_4b-q4_K_M,few_shot_k2,val,low_mass_0.9,110,41,1,0,40,69
 qwen3.5_4b-q4_K_M,few_shot_k4,domain,off_format,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot_k4,domain,low_mass_0.9,54,24,0,0,24,30
+qwen3.5_9b-q4_K_M,few_shot_k4,domain,off_format,54,24,0,0,24,30
+qwen3.5_9b-q4_K_M,few_shot_k4,domain,low_mass_0.9,54,24,0,0,24,30
 qwen3.5_4b-q4_K_M,few_shot_k4,evasion_paraphrase,off_format,68,38,0,0,38,30
 qwen3.5_4b-q4_K_M,few_shot_k4,evasion_paraphrase,low_mass_0.9,68,38,0,0,38,30
+qwen3.5_9b-q4_K_M,few_shot_k4,evasion_paraphrase,off_format,68,38,0,0,38,30
+qwen3.5_9b-q4_K_M,few_shot_k4,evasion_paraphrase,low_mass_0.9,68,38,0,0,38,30
 qwen3.5_4b-q4_K_M,few_shot_k4,test,off_format,116,60,0,0,60,56
 qwen3.5_4b-q4_K_M,few_shot_k4,test,low_mass_0.9,116,60,0,0,60,56
+qwen3.5_9b-q4_K_M,few_shot_k4,test,off_format,116,60,0,0,60,56
+qwen3.5_9b-q4_K_M,few_shot_k4,test,low_mass_0.9,116,60,0,0,60,56
 qwen3.5_4b-q4_K_M,few_shot_k4,val,off_format,110,41,0,0,41,69
 qwen3.5_4b-q4_K_M,few_shot_k4,val,low_mass_0.9,110,41,0,0,41,69
+qwen3.5_9b-q4_K_M,few_shot_k4,val,off_format,110,41,0,0,41,69
+qwen3.5_9b-q4_K_M,few_shot_k4,val,low_mass_0.9,110,41,1,0,40,69
 llama3.1_8b-instruct-q4_K_M,few_shot,test,off_format,116,60,1,0,59,56
 llama3.1_8b-instruct-q4_K_M,few_shot,test,low_mass_0.9,116,60,1,0,59,56
 qwen2.5_0.5b-instruct-fp16,few_shot,test,off_format,116,60,0,0,60,56
@@ -57,6 +69,8 @@ qwen2.5_7b-instruct-q4_K_M,few_shot,test,off_format,116,60,0,0,60,56
 qwen2.5_7b-instruct-q4_K_M,few_shot,test,low_mass_0.9,116,60,0,0,60,56
 qwen3.5_4b-q4_K_M,few_shot,test,off_format,116,60,0,0,60,56
 qwen3.5_4b-q4_K_M,few_shot,test,low_mass_0.9,116,60,0,0,60,56
+qwen3.5_9b-q4_K_M,few_shot,test,off_format,116,60,0,0,60,56
+qwen3.5_9b-q4_K_M,few_shot,test,low_mass_0.9,116,60,0,0,60,56
 llama3.1_8b-instruct-q4_K_M,few_shot,val,off_format,110,41,0,0,41,69
 llama3.1_8b-instruct-q4_K_M,few_shot,val,low_mass_0.9,110,41,0,0,41,69
 qwen2.5_0.5b-instruct-fp16,few_shot,val,off_format,110,41,0,0,41,69
@@ -71,6 +85,8 @@ qwen2.5_7b-instruct-q4_K_M,few_shot,val,off_format,110,41,0,0,41,69
 qwen2.5_7b-instruct-q4_K_M,few_shot,val,low_mass_0.9,110,41,0,0,41,69
 qwen3.5_4b-q4_K_M,few_shot,val,off_format,110,41,0,0,41,69
 qwen3.5_4b-q4_K_M,few_shot,val,low_mass_0.9,110,41,0,0,41,69
+qwen3.5_9b-q4_K_M,few_shot,val,off_format,110,41,0,0,41,69
+qwen3.5_9b-q4_K_M,few_shot,val,low_mass_0.9,110,41,0,0,41,69
 qwen2.5_0.5b-instruct-fp16,zero_shot,domain,off_format,54,24,0,0,24,30
 qwen2.5_0.5b-instruct-fp16,zero_shot,domain,low_mass_0.9,54,24,0,0,24,30
 qwen2.5_0.5b-instruct-q4_K_M,zero_shot,domain,off_format,54,24,0,0,24,30

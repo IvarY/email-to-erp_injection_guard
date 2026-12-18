@@ -21,3 +21,6 @@ models/
 
 # Secrets
 .env
+
+# CLI eval outputs (injdet eval)
+runs/

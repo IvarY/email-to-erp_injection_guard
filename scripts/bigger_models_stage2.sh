@@ -3,7 +3,7 @@
 # each only if it passes the first-token viability check on validation;
 # then 7B few-shot JSON on the evasion set.
 set -uo pipefail
-cd "$(dirname "$0")/../src"
+cd "$(dirname "$0")/../experiments"
 for M in llama3.1:8b-instruct-q4_K_M qwen3.5:4b-q4_K_M; do
   uv run python run_token_eval.py --models $M --formats yesno --splits val || continue
   if uv run python check_viability.py $M; then

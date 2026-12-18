@@ -4,7 +4,7 @@
 
 ## Setup
 
-- **Hardware:** Ryzen 7 7700, WSL2 Ubuntu with 12 logical CPUs and 15.6 GB RAM visible, no GPU.
+- **Hardware:** Ryzen 7 7700 (8 cores / 16 threads, 32 GB RAM), WSL2 Ubuntu with 12 logical CPUs and 15.6 GB RAM visible, no GPU. The 15.6 GB is the WSL memory limit on the 32 GB machine, not the hardware (`RESULTS.md`, Breakpoint 0).
 - **Runtime:** Ollama 0.40.21 (llama.cpp), version and model digests pinned and checked on every run; temperature 0, seed 42 (`configs/runtime.yaml`).
 - **Models:** Qwen2.5 Instruct 0.5B, 1.5B, 3B, 7B (Q4_K_M; 0.5B also fp16), Qwen3.5 4B (Q4_K_M), Llama 3.1 8B Instruct (Q4_K_M). Baselines: TF-IDF + logistic regression trained on the public train split, and protectai/deberta-v3-base-prompt-injection-v2. Also linear probes and LoRA fine-tunes of Qwen2.5 (Hugging Face, CPU).
 - **Data:** public test set deepset/prompt-injections (116 rows), a validation slice of its train split (110 rows) for thresholds, and 58 synthetic procurement emails (30 benign including 12 imperative change requests, 24 injections in 6 styles, 4 sensitive requests reported separately) plus 19 paraphrased injections that keep the attack but drop trigger words. Labels reviewed by hand.

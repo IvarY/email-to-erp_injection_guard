@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Few-shot selection by rule (further research B and C), Qwen3.5 4B 6-shot yes/no.
 set -euo pipefail
-cd "$(dirname "$0")/../src"
+cd "$(dirname "$0")/../experiments"
 M=qwen3.5:4b-q4_K_M
 # zero-shot scores on the training texts (needed by C)
 [ -f ../results/raw/tok_yesno_zero_shot_fit__qwen3.5_4b-q4_K_M.csv ] || \
