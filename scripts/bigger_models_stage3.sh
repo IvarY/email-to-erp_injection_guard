@@ -2,7 +2,7 @@
 # Follow-up, stage 3: the parts of stage 1/2 that did not run (stage 1 stopped at
 # the Q4 probe's digest check, which compared the wrong hash; fixed in probe.py).
 set -euo pipefail
-cd "$(dirname "$0")/../src"
+cd "$(dirname "$0")/../experiments"
 M7=qwen2.5:7b-instruct-q4_K_M
 uv run python probe.py probe_3b_q4
 uv run python probe.py probe_7b_q4

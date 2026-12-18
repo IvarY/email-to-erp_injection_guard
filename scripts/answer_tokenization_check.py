@@ -9,7 +9,7 @@ Output: results/answer_tokenization.csv, results/answer_mass_by_model.csv
 import glob, re, sys
 from pathlib import Path
 import pandas as pd, requests
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "experiments"))
 from llama_embed import LlamaEmbedder
 from ollama_client import ROOT
 

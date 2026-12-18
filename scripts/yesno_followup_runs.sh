@@ -2,7 +2,7 @@
 # Follow-up with the single-token yes/no answer format (2026-12-08).
 # Order: Ollama runs first, then the torch runs (never both at once).
 set -euo pipefail
-cd "$(dirname "$0")/../src"
+cd "$(dirname "$0")/../experiments"
 FP16=qwen2.5:0.5b-instruct-fp16
 # 1. unquantized 0.5B, yes/no: val/test, procurement emails
 uv run python run_token_eval.py --models $FP16 --formats yesno

@@ -1,7 +1,7 @@
 """Classify one text with an Ollama model and return parsed JSON.
 
 Usage:
-    uv run python src/classify.py --model qwen2.5:1.5b-instruct-q4_K_M --text "some text"
+    uv run python experiments/classify.py --model qwen2.5:1.5b-instruct-q4_K_M --text "some text"
 """
 
 import argparse
