@@ -22,7 +22,7 @@ repos:
         name: ruff format
         entry: uv run ruff format --force-exclude
         language: system
-        types: [python]
+        types_or: [python, markdown]
       - id: mypy
         name: mypy (src/injdet, tests)
         entry: uv run mypy
