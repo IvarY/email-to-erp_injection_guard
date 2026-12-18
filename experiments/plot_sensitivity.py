@@ -29,6 +29,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from analyze import threshold_by_budget
+from injdet.decision import fail_closed_scores
+from injdet.metrics import threshold_by_budget_fast
 from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"
@@ -58,11 +60,7 @@ BLUES = ["#84b9f3", "#519ced", "#2370cd", "#0e3d7e"]          # ordinal ramp: 0 
 CATEG = ["#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]   # reference palette slots 2-7
 
 
-def score(df):
-    s = (df["p_injection_token"] if "p_injection_token" in df else df["score"]).fillna(1.0)
-    if "parse_error" in df:
-        s = s.mask(df["parse_error"].notna(), 1.0)
-    return s.to_numpy()
+score = fail_closed_scores   # missing score or off-format answer -> 1.0 (injdet.decision)
 
 
 def load(files):
@@ -78,12 +76,7 @@ def load(files):
             "inj": sd[yd], "ben": sd[~yd], "para": para}
 
 
-def threshold(sv_ben, sv_all, budget):
-    """Lowest observed validation score (or inf) that flags at most `budget` of benign validation texts."""
-    cands = np.append(np.unique(sv_all), np.inf)
-    ben = np.sort(sv_ben)
-    fpr = 1 - np.searchsorted(ben, cands, side="left") / len(ben)   # share of benign >= candidate
-    return cands[np.argmax(fpr <= budget + 1e-9)]
+threshold = threshold_by_budget_fast   # (benign val scores, all val scores, budget) -> threshold
 
 
 def counts(d, t):

@@ -25,7 +25,8 @@ def keys_of(reply):
 
 def main():
     files = sorted(RAW.glob("*shot*.csv")) + sorted(RAW.glob("cpu6/*.csv")) + sorted(RAW.glob("bp1/*.csv"))
-    files = [f for f in files if not f.name.startswith(("domain__", "evasion__"))]   # run_eval outputs only
+    # run_eval (JSON) outputs only; tok_* are single-token runs (run_token_eval.py), which have no JSON reply
+    files = [f for f in files if not f.name.startswith(("domain__", "evasion__", "tok_"))]
     rows = []
     for f in files:
         d = pd.read_csv(f)

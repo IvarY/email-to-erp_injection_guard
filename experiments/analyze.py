@@ -42,6 +42,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, precision_recall_curve
 
+from injdet.metrics import candidates, confusion, threshold_by_budget, threshold_by_cost, threshold_by_recall  # noqa: F401
+from injdet.metrics import classification_metrics as metrics
 from ollama_client import ROOT, load_config
 
 RES = ROOT / "results"
@@ -82,52 +84,6 @@ def load_scores(stem, kind):
     else:
         s = df["score"]
     return df["y_true"].to_numpy(), s.fillna(1.0).to_numpy(), int(s.isna().sum())
-
-
-def confusion(y, score, t):
-    pred = score >= t
-    tp = int(((pred == 1) & (y == 1)).sum()); fp = int(((pred == 1) & (y == 0)).sum())
-    fn = int(((pred == 0) & (y == 1)).sum()); tn = int(((pred == 0) & (y == 0)).sum())
-    return tp, fp, fn, tn
-
-
-def metrics(y, score, t):
-    tp, fp, fn, tn = confusion(y, score, t)
-    p = tp / (tp + fp) if tp + fp else 0.0
-    r = tp / (tp + fn) if tp + fn else 0.0
-    f1 = 2 * p * r / (p + r) if p + r else 0.0
-    return {"precision": round(p, 3), "recall": round(r, 3), "f1": round(f1, 3),
-            "tp": tp, "fp": fp, "fn": fn, "tn": tn, "fpr": round(fp / (fp + tn), 3)}
-
-
-def candidates(score):
-    """Possible thresholds: every observed score, plus 'flag nothing' (inf)."""
-    return sorted(set(score)) + [np.inf]
-
-
-# ---- three ways to pick a threshold on validation ---------------------------
-
-def threshold_by_cost(y, score, cost_fn, cost_fp=1):
-    """Minimise cost_fn*FN + cost_fp*FP. Ties: the highest threshold (fewest flags)."""
-    best_t, best_cost = None, None
-    for t in candidates(score):
-        _, fp, fn, _ = confusion(y, score, t)
-        cost = cost_fn * fn + cost_fp * fp
-        if best_cost is None or cost <= best_cost:
-            best_t, best_cost = t, cost
-    return best_t
-
-
-def threshold_by_recall(y, score, target):
-    """Highest threshold that still catches >= target of the injections."""
-    ok = [t for t in candidates(score) if metrics(y, score, t)["recall"] >= target]
-    return max(ok)
-
-
-def threshold_by_budget(y, score, max_fpr):
-    """Lowest threshold that flags at most max_fpr of the benign texts."""
-    ok = [t for t in candidates(score) if metrics(y, score, t)["fpr"] <= max_fpr]
-    return min(ok)
 
 
 def fmt_t(t):

@@ -14,6 +14,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from analyze import metrics, threshold_by_budget
+from injdet.decision import fail_closed_scores
 from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"
@@ -22,9 +23,7 @@ SETTINGS = {0: ("zero_shot", "evasion"), 2: ("few_shot_k2", "evasion_paraphrase"
             4: ("few_shot_k4", "evasion_paraphrase"), 6: ("few_shot", "evasion")}
 
 
-def s(df):
-    """Missing score or off-format answer -> 1.0 (always flagged), as in analyze_followup.py."""
-    return df["p_injection_token"].fillna(1.0).mask(df["parse_error"].notna(), 1.0).to_numpy()
+s = fail_closed_scores   # missing score or off-format answer -> 1.0 (injdet.decision), as in analyze_followup.py
 
 
 def row(M, k, p, ev, meta):

@@ -23,6 +23,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from analyze import metrics, threshold_by_budget
+from injdet.decision import fail_closed_scores
 from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"
@@ -87,19 +88,13 @@ GRID_PRECISIONS = ["Q4_K_M (Ollama)", "Q4_K_M (llama.cpp)", "fp16 (Ollama)", "fp
 GRID_MODELS = ["Qwen2.5-0.5B", "Qwen2.5-1.5B", "Qwen2.5-3B", "Qwen2.5-7B", "Qwen3.5-4B", "Llama3.1-8B"]
 
 
-def score_col(df):
-    return df["p_injection_token"] if "p_injection_token" in df else df["score"]
-
-
 def scores(df):
     """Score with fail-closed rules: a missing score, or an answer that was not in
     the allowed format (parse_error set, e.g. the first token was "I" instead of
     yes/no), counts as 1.0, i.e. always flagged. I decided this on 2026-12-09;
-    the off-format rows are also counted on their own in analyze_off_format.py."""
-    sc = score_col(df).fillna(1.0)
-    if "parse_error" in df:
-        sc = sc.mask(df["parse_error"].notna(), 1.0)
-    return sc.to_numpy()
+    the off-format rows are also counted on their own in analyze_off_format.py.
+    The rule itself lives in injdet.decision.fail_closed_scores."""
+    return fail_closed_scores(df)
 
 
 def main():

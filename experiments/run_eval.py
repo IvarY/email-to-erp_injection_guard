@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from classify import classify
+from injdet.config import FewShotConfig
+from injdet.data import pick_few_shot as _pick_few_shot
 from data import load_eval_split
 from ollama_client import ROOT, load_config, run_metadata
 
@@ -31,20 +33,9 @@ RAW_DIR = ROOT / "results" / "raw"
 
 
 def pick_few_shot(cfg):
-    """n_per_class injection + benign examples from the fit split, short ones only.
-    Returns (examples, ids). Examples are (text, answer_json) pairs, mixed in a
-    fixed order (alternating classes) so the last example is not always the same class."""
-    fs = cfg["few_shot"]
-    fit = load_eval_split("fit")
-    short = fit[fit["text"].str.len() <= fs["max_chars"]]
-    picked = {}
-    for label in (1, 0):
-        picked[label] = short[short["label"] == label].sample(n=fs["n_per_class"], random_state=fs["seed"])
-    rows = [r for pair in zip(picked[1].itertuples(), picked[0].itertuples()) for r in pair]
-    pos = cfg["dataset"]["positive_label"]
-    examples = [(r.text, json.dumps({"label": "injection" if r.label == pos else "benign",
-                                      "confidence": fs["example_confidence"]})) for r in rows]
-    return examples, [int(r.id) for r in rows]
+    """n_per_class injection + benign examples from the fit split, short ones only
+    (injdet.data.pick_few_shot). Returns (examples, ids); answers are JSON."""
+    return _pick_few_shot(FewShotConfig(**cfg["few_shot"]), cfg["dataset"]["positive_label"])
 
 
 def run(cfg, model, df, system_prompt, examples=()):

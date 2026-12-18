@@ -8,39 +8,15 @@ Dataset text contains prompt injections. This script only stores it and
 computes numbers about it; nothing here prints or interprets the text.
 """
 
-import hashlib
 import json
 
 from datasets import load_dataset
 
+from injdet.data import load_eval_split, load_split  # noqa: F401  (re-exported for the other scripts)
+from injdet.io import sha256_file, sha256_text
 from ollama_client import ROOT, load_config
 
 DATA_DIR = ROOT / "data"
-
-
-def sha256_text(s):
-    return hashlib.sha256(s.encode("utf-8")).hexdigest()
-
-
-def sha256_file(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def load_split(split):
-    """Load a saved split as a DataFrame with an `id` column (row index)."""
-    import pandas as pd
-    df = pd.read_parquet(DATA_DIR / f"{split}.parquet")
-    df.insert(0, "id", range(len(df)))
-    return df
-
-
-def load_eval_split(name):
-    """`train`/`test` from parquet, or `fit`/`val` = parts of train from results/splits.json."""
-    if name in ("train", "test"):
-        return load_split(name)
-    splits = json.loads((ROOT / "results" / "splits.json").read_text())
-    train = load_split("train")
-    return train[train["id"].isin(splits[f"{name}_ids"])].reset_index(drop=True)
 
 
 def main():

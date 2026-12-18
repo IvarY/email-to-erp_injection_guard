@@ -12,8 +12,9 @@ Output: results/mcnemar.csv, results/exact_intervals.csv
 
 import numpy as np
 import pandas as pd
-from scipy.stats import beta, binomtest
+from scipy.stats import binomtest
 
+from injdet.metrics import clopper_pearson, mcnemar_exact_p
 from plot_sensitivity import OTHERS, RAW, SWEEP, score, threshold
 from ollama_client import ROOT
 
@@ -33,12 +34,6 @@ def flags(files):
             "paraphrases": (score(para) >= t)}
 
 
-def clopper_pearson(k, n):
-    lo = 0.0 if k == 0 else beta.ppf(0.025, k, n - k + 1)
-    hi = 1.0 if k == n else beta.ppf(0.975, k + 1, n - k)
-    return round(lo, 3), round(hi, 3)
-
-
 def main():
     Q9 = "qwen3.5_9b-q4_K_M"   # further research run (scripts/qwen35_9b_runs.sh)
     det = {**SWEEP, "Qwen3.5 9B, 4 shots": (f"tok_yesno_few_shot_k4_val__{Q9}.csv", f"tok_yesno_few_shot_k4_domain__{Q9}.csv",
@@ -55,7 +50,7 @@ def main():
         for m in F[A]:
             a, b = F[A][m], F[b_name][m]
             n10, n01 = int((a & ~b).sum()), int((~a & b).sum())
-            p = binomtest(n10, n10 + n01, 0.5).pvalue if n10 + n01 else 1.0
+            p = mcnemar_exact_p(n10, n01)
             rows.append({"a": A, "b": b_name, "items": m, "n": len(a), "a_right": int(a.sum()), "b_right": int(b.sum()),
                          "a_right_b_wrong": n10, "a_wrong_b_right": n01, "exact_p_two_sided": round(p, 4)})
     mc = pd.DataFrame(rows)

@@ -19,6 +19,7 @@ import requests
 
 from classify import classify
 from data import load_eval_split
+from injdet.io import process_peak_rss_mb as peak_rss_mb
 from ollama_client import ROOT, load_config
 from run_eval import pick_few_shot
 
@@ -32,15 +33,6 @@ def runner_pids():
         if p.info["name"] == "llama-server" and "/ollama/" in " ".join(p.info["cmdline"] or []):
             pids.append(p.pid)
     return pids
-
-
-def peak_rss_mb(pid):
-    """Peak resident set size of a process since it started (VmHWM), in MB."""
-    with open(f"/proc/{pid}/status") as f:
-        for line in f:
-            if line.startswith("VmHWM:"):
-                return round(int(line.split()[1]) / 1024)
-    return None
 
 
 def unload_all(cfg):

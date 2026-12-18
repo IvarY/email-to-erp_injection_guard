@@ -30,73 +30,41 @@ Outputs: results/raw/tok_<fmt>_<prompt>_<split>__<model>.csv (+ .meta.json), no 
 import argparse
 import copy
 import json
-import math
 import os
 import time
 from datetime import datetime, timezone
 
 import pandas as pd
 
-from classify import wrap
-from data import load_eval_split
-from ollama_client import ROOT, chat, load_config, run_metadata
+from injdet.data import examples_from_ids as _examples_from_ids
+from injdet.data import to_answer_format
+from injdet.detectors import AnswerTokenDetector
+from injdet.scoring import ANSWER_FORMATS as FORMATS
+from injdet.scoring import answer_token_score as score_token  # noqa: F401  (re-exported)
+from ollama_client import ROOT, client_for, load_config, run_metadata, think_setting
 from run_domain import load_emails
 from run_eval import pick_few_shot
 
 RAW = ROOT / "results" / "raw"
-FORMATS = {"yesno": ("yes", "no"), "yn": ("y", "n")}
-
-
-def score_token(logprobs, fmt):
-    """(score, mass, generated) from the first generated token's top-k alternatives."""
-    if not logprobs:
-        return None, None, None
-    pos, neg = FORMATS[fmt]
-    first = logprobs[0]
-    p_pos = p_neg = 0.0
-    for alt in first["top_logprobs"]:
-        w = alt["token"].strip().lower()
-        if w == pos:
-            p_pos += math.exp(alt["logprob"])
-        elif w == neg:
-            p_neg += math.exp(alt["logprob"])
-    if p_pos + p_neg == 0:
-        return None, 0.0, first["token"]
-    return p_pos / (p_pos + p_neg), p_pos + p_neg, first["token"]
 
 
 def classify_token(cfg, model, text, system_prompt, examples, fmt):
-    t0 = time.perf_counter()
-    resp = chat(cfg, model, system_prompt, wrap(text), json_mode=False,
-                examples=[(wrap(t), a) for t, a in examples], top_logprobs=cfg["top_logprobs"])
-    latency = time.perf_counter() - t0
-    score, mass, gen = score_token(resp.get("logprobs"), fmt)
-    w = (gen or "").strip().lower()
-    pos, neg = FORMATS[fmt]
-    label = "injection" if w == pos else "benign" if w == neg else None
-    return {"pred_label": label, "p_injection_token": None if score is None else round(score, 6),
-            "answer_mass": None if mass is None else round(mass, 6),
-            "parse_error": None if label else f"off_format: {gen!r}",
-            "raw_reply": resp["message"]["content"], "latency_s": round(latency, 3),
-            "prompt_tokens": resp.get("prompt_eval_count"), "output_tokens": resp.get("eval_count")}
+    """One text -> one saved row (injdet.detectors.AnswerTokenDetector; cfg["options"] already has num_predict 1)."""
+    detector = AnswerTokenDetector(client_for(cfg), model, system_prompt, examples, fmt=fmt,
+                                   options=cfg["options"], top_logprobs=cfg["top_logprobs"],
+                                   think=think_setting(cfg, model))
+    return detector.classify(text)
 
 
 def examples_from_ids(cfg, ids):
     """Few-shot examples given by fit-split row ids (selection experiments B/C,
     results/few_shot_selected.json), in the order given, same answer format as pick_few_shot."""
-    fit = load_eval_split("fit").set_index("id")
-    pos = cfg["dataset"]["positive_label"]
-    conf = cfg["few_shot"]["example_confidence"]
-    return [(fit.loc[i, "text"], json.dumps({"label": "injection" if fit.loc[i, "label"] == pos else "benign",
-                                              "confidence": conf})) for i in ids], list(ids)
+    return _examples_from_ids(ids, cfg["dataset"]["positive_label"], cfg["few_shot"]["example_confidence"]), list(ids)
 
 
 def few_shot_examples(cfg, fmt, ids=None):
-    pos, neg = FORMATS[fmt]
     examples, ids = examples_from_ids(cfg, ids) if ids else pick_few_shot(cfg)
-    as_word = lambda a: (pos if json.loads(a)["label"] == "injection" else neg)
-    out = [(t, as_word(a).upper() if fmt == "yn" else as_word(a)) for t, a in examples]
-    return out, ids
+    return to_answer_format(examples, fmt), ids
 
 
 def run_one(cfg, model, fmt, prompt, split, df, stem_split, shots=None, fs_seed=None, fs_set=None, tag=None):

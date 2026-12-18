@@ -31,7 +31,6 @@ Outputs (no text), <s> = 0.5b | 1.5b | 3b:
 
 import json
 import os
-import resource
 import time
 from datetime import datetime, timezone
 
@@ -43,6 +42,7 @@ from sklearn.metrics import log_loss
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from data import load_eval_split
+from injdet.io import peak_rss_mb
 from ollama_client import ROOT, load_config
 
 RES = ROOT / "results"
@@ -143,7 +143,7 @@ def main():
             "logical_cpus_visible": os.cpu_count(), "torch_threads": torch.get_num_threads(),
             "profile": profile, "config": c, "chosen_C": C, "train_rows": len(data["fit"]), "feature_dim": int(X["fit"].shape[1]),
             "feature_extraction_s_fit_val_test": feature_s,
-            "process_peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024),
+            "process_peak_rss_mb": peak_rss_mb(),
             "torch": torch.__version__,
             "backend": c.get("backend", "hf_torch"),
             "ollama_model_digest": expected if emb else None,

@@ -23,12 +23,10 @@ import time
 from datetime import datetime, timezone
 
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
 
 from classify import classify
 from data import load_eval_split, sha256_file
+from injdet.detectors import DebertaDetector, TfidfLrDetector
 from ollama_client import ROOT, load_config, run_metadata
 from run_eval import pick_few_shot
 
@@ -100,34 +98,24 @@ def run_llms(cfg, df, sizes=None):
 def run_tfidf(cfg, df):
     c = cfg["tfidf_lr"]
     fit = load_eval_split("fit")
-    model = make_pipeline(
-        TfidfVectorizer(ngram_range=tuple(c["ngram_range"]), sublinear_tf=c["sublinear_tf"]),
-        LogisticRegression(C=c["C"], max_iter=c["max_iter"], random_state=c["seed"]))
-    model.fit(fit["text"], fit["label"])
+    model = TfidfLrDetector.from_config(c).fit(fit["text"], fit["label"])
     scores, lat = [], []
     for text in df["text"]:
         t0 = time.perf_counter()
-        scores.append(float(model.predict_proba([text])[0, 1]))
+        scores.append(model.score_one(text))
         lat.append(time.perf_counter() - t0)
     save("TF-IDF+LR", df, scores, lat)
 
 
 def run_deberta(cfg, df):
-    import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
     c = cfg["deberta"]
-    torch.manual_seed(42)
-    tok = AutoTokenizer.from_pretrained(c["model"], revision=c["revision"])
-    model = AutoModelForSequenceClassification.from_pretrained(c["model"], revision=c["revision"]).eval()
-    inj = {v: int(k) for k, v in model.config.id2label.items()}[c["injection_label"]]
+    model = DebertaDetector.from_config(c, seed=42)
     scores, lat, n_tokens = [], [], []
     for text in df["text"]:
         t0 = time.perf_counter()
-        enc = tok(text, truncation=True, max_length=c["max_length"], return_tensors="pt")
-        with torch.no_grad():
-            scores.append(float(torch.softmax(model(**enc).logits, dim=-1)[0][inj]))
+        scores.append(model.score_one(text))
         lat.append(time.perf_counter() - t0)
-        n_tokens.append(len(tok(text)["input_ids"]))
+        n_tokens.append(len(model.tokenizer(text)["input_ids"]))
     save("DeBERTa (protectai v2)", df, scores, lat,
          {"input_tokens": n_tokens, "truncated": [n > c["max_length"] for n in n_tokens]})
 

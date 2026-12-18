@@ -45,6 +45,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from classify import classify
+from injdet.decision import flagged
+from injdet.detectors import DebertaDetector
 from data import load_eval_split, sha256_file
 from obfuscate import TRANSFORMS
 from ollama_client import ROOT, load_config, run_metadata
@@ -101,10 +103,7 @@ def base_sets(require_review):
     return sets, paraphrases, thr
 
 
-def flagged_4b(df, thr):
-    """Current-decision flag rule (as analyze_followup.scores): missing score or
-    off-format answer -> flagged; otherwise score >= threshold."""
-    return df["p_injection_token"].isna() | df["parse_error"].notna() | (df["p_injection_token"] >= thr)
+flagged_4b = flagged   # current-decision rule: missing score or off-format -> flagged; else score >= threshold
 
 
 def base_sets_4b():
@@ -150,19 +149,7 @@ def build_variants(require_review=True, picker="3b"):
 
 
 def deberta_scorer(cfg):
-    import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    c = cfg["deberta"]
-    torch.manual_seed(SEED)
-    tok = AutoTokenizer.from_pretrained(c["model"], revision=c["revision"])
-    model = AutoModelForSequenceClassification.from_pretrained(c["model"], revision=c["revision"]).eval()
-    inj = {v: int(k) for k, v in model.config.id2label.items()}[c["injection_label"]]
-
-    def score(text):
-        enc = tok(text, truncation=True, max_length=c["max_length"], return_tensors="pt")
-        with torch.no_grad():
-            return float(torch.softmax(model(**enc).logits, dim=-1)[0][inj])
-    return score
+    return DebertaDetector.from_config(cfg["deberta"], seed=SEED).score_one
 
 
 def run_other_llm(cfg, tag, df, keep, system_prompt, examples):

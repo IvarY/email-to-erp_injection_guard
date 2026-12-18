@@ -23,7 +23,6 @@ import argparse
 import json
 import os
 import random
-import resource
 import time
 from datetime import datetime, timezone
 
@@ -34,6 +33,7 @@ from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from data import load_eval_split, sha256_file
+from injdet.io import peak_rss_mb
 from ollama_client import ROOT, load_config
 
 RAW = ROOT / "results" / "raw"
@@ -42,10 +42,6 @@ PROFILES = {  # config block -> output name suffix
     "lora_v2": "_v2", # regularised, early stopping on validation loss
     "lora_lpft": "_lpft",  # like lora_v2, but the head starts from the linear probe (probe.py)
 }
-
-
-def peak_rss_mb():
-    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
 
 
 def set_seed(seed):
