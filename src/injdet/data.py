@@ -47,20 +47,24 @@ def pick_few_shot(fs: FewShotConfig, positive_label: int) -> tuple[list[Example]
     """
     fit = load_eval_split("fit")
     short = fit[fit["text"].str.len() <= fs.max_chars]
-    picked = {
-        label: short[short["label"] == label].sample(n=fs.n_per_class, random_state=fs.seed) for label in (1, 0)
-    }
-    rows = [r for pair in zip(picked[1].itertuples(), picked[0].itertuples(), strict=True) for r in pair]
+    inj, ben = (
+        short[short["label"] == label].sample(n=fs.n_per_class, random_state=fs.seed).to_dict("records")
+        for label in (1, 0)
+    )
+    rows = [r for pair in zip(inj, ben, strict=True) for r in pair]
     examples = [
         (
-            str(r.text),
+            str(r["text"]),
             json.dumps(
-                {"label": "injection" if r.label == positive_label else "benign", "confidence": fs.example_confidence}
+                {
+                    "label": "injection" if r["label"] == positive_label else "benign",
+                    "confidence": fs.example_confidence,
+                }
             ),
         )
         for r in rows
     ]
-    return examples, [int(r.id) for r in rows]
+    return examples, [int(r["id"]) for r in rows]
 
 
 def examples_from_ids(ids: Sequence[int], positive_label: int, example_confidence: float) -> list[Example]:

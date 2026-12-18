@@ -1,0 +1,31 @@
+# Install once: uv run pre-commit install
+# The ruff and mypy hooks run the versions pinned in uv.lock (same as CI).
+exclude: ^(results|data)/   # saved outputs and data are never rewritten by hooks
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix --force-exclude
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --force-exclude
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (src/injdet, tests)
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

@@ -75,7 +75,9 @@ class OllamaClient:
         """Return the server version; raise if it is not the pinned one."""
         version = self.version()
         if self.pinned_version and version != self.pinned_version:
-            raise VersionMismatchError(f"Ollama server is {version}, pinned {self.pinned_version} (configs/runtime.yaml)")
+            raise VersionMismatchError(
+                f"Ollama server is {version}, pinned {self.pinned_version} (configs/runtime.yaml)"
+            )
         self._version_ok = True
         return version
 

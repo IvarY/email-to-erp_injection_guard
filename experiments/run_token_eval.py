@@ -37,7 +37,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from injdet.data import examples_from_ids as _examples_from_ids
-from injdet.data import to_answer_format
+from injdet.data import load_eval_split, to_answer_format
 from injdet.detectors import AnswerTokenDetector
 from injdet.scoring import ANSWER_FORMATS as FORMATS
 from injdet.scoring import answer_token_score as score_token  # noqa: F401  (re-exported)

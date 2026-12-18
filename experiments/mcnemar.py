@@ -10,7 +10,6 @@ at each detector's 10%-review-budget threshold (missing score or off-format = fl
 Output: results/mcnemar.csv, results/exact_intervals.csv
 """
 
-import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 

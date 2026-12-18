@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from analyze import metrics, threshold_by_budget
+from analyze import threshold_by_budget
 from ollama_client import ROOT
 
 RAW = ROOT / "results" / "raw"

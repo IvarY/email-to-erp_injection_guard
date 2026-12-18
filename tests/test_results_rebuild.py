@@ -27,11 +27,24 @@ KNOWN_STALE = {"off_format_signal.csv", "off_format_or_rule.csv", "schema_check.
 
 # Must be rewritten by the rebuild (guards against a step silently doing nothing).
 EXPECTED_OUTPUTS = {
-    "bp2_comparison.csv", "bp2_review_budget.csv", "bp2_decision.json", "all_scores.csv",
-    "bp3_summary.csv", "bp4_evasion.csv", "token_format_comparison.csv", "followup_comparison.csv",
-    "decision.json", "shot_sweep_qwen3.5_4b.csv", "all_setups.md", "all_setups.csv",
-    "sensitivity_review_budget.csv", "bootstrap_ci.csv", "mcnemar.csv", "exact_intervals.csv",
-    "repeatability_qwen3.5_4b.csv", "evasion_4bpick_summary.csv",
+    "bp2_comparison.csv",
+    "bp2_review_budget.csv",
+    "bp2_decision.json",
+    "all_scores.csv",
+    "bp3_summary.csv",
+    "bp4_evasion.csv",
+    "token_format_comparison.csv",
+    "followup_comparison.csv",
+    "decision.json",
+    "shot_sweep_qwen3.5_4b.csv",
+    "all_setups.md",
+    "all_setups.csv",
+    "sensitivity_review_budget.csv",
+    "bootstrap_ci.csv",
+    "mcnemar.csv",
+    "exact_intervals.csv",
+    "repeatability_qwen3.5_4b.csv",
+    "evasion_4bpick_summary.csv",
 }
 
 # PNG bytes depend on the font renderer; plots are checked for existence only.
@@ -47,7 +60,10 @@ def rebuilt(tmp_path_factory: pytest.TempPathFactory) -> Path:
     env = {**os.environ, "INJDET_ROOT": str(copy), "MPLBACKEND": "Agg"}
     r = subprocess.run(
         [sys.executable, str(ROOT / "experiments" / "rebuild_analysis.py")],
-        env=env, capture_output=True, text=True, timeout=600,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=600,
     )
     assert r.returncode == 0, r.stdout + r.stderr
     (copy / "rewritten.txt").write_text(
@@ -62,14 +78,17 @@ def summary_files() -> list[Path]:
 
 def test_expected_tables_were_rewritten(rebuilt: Path) -> None:
     rewritten = set((rebuilt / "rewritten.txt").read_text().split("\n"))
-    assert EXPECTED_OUTPUTS <= rewritten, EXPECTED_OUTPUTS - rewritten
+    assert rewritten >= EXPECTED_OUTPUTS, EXPECTED_OUTPUTS - rewritten
 
 
 def test_raw_outputs_are_unchanged(rebuilt: Path) -> None:
     """A few raw files are derived (analyze_domain.py writes the LoRA procurement flags): same bytes."""
     rewritten = (rebuilt / "rewritten.txt").read_text().split("\n")
-    changed = [f for f in rewritten if f.startswith("raw/")
-               and (rebuilt / "results" / f).read_bytes() != (RESULTS / f).read_bytes()]
+    changed = [
+        f
+        for f in rewritten
+        if f.startswith("raw/") and (rebuilt / "results" / f).read_bytes() != (RESULTS / f).read_bytes()
+    ]
     assert not changed
 
 

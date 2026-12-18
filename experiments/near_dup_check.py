@@ -14,7 +14,6 @@ max similarity; no text), results/split_near_dup_test_effect.csv
 
 import json
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 

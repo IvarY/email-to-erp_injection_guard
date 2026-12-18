@@ -50,3 +50,39 @@ dev = [
     "types-pyyaml>=6.0.12.20261217",
     "types-requests>=2.33.0.20261030",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# experiments/ and scripts/ are the research scripts as they ran: linted for real
+# errors only, not reformatted, so their diffs stay readable.
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Cyrillic look-alikes and quotes are intended (obfuscation, prompts)
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*" = ["E", "W", "I", "B", "UP", "SIM", "RUF"]
+"scripts/*" = ["E", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["injdet"]
+
+[tool.ruff.format]
+exclude = ["experiments/*", "scripts/*"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/injdet", "tests"]
+strict = true
+warn_unreachable = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "scipy.*", "transformers.*", "torch.*", "responses.*"]
+ignore_missing_imports = true

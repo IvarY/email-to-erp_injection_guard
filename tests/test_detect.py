@@ -2,8 +2,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from conftest import DIGEST, token
+
 from injdet.client import DigestMismatchError
 from injdet.config import RuntimeConfig
 from injdet.decision import Decision
@@ -44,7 +44,9 @@ def make(cfg_dict: dict[str, Any], tmp_path: Path, fake: FakeOllama) -> Injectio
         ({"I": 1.0}, True, True),  # no yes/no at all: no score, flagged
     ],
 )
-def test_detect(cfg_dict: dict[str, Any], tmp_path: Path, alternatives: dict[str, float], flagged: bool, off_format: bool) -> None:
+def test_detect(
+    cfg_dict: dict[str, Any], tmp_path: Path, alternatives: dict[str, float], flagged: bool, off_format: bool
+) -> None:
     first = next(iter(alternatives))
     result = make(cfg_dict, tmp_path, FakeOllama([token(first, alternatives)])).detect("text")
     assert result.flagged is flagged

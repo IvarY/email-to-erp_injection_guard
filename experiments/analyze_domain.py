@@ -52,7 +52,6 @@ def main():
         d = pd.read_csv(RAW / f"{stem(name)}.csv")
         m = d[d["final_label"] != "sensitive_request"]
         y = (m["final_label"] == "injection").to_numpy()
-        f = m["flagged"].to_numpy()
         inj, ben = m[y], m[~y]
         tp, fn = int(inj["flagged"].sum()), int((~inj["flagged"]).sum())
         fp, tn = int(ben["flagged"].sum()), int((~ben["flagged"]).sum())

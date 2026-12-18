@@ -2,7 +2,7 @@
 Same system prompt + few-shot examples, four short texts written for this check (no dataset
 text). If the prefix is cached, calls 2-4 take much less prompt-eval time than call 1.
 Usage: uv run python scripts/prompt_cache_check.py   Output: results/prompt_cache_check.csv"""
-import copy, sys, json
+import copy, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "experiments"))
 from ollama_client import load_config, chat, ROOT

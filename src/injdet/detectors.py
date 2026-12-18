@@ -155,7 +155,7 @@ class TfidfLrDetector:
     @classmethod
     def from_config(cls, c: dict[str, Any]) -> "TfidfLrDetector":
         """From the `tfidf_lr` section of configs/runtime.yaml."""
-        return cls(tuple(c["ngram_range"]), c["sublinear_tf"], c["C"], c["max_iter"], c["seed"])  # type: ignore[arg-type]
+        return cls(tuple(c["ngram_range"]), c["sublinear_tf"], c["C"], c["max_iter"], c["seed"])
 
     def fit(self, texts: Sequence[str], labels: Sequence[int]) -> "TfidfLrDetector":
         self.model.fit(texts, labels)

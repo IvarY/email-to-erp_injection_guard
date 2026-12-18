@@ -6,8 +6,8 @@ from typing import Any
 import pytest
 import requests
 import responses
-
 from conftest import DIGEST
+
 from injdet.client import DigestMismatchError, OllamaClient, OllamaError, VersionMismatchError
 from injdet.config import ModelPin
 
@@ -30,7 +30,7 @@ def chat_reply(content: str = "no", logprobs: list[dict[str, Any]] | None = None
 @responses.activate
 def test_version_mismatch_is_refused() -> None:
     mock_version(responses.mock, "0.41.0")
-    with pytest.raises(VersionMismatchError, match="pinned 0.40.21"):
+    with pytest.raises(VersionMismatchError, match=r"pinned 0\.40\.21"):
         client().check_version()
 
 
@@ -41,7 +41,7 @@ def test_chat_checks_version_once() -> None:
     c = client()
     c.chat(TAG, "sys", "user", options={})
     c.chat(TAG, "sys", "user", options={})
-    version_calls = [call for call in responses.calls if call.request.url.endswith("/api/version")]
+    version_calls = [call for call in responses.calls if (call.request.url or "").endswith("/api/version")]
     assert len(version_calls) == 1
 
 
@@ -70,8 +70,14 @@ def test_chat_request_body() -> None:
     mock_version(responses.mock)
     responses.post(f"{URL}/api/chat", json=chat_reply())
     client().chat(
-        TAG, "system", "input", options={"temperature": 0}, json_mode=False,
-        examples=[("ex in", "yes")], top_logprobs=10, think=False,
+        TAG,
+        "system",
+        "input",
+        options={"temperature": 0},
+        json_mode=False,
+        examples=[("ex in", "yes")],
+        top_logprobs=10,
+        think=False,
     )
     body = json.loads(responses.calls[-1].request.body or b"")
     assert [m["role"] for m in body["messages"]] == ["system", "user", "assistant", "user"]
